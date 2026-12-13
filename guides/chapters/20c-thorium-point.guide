@@ -4,7 +4,7 @@ levels 48-51
 zone Undercity
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 5
+version 6
 next deathknell-rising/horde/undead-solo/emerald-sanctuary
 
 step The wyvern to Stonard
@@ -89,12 +89,13 @@ step Thorium Point
   accept 7727
 
 step The stolen tools
-  way search "Hunt the steamsmiths and lookouts for both tools" either
-  way leave "Skip the stolen tools" either
+  label pick-search
+  task "Hunt the steamsmiths and lookouts for both tools" -- Check this task to take this route.
+  note "If you skip this step, leave out the stolen tools."
   tip Each tool drops from about one in ten of the right dwarves. Skip the search if other players are waiting for the same spawns.
 
 step Scrange's notice
-  when way search
+  when done pick-search
   accept 7728
 
 step Golems and lava spiders on the rim
@@ -198,7 +199,7 @@ step The outhouse
 
 step The southern rim
   when level<50
-  keep safety Stay above the Slag Pit on the road to Blackrock Mountain.
+  note "Stay above the Slag Pit on the road to Blackrock Mountain."
   goto 36.55,61.46 "Heavy war golems on the southern rim"
 
 step The level 50 hunt
@@ -248,7 +249,7 @@ step Return to the Undercity
 
 step The zeppelin tower
   zone Tirisfal Glades
-  keep boarding Take the Orgrimmar zeppelin.
+  note "Take the Orgrimmar zeppelin."
   goto 60.74,58.87 "Orgrimmar zeppelin" r 25
 
 step Durotar

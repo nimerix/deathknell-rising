@@ -4,12 +4,12 @@ levels 33-35
 zone Orgrimmar
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 5
+version 6
 next deathknell-rising/horde/undead-solo/gromgol
 
 step The Undercity zeppelin
   zone Durotar
-  keep boarding Take the zeppelin bound for the Undercity.
+  note "Take the zeppelin bound for the Undercity."
   goto 50.82,13.54 "Undercity zeppelin" r 25
 
 step Tirisfal Glades
@@ -77,7 +77,7 @@ step The fenced yard and bunkhouse
 
 step Kegan Darkmar and the Warden's Footlocker
   collect 3688 quest 544.4 npc 2414
-  collect 279469 quest 93680.1
+  collect 279469 quest 93680.1 @16.30,89.31 map 1416 era
   tip Kegan is upstairs in the large house beside the fence. Clear the way to the stairs before pulling him, then open the Warden's Footlocker.
 
 step The last tokens on the way out
@@ -160,7 +160,7 @@ step The Iridescent Shards
   turnin 642
 
 step Go'Shek Farm
-  collect 278462 quest 92519.1
+  collect 278462 quest 92519.1 @60.19,58.87 map 1417 era
 
 step Fleshstalkers on the way to the Boulderfist camp
   along until hearts
@@ -190,40 +190,41 @@ step Tor'gan
   turnin 847
 
 step Gol'dir's rescue
-  way rescue "Free Gol'dir in Strahnbrad" either
-  way bypass "Leave the prisoner and fly to the Undercity" either
+  label pick-rescue
+  task "Free Gol'dir in Strahnbrad" -- Check this task to take this route.
+  note "If you skip this step, leave the prisoner and fly to the Undercity."
   tip The rescue requires a level 37 jailor. Choose the direct flight if you are having trouble with single pulls three levels above you.
 
 step Leave Gol'dir's rescue
-  when way bypass
+  when !done pick-rescue
   when onquest 503
   abandon 503
 
 step Flight back to Tarren Mill
-  when way rescue
+  when done pick-rescue
   fly "Tarren Mill"
 
 step Krusk
   zone Hillsbrad Foothills
-  when way rescue
+  when done pick-rescue
   accept 503
 
 step The road into Alterac
-  when way rescue
+  when done pick-rescue
   when onquest 503
   goto 55.50,16.60 "Road north from Tarren Mill"
   enter "Alterac Mountains"
 
 step Gol'dir's cell in Strahnbrad
   zone Alterac Mountains
-  when way rescue
+  when done pick-rescue
   when onquest 503
   collect 3704 quest 503.1 npc 2431
   complete 503 @59.96,43.74
   tip Clear the route through the inn, then draw Jailor Borhuin back to the cleared stairs. If Baron Vardus is with him, switch the rescue choice to the direct flight.
 
 step Gol'dir
-  when way rescue
+  when done pick-rescue
   when onquest 503
   turnin 503
   accept 506
@@ -260,7 +261,7 @@ step Training in the Undercity
 
 step The zeppelin tower
   zone Tirisfal Glades
-  keep boarding Take the zeppelin bound for Grom'gol.
+  note "Take the zeppelin bound for Grom'gol."
   goto 61.78,59.18 "Grom'gol zeppelin" r 25
 
 step Grom'gol Base Camp

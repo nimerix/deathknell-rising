@@ -4,7 +4,7 @@ levels 38-40
 zone Badlands
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 7
+version 8
 next deathknell-rising/horde/undead-solo/booty-bay
 
 step Kargath
@@ -71,9 +71,9 @@ step Martek's camp
   accept 1137
 
 step Dustbelcher ogres and the etched stones
-  collect 278515 quest 97663.1
-  interact 668003 quest 97663.2
-  interact 668004 quest 97663.3
+  collect 278515 quest 97663
+  interact 668003 "Etched Stone" quest 97663 @31.72,60.99 map 1418 era
+  interact 668004 "Etched Stone" quest 97663 @28.38,60.69 map 1418 era
 
 step Coyotes and buzzards
   label coyotes
@@ -104,8 +104,9 @@ step Gorn in Kargath
 
 step Level 40 travel
   only Warrior,Paladin,Rogue,Priest,Mage,Warlock
-  way mount "Visit the Undercity for training or a mount" either
-  way stay "Fly straight to Grom'gol" either
+  label pick-mount
+  task "Visit the Undercity for training or a mount" -- Check this task to take this route.
+  note "If you skip this step, fly straight to Grom'gol."
   note "Brill has your riding trainer and skeletal horses." only Undead,Warrior,Rogue,Priest,Mage
   note "Start your class mount with Garen Largo in the Undercity." only Paladin
   note "Take Kaal's quest now to learn Summon Felsteed at the next Ratchet stop." only Warlock
@@ -113,35 +114,35 @@ step Level 40 travel
 
 step The flight north
   only Warrior,Paladin,Rogue,Priest,Mage,Warlock
-  when way mount
+  when done pick-mount
   fly "Undercity"
 
 step Level 40 training
-  when way mount
+  when done pick-mount
   zone Undercity
   train class optional only Undead,Warrior,Paladin,Rogue,Priest,Mage
   train class optional only Warlock
 
 step Undercity class trainer
   only Orc,Troll,Tauren,Skyborne,Warrior,Rogue,Priest,Mage
-  when way mount
+  when done pick-mount
   enter "Undercity"
   train class
 
 step Kaal Soulreaper in the Magic Quarter
   only Warlock
-  when way mount
+  when done pick-mount
   zone Undercity
   accept 4489
 
 step Garen Largo
-  when way mount
+  when done pick-mount
   only Paladin
   zone Undercity
   accept 97022
 
 step Danitha Morr
-  when way mount
+  when done pick-mount
   only Paladin
   zone Tirisfal Glades
   enter "Tirisfal Glades"
@@ -150,16 +151,16 @@ step Danitha Morr
   turnin 94971
 
 step Velma Warnam at the Brill stables
-  when way mount
+  when done pick-mount
   only Undead,Warrior,Rogue,Priest,Mage
   zone Tirisfal Glades
   enter "Tirisfal Glades"
   accept 97203
-  talk 4773 quest 97203.1
+  talk 4773 quest 97203
   train 4773 -- Learn Apprentice Riding.
 
 step Zachariah Post
-  when way mount
+  when done pick-mount
   only Undead,Warrior,Rogue,Priest,Mage
   turnin 97203
   accept 96997
@@ -172,21 +173,21 @@ step Zachariah Post
 
 step The Grom'gol zeppelin
   only Warrior,Paladin,Rogue,Priest,Mage,Warlock
-  when way mount
+  when done pick-mount
   zone Tirisfal Glades
-  keep boarding Take the zeppelin bound for Grom'gol.
+  note "Take the zeppelin bound for Grom'gol."
   goto 61.78,59.18 "Grom'gol zeppelin" r 25
 
 step Grom'gol Base Camp
   only Warrior,Paladin,Rogue,Priest,Mage,Warlock
-  when way mount
+  when done pick-mount
   zone Stranglethorn Vale
   goto 31.54,29.36 "Disembark at Grom'gol"
   enter "Stranglethorn Vale"
 
 step The flight south
   only Warrior,Paladin,Rogue,Priest,Mage,Warlock
-  when way stay
+  when !done pick-mount
   zone Badlands
   fly "Grom'gol"
 

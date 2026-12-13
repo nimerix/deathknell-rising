@@ -4,11 +4,11 @@ levels 47-49
 zone Durotar
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 5
+version 6
 next deathknell-rising/horde/undead-solo/thorium-point
 
 step The Undercity zeppelin
-  keep boarding Take the zeppelin bound for the Undercity.
+  note "Take the zeppelin bound for the Undercity."
   goto 50.82,13.54 "Undercity zeppelin" r 25
 
 step Back in Tirisfal

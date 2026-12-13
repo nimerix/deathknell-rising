@@ -1,7 +1,7 @@
 guide deathknell-rising/horde/undead-solo/ashenvale
 title Stonetalon Peak and the Ashenvale outposts
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 6
+version 7
 faction Horde
 levels 23-26
 zone Stonetalon Mountains
@@ -220,13 +220,14 @@ step The succubus binding in Neeru's tent
 
 step Learn Poisons on this visit
   only Rogue
-  way poisons "Learn Poisons at the Venture Co. tower" either
-  way later "Return for Poisons at a higher level" either
+  label pick-poisons
+  task "Learn Poisons at the Venture Co. tower" -- Check this task to take this route.
+  note "If you skip this step, return for Poisons at a higher level."
   tip Gallywix is a level 23 elite. If you defer at the tower, keep the quest so you can return without speaking to Fizzule again. Cross the river east to the zeppelin if your hearth is cooling.
 
 step Shenthul in the Cleft of Shadow
   only Rogue
-  when way poisons
+  when done pick-poisons
   zone Orgrimmar
   tip Forever teaches Poisons only through this chain. Shenthul speaks three lines after you accept; after the third, target him and salute. If it does not count, abandon and take the quest again.
   accept 2460
@@ -237,14 +238,14 @@ step Shenthul in the Cleft of Shadow
 
 step Across the river to the Sludge Fen
   only Rogue
-  when way poisons
+  when done pick-poisons
   when onquest 2458
   zone The Barrens
   enter "The Barrens"
 
 step Taskmaster Fizzule by the Venture Co. tower
   only Rogue
-  when way poisons
+  when done pick-poisons
   when onquest 2458
   zone The Barrens
   tip Leave Orgrimmar by the front gate. Head southwest through Durotar, cross the river and keep west to the Sludge Fen.
@@ -256,7 +257,7 @@ step Taskmaster Fizzule by the Venture Co. tower
 
 step The Venture Co. tower
   only Rogue
-  when way poisons
+  when done pick-poisons
   when onquest 2478
   tip Pick Pocket Foreman Silixiz outside for the key: killing him does not give it. Inside, the drones die to one Ambush. Gallywix on the top floor is a level 23 elite: open with Ambush, then Gouge, Evasion and a healing potion. His lockbox poisons you until Serge Hinott cures it.
   collect 8072 quest 2478.5 "Pick Pocket Foreman Silixiz for Silixiz's Tower Key"
@@ -294,19 +295,19 @@ step Back across the river if you are still at the tower
 
 step Leave Shenthul's salute for later
   only Rogue
-  when way later
+  when !done pick-poisons
   when onquest 2460
   abandon 2460
 
 step Leave Fizzule's assignment for later
   only Rogue
-  when way later
+  when !done pick-poisons
   when onquest 2458
   abandon 2458
 
 step Shenthul and Rekkul
   only Rogue
-  when way poisons
+  when done pick-poisons
   when onquest 2478
   zone Orgrimmar
   tip From the Crossroads, fly to Orgrimmar. From the tower, cross the river east and turn northeast for the city gate.
@@ -415,7 +416,7 @@ step Back to Orgrimmar
 
 step The Undercity zeppelin
   zone Durotar
-  keep boarding Take the zeppelin bound for the Undercity.
+  note "Take the zeppelin bound for the Undercity."
   goto 50.82,13.54 "Undercity zeppelin" r 25
 
 step Back in Tirisfal

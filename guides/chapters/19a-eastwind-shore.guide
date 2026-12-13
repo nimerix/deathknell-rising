@@ -4,7 +4,7 @@ zone Thousand Needles
 levels 42-44
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 4
+version 5
 next deathknell-rising/horde/undead-solo/camp-mojache
 
 step Fizzle and Razzeric at Mirage Raceway
@@ -84,7 +84,7 @@ step Stoley and Yeh'kinya in Steamwheedle Port
   accept 3520
 
 step The Steamwheedle docks
-  keep boarding Board the ship for Powderfuse Port.
+  note "Board the ship for Powderfuse Port."
   goto 68.58,22.99 "Powderfuse Port boat" r 25
 
 # Carried pirate jobs must not place the player beyond the Flats on load.
@@ -111,7 +111,7 @@ step The docks
 step The northern Eastsea camp
   kill 257915 x8 quest 95122.1 only Horde
   kill 257916 x8 quest 95122.2 only Horde
-  collect 268346 x5 quest 95123.1 only Horde
+  collect 268346 x5 quest 95123.1 only Horde @78.27,37.38 map 2548 live
 
 step Wharfmaster Whizzbuzz
   turnin 95122 only Horde
@@ -127,7 +127,7 @@ step Captain Bentcoin and the southern ship
 step The admiral's ship
   tip Pull the other pirates on the upper deck separately before challenging Lamora. Loot his key and open the chest on the lowest deck.
   kill 257861 quest 95124.1
-  collect 268506 quest 95124.2
+  collect 268506 quest 95124.2 @90.52,29.28 map 2548 live
   use 268505 quest 95165.2 @90.63,29.45 live
 
 step The northernmost ship

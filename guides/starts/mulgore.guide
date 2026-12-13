@@ -1,7 +1,7 @@
 guide deathknell-rising/horde/solo-starts/mulgore
 title Camp Narache, Bloodhoof Village and Thunder Bluff
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 5
+version 6
 faction Horde
 race Tauren
 levels 1-12
@@ -161,7 +161,7 @@ step Mull Thunderhorn
   accept 759
 
 step The vision at the tribal fire
-  use 4823 anywhere
+  use 4823 @46.80,61.12 live
   tip Follow the ghost wolf west and north from Bloodhoof to Seer Wiserunner.
 
 step Seer Wiserunner
@@ -235,21 +235,21 @@ step Racial class trainers in Bloodhoof
 step Adult Plainstrider
   only Hunter
   accept 6061
-  use 15914 anywhere
+  use 15914 @42.87,59.08 map 1412 live
   kill 2956 quest 6061.1 "Tame Adult Plainstrider" -- Use the rod on the living animal.
   turnin 6061
 
 step Prairie Stalker
   only Hunter
   accept 6087
-  use 15915 anywhere
+  use 15915 @46.54,54.88 map 1412 live
   kill 2959 quest 6087.1 @46.54,54.88 live "Tame Prairie Stalker" -- Use the rod on the living animal.
   turnin 6087
 
 step Swoop
   only Hunter
   accept 6088
-  use 15916 anywhere
+  use 15916 @45.53,54.61 map 1412 live
   kill 2970 quest 6088.1 "Tame Swoop" -- Use the rod on the living animal.
   turnin 6088
   accept 6089

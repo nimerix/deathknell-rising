@@ -1,7 +1,7 @@
 guide deathknell-rising/horde/undead-solo/elderwild
 title The Horde outpost at Elderwild
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 5
+version 6
 faction Horde
 levels 55-57
 next deathknell-rising/horde/undead-solo/everlook-winterfall
@@ -10,26 +10,29 @@ zone Winterspring
 step Everlook before the gorge
   getfp "Everlook"
   sethome "Everlook"
-  way gorge "Cross Darkwhisper Gorge with Evie's shroud and visit Elderwild" either
-  way stay "Stay in Winterspring and continue the main route" either
+
+step The gorge or Winterspring
+  label pick-gorge
+  task "Cross Darkwhisper Gorge with Evie's shroud and visit Elderwild" -- Check this task to take this route.
+  note "If you skip this step, stay in Winterspring and continue the main route."
   note "The gorge contains elite demons. The shroud reduces detection for ten minutes in Winterspring. Both routes continue from Everlook."
 
 step Before the gorge
-  when way gorge
+  when done pick-gorge
   level 55 grind 7450 -- Hunt Ragged Owlbeasts around the western hot springs until Evie offers the shroud.
 
 step Evie Whirlbrew
-  when way gorge
+  when done pick-gorge
   accept 92859
 
 step Owls and chimaeras just south of Everlook
-  when way gorge
+  when done pick-gorge
   collect 281242 x5 quest 92859.2 npc 7455 @60.70,41.18 era
   collect 281241 x5 quest 92859.1 npc 7448 @61.19,41.70 era
   tip Hunt both on the same loop south of town. Flying owls drop the feathers. Owlbeasts do not.
 
 step Evie’s shroud
-  when way gorge
+  when done pick-gorge
   turnin 92859
 
 step Moontouched owlbeasts on the road south
@@ -42,7 +45,7 @@ step Strange Sources at the mouth of the gorge
   complete 4842 @59.82,74.25 era -- Get credit at the entrance. If you’re staying in Winterspring, turn back here.
 
 step The entrance to Darkwhisper Gorge
-  skipto everlook when way stay
+  skipto everlook when !done pick-gorge
   goto 59.82,74.25 "Darkwhisper Gorge entrance" era
 
 step Pets in the gorge
@@ -50,8 +53,8 @@ step Pets in the gorge
   task "Dismiss your pet at the entrance so it cannot draw a patrol."
 
 step The western tunnel
-  when way gorge
-  use 281234 anywhere -- Drink the potion before the first patrol.
+  when done pick-gorge
+  use 281234 @59.82,74.25 map 1452 era -- Drink the potion before the first patrol.
   goto 51.20,83.69 "Tunnel to Mount Hyjal" era
   tip Wait for a clear gap between patrols. At the green pool, turn northwest into the tunnel and keep right at the four pillars. Refresh the shroud before it expires.
 
@@ -62,7 +65,7 @@ step Thark Gorax in the foothills
   task "Call or summon your pet again on the Hyjal side." only Hunter,Warlock
 
 step Bluebell at the foothills
-  getfp "Tainted Foothills"
+  getfp "Tainted Foothills" @55.00,82.77 map 2482 live
 
 step Hyacinth beside Fraxinus
   accept 91754
@@ -71,7 +74,7 @@ step Hyacinth beside Fraxinus
 step Leaves and soil on the workshop road
   along until shrubs
   collect 247892 x12 quest 91755.1 -- Take leaves from any shrubs you fight. Save the main hunt for Kaylaena.
-  collect 247889 x6 quest 91754.1
+  collect 247889 x6 quest 91754.1 @56.26,82.18 map 2482 live
 
 step Kaylaena at the workshop
   accept 92594
@@ -119,8 +122,8 @@ step Felflick at the slime pools
   accept 95319
 
 step Crystals around the pools
-  collect 274412 x8 quest 95319.1
-  collect 268990 quest 95319.2
+  collect 274412 x8 quest 95319.1 @47.21,74.04 map 2482 live
+  collect 268990 quest 95319.2 @48.07,82.64 map 2482 live
 
 step The crow near the pristine crystal
   when onquest 95317
@@ -130,7 +133,7 @@ step The crow near the pristine crystal
 
 step Pinecones before returning to Felflick
   when onquest 96262
-  collect 273304 x10 quest 96262.1
+  collect 273304 x10 quest 96262.1 @48.15,87.99 map 2482 live
   turnin 96262
 
 step Felflick’s enemies
@@ -166,11 +169,11 @@ step Leave unfinished notes
 
 step Healthy pines by the foothills
   when onquest 96262
-  collect 273304 x10 quest 96262.1
+  collect 273304 x10 quest 96262.1 @48.15,87.99 map 2482 live
   turnin 96262
 
 step The bone pile
-  interact 652449 quest 96435.1
+  interact 652449 quest 96435
   turnin 96435
 
 step Brerufa outside the burrow
@@ -197,15 +200,15 @@ step The elders at Barkskin Burrow
   talk 256627 quest 91697.2
   turnin 91697
   accept 93826
-  accept 93832
-  accept 95107 optional -- Only take the chief's staff if you can pull him alone.
+  accept 93832 "Shatter the Stonewatchers" npc 256627 @21.77,78.98 map 2482 live
+  accept 95107 "Deeproar Down" optional npc 256627 @21.77,78.98 map 2482 live -- Only take the chief's staff if you can pull him alone.
 
 step Suma Mossmane
   accept 93825
 
 step Moonveil moss across the valley
   along until moonveil
-  collect 262802 x12 quest 93825.1
+  collect 262802 x12 quest 93825.1 @22.05,73.11 map 2482 live
 
 step Thobon and the veteran on the way to the Horde camp
   accept 93827
@@ -219,7 +222,7 @@ step Zet’gan’s scouts
 
 step Silphium among the ruins
   along until elderwildherbs
-  collect 274979 x12 quest 96616.1
+  collect 274979 x12 quest 96616.1 @27.43,43.84 map 2482 live
 
 step The scabbard overlooking Elderwild
   turnin 92100 object 654121
@@ -230,11 +233,11 @@ step The scabbard overlooking Elderwild
 step The ruined base
   kill 249247 x3 quest 95026.1
   kill 249228 x12 quest 95026.2
-  kill 249237 x6 quest 93832.1
+  kill 249237 x6 quest 93832.1 @22.89,46.00 map 2482 live
 
 step Silphium east of the ruins
   label elderwildherbs
-  collect 274979 x12 quest 96616.1
+  collect 274979 x12 quest 96616.1 @27.43,43.84 map 2482 live
 
 step Shalla’kal on the eastern path
   accept 93615
@@ -278,7 +281,7 @@ step Wormwing nests below the shrine
   label wormwing
   collect 263028 x16 quest 93827.1
   collect 268997 x18 quest 92147.1
-  collect 273164 x8 quest 96252.1
+  collect 273164 x8 quest 96252.1 @52.94,60.51 map 2482 live
   collect 268998 quest 91883.1
   tip Zarrat is stealthed near the nests. Pull her after clearing the closest harpies.
 
@@ -289,7 +292,7 @@ step The shrine keepers
 
 step Moonveil moss on the way to the Deadwood camps
   label moonveil
-  collect 262802 x12 quest 93825.1
+  collect 262802 x12 quest 93825.1 @36.42,66.79 map 2482 live
 
 step Owl nests at the Deadwood camps
   label feathers
@@ -298,8 +301,8 @@ step Owl nests at the Deadwood camps
 step The Deadwood camps
   kill 252116 x8 quest 93826.1
   kill 252096 x8 quest 93826.2
-  kill 259875 quest 95107.1 optional -- Only if you can pull the chief away from the guards.
-  collect 268507 quest 95107.2 optional
+  kill 259875 quest 95107.1 optional @29.22,62.18 map 2482 live -- Only if you can pull the chief away from the guards.
+  collect 268507 quest 95107.2 optional @29.22,62.18 map 2482 live
 
 step Whisperfur and the Barkskin cage
   talk 255771 quest 93615.2
@@ -318,15 +321,15 @@ step Out of Deadwood Den
 step The chief's staff
   when onquest 95107
   when has 268507
-  turnin 95107
+  turnin 95107 "Deeproar Down" npc 256650 @21.77,79.37 map 2482 live
 
 step Leave the occupied den
   when onquest 95107
-  abandon 95107
+  abandon 95107 "Deeproar Down"
 
 step The elders in Barkskin Burrow
   turnin 93826
-  turnin 93832
+  turnin 93832 "Shatter the Stonewatchers" npc 256627 @21.77,78.98 map 2482 live
 
 step Suma and Thobon on the way out
   turnin 93825
@@ -376,7 +379,7 @@ step The trail to Dae'gun
 step Summit of Eternity
   kill 249229 x12 quest 95793.1 optional -- Take easy pulls on the road. Finish in the ruins after the delivery.
   collect 274949 x3 quest 91794.2 npc 249229 optional
-  collect 253249 quest 91794.1 optional
+  collect 253249 quest 91794.1 optional @49.72,37.13 map 2482 live
   turnin 96991
   accept 92017
 
@@ -407,7 +410,7 @@ step Sebelia's message for Innkeeper Vizzie
   accept 93406
 
 step Missing mail in the yeti caves
-  collect 258323 x4 quest 93406.1 npc 7458
+  collect 258323 x4 quest 93406 npc 7458
 
 step The innkeeper's reply
   turnin 93406
@@ -450,18 +453,18 @@ step Sentinels on the tower road
   along until standards
   kill 249229 x12 quest 95793.1
   collect 274949 x3 quest 91794.2 npc 249229
-  collect 253249 quest 91794.1
+  collect 253249 quest 91794.1 @49.72,37.13 map 2482 live
 
 step Wire as you enter the ruins
   when onquest 92011
   along until salvage
-  collect 250775 x5 quest 92011.1
+  collect 250775 x5 quest 92011.1 @50.12,37.23 map 2482 live
 
 step Salvage around the tower
   when onquest 92011
   along until salvage
-  collect 269244 x5 quest 92011.2
-  collect 269246 x5 quest 92011.3
+  collect 269244 x5 quest 92011.2 @47.60,35.44 map 2482 live
+  collect 269246 x5 quest 92011.3 @48.27,33.40 map 2482 live
 
 step Maerion at the north end of the ruins
   zone Mount Hyjal
@@ -492,15 +495,15 @@ step The Horde standard
   label standards
   kill 249229 x12 quest 95793.1
   collect 274949 x3 quest 91794.2 npc 249229
-  collect 253249 quest 91794.1
+  collect 253249 quest 91794.1 @49.72,37.13 map 2482 live
   tip Loot scraps from the sentinels. The flags stand around the ruined base.
 
 step Finish the salvage as you head west
   label salvage
   when onquest 92011
-  collect 250775 x5 quest 92011.1
-  collect 269244 x5 quest 92011.2
-  collect 269246 x5 quest 92011.3
+  collect 250775 x5 quest 92011.1 @50.12,37.23 map 2482 live
+  collect 269244 x5 quest 92011.2 @47.60,35.44 map 2482 live
+  collect 269246 x5 quest 92011.3 @48.27,33.40 map 2482 live
 
 step The western camps
   turnin 96959
@@ -556,7 +559,7 @@ step Back to Everlook if you already visited Trull
 
 step Bloodvenom Post from Everlook
   label everlook
-  when way stay
+  when !done pick-gorge
   when onquest 4741
   zone Winterspring
   goto 60.47,36.30 "Everlook flight master"

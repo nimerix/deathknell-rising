@@ -1,7 +1,7 @@
 guide deathknell-rising/horde/undead-solo/barrens
 title The Barrens and Sun Rock Retreat
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 5
+version 6
 faction Horde
 levels 18-24
 zone Silverpine Forest
@@ -14,7 +14,7 @@ step Fly to the Undercity
 step The zeppelin tower
   only Undead
   zone Tirisfal Glades
-  keep boarding Take the zeppelin bound for Orgrimmar.
+  note "Take the zeppelin bound for Orgrimmar."
   goto 60.74,58.87 "Orgrimmar zeppelin" r 25
 
 step Across the sea to Durotar
@@ -246,7 +246,7 @@ step Silithid mounds on the way south
   collect 5058 x12 quest 868.1
 
 step Sulhasa at the Bael Modan road
-  accept 98093
+  accept 98093 @47.93,77.62 map 1413 era
 
 step Stalkers on the way to Gann
   along until sulhasa
@@ -279,7 +279,7 @@ step Finish Sulhasa’s hunt on the way back
   kill 3238 x7 quest 98093.2
 
 step Sulhasa
-  turnin 98093
+  turnin 98093 @47.93,77.62 map 1413 era
 
 step Pathfinders and Kuz at Blackthorn Ridge
   along until kuz
@@ -366,17 +366,18 @@ step Crossroads hand-ins
 step The succubus quest
   only Warlock
   tip Start in Orgrimmar now for the Malaka'jin stop. The binding follows the Camp Taurajo visit after Ashenvale.
-  way succubus "Bind the succubus on this trip" either
-  way skip "Keep the voidwalker for now" either
+  label pick-succubus
+  task "Bind the succubus on this trip" -- Check this task to take this route.
+  note "If you skip this step, keep the voidwalker for now."
 
 step Fly to Orgrimmar for Gan'rul
   only Warlock
-  when way succubus
+  when done pick-succubus
   fly "Orgrimmar"
 
 step Gan'rul Bloodeye and Cazul
   only Warlock
-  when way succubus
+  when done pick-succubus
   zone Orgrimmar
   tip Both stand in the Cleft of Shadow under the Valley of Strength.
   accept 1507

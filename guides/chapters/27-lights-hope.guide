@@ -4,15 +4,16 @@ levels 57-60
 zone Eastern Plaguelands
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 5
+version 6
 
 # Enters from the Western Plaguelands chapter at the Thondroril crossing, with
 # Little Pamela, the termite jar, the reports for Mulgris and Vandis
 # and the report for Duke Nicholas.
 
 step Taelan's hammer
-  way hammer "Fetch Taelan's hammer from Mercutio in the Undercroft" either
-  way skip "Skip Tirion's hammer and the Northdale symbol" either
+  label pick-hammer
+  task "Fetch Taelan's hammer from Mercutio in the Undercroft" -- Check this task to take this route.
+  note "If you skip this step, leave out Tirion's hammer and the Northdale symbol."
   note "Mercutio calls several bodyguards. Skip the hammer if you cannot handle the ambush."
 
 step The fallen Skyborne by the river
@@ -34,7 +35,7 @@ step Carrion grubs on the southern road
 
 step The rocks below the falls
   turnin 7790 object 668183 @4.04,32.99 live
-  accept 8152 object 668183 @4.04,32.99 live
+  accept 8152 "Rapid Escape" object 668183 @4.04,32.99 live
   tip A plague eater may rise from the water. Hunt Tirion's runts, plaguebats and grubs on the way to the falls and back south.
 
 step Nathanos Blightcaller at the Marris Stead
@@ -117,9 +118,9 @@ step Plaguehounds and noxious bats on the way to the chapel
 step Orthas in Corin's Crossing
   only Paladin
   accept 84318
-  collect 227686 quest 84318.1
+  collect 227686 quest 84318.1 @53.48,58.58 map 1423 live
   turnin 84318
-  accept 84319
+  accept 84319 "Oh No Ye Don't!" npc 228619 @53.45,58.53 map 1423 live
 
 step Living Rot in Corin's Crossing
   when !turnedin 5241
@@ -143,7 +144,7 @@ step Carlin Redpath
   accept 5211
 
 step The Argent Medic
-  turnin 8152 npc 16284 @70.88,48.21 live
+  turnin 8152 "Rapid Escape" npc 16284 @70.88,48.21 live
   accept 97986 npc 16284 @70.88,48.21 live
 
 step Caretaker Alen
@@ -197,7 +198,7 @@ step Armor from the horrors in Plaguewood
   only Paladin
   when onquest 84319
   along until armor
-  collect 227689 quest 84319.1
+  collect 227689 quest 84319.1 @36.88,17.67 map 1423 live
 
 step The termite mounds along the western road
   when onquest 5901
@@ -222,7 +223,7 @@ step Orthas's armor
   label armor
   only Paladin
   when onquest 84319
-  collect 227689 quest 84319.1
+  collect 227689 quest 84319.1 @21.77,26.67 map 1423 live
 
 step The Plaguewood mounds
   label mounds
@@ -273,7 +274,7 @@ step Tirion's story told
   turnin 5742
 
 step Tirion's request
-  when way hammer
+  when done pick-hammer
   accept 5781
 
 step Nathanos Blightcaller
@@ -397,7 +398,7 @@ step Carlin and Alen at Light's Hope
 
 step Return to Orthas in Corin's Crossing
   only Paladin
-  turnin 84319
+  turnin 84319 "Oh No Ye Don't!" npc 228619 @53.45,58.53 map 1423 live
 
 # Older saves can reach the chapel with the northeast errands still open.
 # Sweep west from Northdale, then deliver the remaining reports together.

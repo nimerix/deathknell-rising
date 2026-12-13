@@ -1,7 +1,7 @@
 guide deathknell-rising/horde/undead-solo/camp-mojache
 title Camp Mojache, the Woodpaw camps and the Forgotten Coast
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 4
+version 5
 faction Horde
 levels 42-47
 zone Thousand Needles
@@ -36,7 +36,7 @@ step The robot in Feral Scar Vale
 
 step Vale screechers near the road
   kill 5308 x3 @52.29,49.19 -- Stop after each kill to capture its spirit.
-  use 10699 anywhere -- Use the bramble on the fresh corpse.
+  use 10699 @52.29,49.19 map 1444 era -- Use the bramble on the fresh corpse.
   talk 8612 quest 3520.1 @52.29,49.19 -- Speak to the spirit before the next pull.
 
 step North from Feralas
@@ -55,7 +55,7 @@ step Western pylon
 step The eastern pylon at Bristleback Retreat
   when onquest 92914
   when !complete 92914
-  keep phasing Approaching the eastern pylon gives credit for Strange Pylons.
+  note "Approaching the eastern pylon gives credit for Strange Pylons."
   goto 73.01,23.64 "Eastern pylon" live r 15
   tip Check that both the western and eastern pylons count before heading south to the temple.
 
@@ -99,7 +99,7 @@ step Mordent's journal
   turnin 93644
 
 step Upstairs in the temple
-  collect 255662 quest 96018.1 @46.02,78.06 live
+  collect 255662 quest 96018 @46.02,78.06 live
 
 step Unstable mana rifts
   goto 47.24,64.18 "Unstable Mana Rift" live

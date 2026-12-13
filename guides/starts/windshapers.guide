@@ -1,7 +1,7 @@
 guide deathknell-rising/horde/solo-starts/windshapers
 title Valanaar, the Windshapers and the skycutter
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 4
+version 5
 faction Horde
 race Skyborne
 levels 8-13
@@ -125,7 +125,7 @@ step Valennia’s briefing below the spires
   accept 92646
 
 step Rohashi Spires
-  keep instance Take the portal inside the shrine to reach the upper ledge.
+  note "Take the portal inside the shrine to reach the upper ledge."
   goto 65.6,50.3 "Portal to Rohashi Spires" live
 
 step The peacekeepers above the spires
@@ -163,21 +163,21 @@ step Elayaa's referral at the start of the taming lessons
 step Windsong Crawler
   only Hunter
   accept 94978 -- Skip this pickup if you took the lesson with the referral.
-  use 267272 anywhere
+  use 267272 @53.33,60.55 map 2521 live
   kill 254588 quest 94978.1 "Tame Windsong Crawler" -- Use the rod on the living animal.
   turnin 94978
 
 step Ornery Galestrider
   only Hunter
   accept 94979
-  use 267298 anywhere
+  use 267298 @50.23,82.55 map 2521 live
   kill 251707 quest 94979.1 "Tame Ornery Galestrider" -- Use the rod on the living animal.
   turnin 94979
 
 step Vuldren Alpha
   only Hunter
   accept 94013
-  use 264163 anywhere
+  use 264163 @60.54,70.21 map 2521 live
   kill 250874 quest 94013.1 @60.54,70.21 live "Tame Vuldren Alpha" -- Use the rod on the living animal.
   turnin 94013
   accept 94050
@@ -237,7 +237,7 @@ step Sessaria Skystride
   turnin 97257
 
 step Valanaar Skydocks
-  keep boarding Take the Windshapers’ skycutter for Mulgore at the west dock.
+  note "Take the Windshapers’ skycutter for Mulgore at the west dock."
   goto 58.06,80.41 "Windshapers’ skycutter to Mulgore" live r 25
 
 step Northern Mulgore

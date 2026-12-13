@@ -1,7 +1,7 @@
 guide deathknell-rising/horde/undead-solo/bandarion
 title Bandarion Keep and Shadowvale
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 5
+version 6
 faction Horde
 race Undead
 levels 11-13
@@ -82,12 +82,13 @@ step Danitha Morr and Jorin Croge
 step Redemption, the paladin's resurrection
   only Paladin
   tip Redemption raises other players. Learning it at 12 takes ten Linen Cloth and a trip to the eastern glades and back.
-  way redemption "Learn Redemption now" either
-  way skip "Skip Redemption on this solo route" either
+  label pick-redemption
+  task "Learn Redemption now" -- Check this task to take this route.
+  note "If you skip this step, leave out Redemption on this solo route."
 
 step Danitha Morr
   only Paladin
-  when way redemption
+  when done pick-redemption
   level 12
   accept 94427
 
@@ -101,7 +102,7 @@ step Carolai Anise in Brill
 step Into the Undercity
   zone Undercity
   enter "Undercity"
-  keep door The elevators below the Ruins of Lordaeron lead down to the city.
+  note "The elevators below the Ruins of Lordaeron lead down to the city."
 
 step Glix Xizzix
   zone Undercity
@@ -139,14 +140,14 @@ step Undercity trainers
 
 step Tanis Alderwood in the Trade Quarter
   only Paladin
-  when way redemption
+  when done pick-redemption
   zone Undercity
   turnin 94427
   accept 94434
 
 step Linen Cloth for Tanis
   only Paladin
-  when way redemption
+  when done pick-redemption
   zone Undercity
   tip Scarlet and Dalaran humanoids drop Linen Cloth; the Undercity Auction House sells it too.
   collect 2589 x10 quest 94434.1
@@ -155,13 +156,13 @@ step Linen Cloth for Tanis
 
 step Out of the Undercity
   only Paladin
-  when way redemption
+  when done pick-redemption
   zone Tirisfal Glades
   enter "Tirisfal Glades"
 
 step Back to Bandarion Keep
   only Paladin
-  when way redemption
+  when done pick-redemption
   zone Tirisfal Glades
   tip Take the elevators up to the Ruins of Lordaeron, then head west past Brill to Bandarion Keep.
   turnin 94435
@@ -171,7 +172,7 @@ step Back to Bandarion Keep
 
 step Deathguard Falgan at Venomweb Vale
   only Paladin
-  when way redemption
+  when done pick-redemption
   tip Falgan lies dead among the Scarlet Crusaders at the far east end of the glades; raised, he does not stay alive for long.
   task "Use the Symbol of Life on Falgan's body" @86.64,47.63 -- Lost it? Danitha Morr gives another
   turnin 94438
@@ -179,19 +180,19 @@ step Deathguard Falgan at Venomweb Vale
 
 step The Scarlet attack plans
   only Paladin
-  when way redemption
+  when done pick-redemption
   collect 264693 quest 94440.1
 
 step Brill on the way back to the keep
   only Paladin
-  when way redemption
+  when done pick-redemption
   when bound "Gallows' End Tavern"
   when !cooldown item 6948
   hearth "Gallows' End Tavern"
 
 step Redemption at Bandarion Keep
   only Paladin
-  when way redemption
+  when done pick-redemption
   turnin 94440 -- Deathguard Billmuth, downstairs
   accept 94441
   turnin 94441 -- Danitha Morr, upstairs: Redemption

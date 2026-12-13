@@ -4,7 +4,7 @@ levels 56-58
 zone Tanaris
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 5
+version 6
 next deathknell-rising/horde/undead-solo/the-bulwark
 
 step Sprinkle in Gadgetzan
@@ -37,7 +37,7 @@ step A scale from the last crater circuit
 
 step Torwa's last hunt
   accept 4301
-  use 11568 anywhere -- Open Torwa's pouch for the meat and pheromone mixture.
+  use 11568 @71.64,75.96 map 1449 era -- Open Torwa's pouch for the meat and pheromone mixture.
 
 step The stone above the eastern pylon
   goto 79.65,49.83 "Lar'korwi's stone" era

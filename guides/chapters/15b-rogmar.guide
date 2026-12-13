@@ -4,7 +4,7 @@ levels 35-41
 zone Stranglethorn Vale
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 5
+version 6
 next deathknell-rising/horde/undead-solo/stonard
 
 step Raptors north of Grom'gol
@@ -49,7 +49,7 @@ step Kebok if the shards brought you to level 37
   accept 209 only Horde
 
 step The Ratchet boat
-  keep boarding Board the ship for Ratchet.
+  note "Board the ship for Ratchet."
   goto 25.67,73.08 "Boat to Ratchet" era r 25
 
 step Ratchet
@@ -87,7 +87,7 @@ step Gadgetzan
   accept 95144
 
 step Steamwheedle Port
-  keep boarding Board the boat for Powderfuse Port.
+  note "Board the boat for Powderfuse Port."
   goto 68.58,22.99 "Powderfuse Port boat" r 25
 
 step Powderfuse Port
@@ -104,7 +104,7 @@ step Sleebo on the road west
   accept 96063
 
 step Rog'mar
-  getfp "Rog'mar"
+  getfp "Rog'mar" @59.58,45.12 map 2548 live
   sethome "Rog'mar"
   turnin 95141
   turnin 95062
@@ -116,17 +116,17 @@ step Rog'mar
 
 step The southern plains
   collect 271793 x6 quest 96107.1
-  collect 272004 x8 quest 96063.1
+  collect 272004 x8 quest 96063.1 @62.34,55.18 map 2548 live
   accept 96103
 
 step Turner's Logging Camp
   collect 263972 x10 quest 93788.1
-  interact 645516 -- Loot the small woodpiles among the trees.
+  interact 645516 "Bundle of Wood" @40.41,57.79 map 2548 live -- Loot the small woodpiles among the trees.
   use 271629 quest 95951.1 @37.45,65.76 live -- Fletch bundles until you have 20 spears.
 
 step Meadowsbrook farm
   kill 256383 x12 quest 93786.1
-  collect 262640 x6 quest 93787.1
+  collect 262640 x6 quest 93787.1 @44.58,79.74 map 2548 live
   tip Finish both jobs here, then hearth to Rog'mar if you can.
 
 step Hearth from Meadowsbrook
@@ -281,7 +281,7 @@ step Sleebo's roadside camp
   accept 96067
 
 step Test Sleebo's invention
-  kill 263369 quest 96067.1
+  kill 263369 quest 96067
   turnin 96067
 
 step Friz at Powderfuse Port
@@ -358,7 +358,7 @@ step The road to Windstead
 
 step The ogre cave near Windstead
   tip Work inward from the entrance and take mushrooms between pulls.
-  collect 268664 x8 quest 95261.2
+  collect 268664 x8 quest 95261.2 @73.31,24.69 map 2548 live
 
 step The Eastsea pirates on the way back to port
   when onquest 95119
@@ -416,7 +416,7 @@ step The quarry road
 step Cinderscale Quarry
   kill 262473 x8 quest 95792.1
   kill 262477 x4 quest 95792.2
-  collect 271611 quest 95934.1
+  collect 271611 quest 95934.1 @30.14,73.35 map 2548 live
 
 step Gelinda outside the quarry
   turnin 95792

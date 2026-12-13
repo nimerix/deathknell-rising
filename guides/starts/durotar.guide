@@ -1,7 +1,7 @@
 guide deathknell-rising/horde/solo-starts/durotar
 title Valley of Trials, Sen’jin and Razor Hill
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 5
+version 6
 faction Horde
 race Orc,Troll
 levels 1-12
@@ -259,21 +259,21 @@ step Tarshaw Jaggedscar at Razor Hill
 step Dire Mottled Boar
   only Hunter
   accept 6062
-  use 15917 anywhere
+  use 15917 @53.43,46.16 map 1411 era
   kill 3099 quest 6062.1 "Tame Dire Mottled Boar" -- Use the rod on the living animal.
   turnin 6062
 
 step Surf Crawler
   only Hunter
   accept 6083
-  use 15919 anywhere
+  use 15919 @58.85,28.34 map 1411 era
   kill 3107 quest 6083.1 "Tame Surf Crawler" -- Use the rod on the living animal.
   turnin 6083
 
 step Armored Scorpid
   only Hunter
   accept 6082
-  use 15920 anywhere
+  use 15920 @50.99,37.70 map 1411 era
   kill 3126 quest 6082.1 "Tame Armored Scorpid" -- Use the rod on the living animal.
   turnin 6082
   accept 6081

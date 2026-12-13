@@ -4,7 +4,7 @@ levels 32-33
 zone Thousand Needles
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 4
+version 5
 next deathknell-rising/horde/undead-solo/desolace
 
 step Any remaining deliveries from Mirage Raceway
@@ -37,7 +37,7 @@ step Highperch first if you are walking back to Freewind
 
 step Stolen supplies on the way through the canyon
   along until supplies
-  collect 279383 x8 quest 98069.1
+  collect 279383 x8 quest 98069.1 @26.92,47.15 map 1441 era
 
 step Screeching Gorge harpies
   tip Loot the crates as you clear the harpies. The windcallers are farther south.
@@ -47,7 +47,7 @@ step Screeching Gorge harpies
 
 step Last crates in the canyon
   label supplies
-  collect 279383 x8 quest 98069.1
+  collect 279383 x8 quest 98069.1 @26.81,52.15 map 1441 era
 
 step Highperch wyvern eggs
   collect 12356 x10 quest 4767.1 @11.83,33.18 era

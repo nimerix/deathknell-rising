@@ -4,7 +4,7 @@ levels 39-40
 zone Riverglades
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 5
+version 6
 next deathknell-rising/horde/undead-solo/kargath
 
 step The southern pass into the swamp
@@ -21,7 +21,7 @@ step Stonard
   accept 1418
 
 step The courier's corpse
-  collect 260452 quest 93663.1
+  collect 260452 quest 93663.1 @29.97,54.26 map 1435 era
 
 step Magtoor's camp
   turnin 93663

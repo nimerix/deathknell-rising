@@ -4,7 +4,7 @@ levels 41-43
 zone Stranglethorn Vale
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 5
+version 6
 next deathknell-rising/horde/undead-solo/eastwind-shore
 
 step Krazek if you missed him at the inn
@@ -18,7 +18,7 @@ step Stoley's debt if you missed Sea Wolf MacKinley
   accept 2872 only Horde
 
 step The Ratchet boat
-  keep boarding This ship crosses to Ratchet in the Barrens.
+  note "This ship crosses to Ratchet in the Barrens."
   goto 25.67,73.08 "Boat to Ratchet" r 25
 
 step Ratchet wharf
@@ -40,32 +40,33 @@ step Strahad Farsan's Felsteed
 
 step Riding in Kalimdor
   only Orc,Troll,Tauren,Skyborne,!Warlock
-  way mount "Learn riding and choose a mount" either
-  way stay "Continue to Brackenwall" either
+  label pick-mount
+  task "Learn riding and choose a mount" -- Check this task to take this route.
+  note "If you skip this step, continue to Brackenwall."
   note "Bind at Ratchet for the return. Skip this trip if you already ride or cannot afford training."
 
 step Innkeeper Wiley
   only Orc,Troll,Tauren,Skyborne,!Warlock
-  when way mount
+  when done pick-mount
   sethome "Ratchet"
 
 step Flight to Orgrimmar
   only Orc,!Warlock
-  when way mount
+  when done pick-mount
   fly "Orgrimmar"
 
 step Kildar at the Valley of Honor stables
   only Orc,!Warlock
-  when way mount
+  when done pick-mount
   zone Orgrimmar
   accept 97194
-  talk 4752 quest 97194.1
+  talk 4752 quest 97194
   train 4752 -- Learn Apprentice Riding.
   train class optional
 
 step Ogunaro Wolfrunner
   only Orc,!Warlock
-  when way mount
+  when done pick-mount
   turnin 97194
   accept 96994
   talk 267299 quest 96994.1
@@ -77,16 +78,16 @@ step Ogunaro Wolfrunner
 
 step Xar'Ti in Sen'jin Village
   only Troll,!Warlock
-  when way mount
+  when done pick-mount
   zone Durotar
   enter "Durotar"
   accept 97200
-  talk 7953 quest 97200.1
+  talk 7953 quest 97200
   train 7953 -- Learn Apprentice Riding.
 
 step Zjolnir and the riding raptors
   only Troll,!Warlock
-  when way mount
+  when done pick-mount
   zone Durotar
   turnin 97200
   accept 96989
@@ -98,28 +99,28 @@ step Zjolnir and the riding raptors
 
 step The Thunder Bluff flight
   only Tauren,Skyborne
-  when way mount
+  when done pick-mount
   fly "Thunder Bluff"
 
 step The Thunder Bluff lifts
   only Tauren,Skyborne
-  when way mount
+  when done pick-mount
   zone Thunder Bluff
   train class optional only Tauren
   goto 35.69,63.08 "Thunder Bluff lift landing"
 
 step Kar Stormsinger in Bloodhoof Village
   only Tauren
-  when way mount
+  when done pick-mount
   zone Mulgore
   enter "Mulgore"
   accept 97204
-  talk 3690 quest 97204.1
+  talk 3690 quest 97204
   train 3690 -- Learn Apprentice Riding.
 
 step Harb Clawhoof and the riding kodos
   only Tauren
-  when way mount
+  when done pick-mount
   zone Mulgore
   turnin 97204
   accept 96982
@@ -131,23 +132,23 @@ step Harb Clawhoof and the riding kodos
 
 step The northern Mulgore dock
   only Skyborne
-  when way mount
+  when done pick-mount
   zone Mulgore
-  keep boarding Take the Windshapers' skycutter back to Valanaar.
+  note "Take the Windshapers' skycutter back to Valanaar."
   goto 34.30,25.65 "Mulgore skycutter landing" live
   enter "Zephras Isle"
 
 step Fairweather Stables west of Valanaar
   only Skyborne
-  when way mount
+  when done pick-mount
   zone Zephras Isle
   accept 97205
-  talk 265756 quest 97205.1
+  talk 265756 quest 97205
   train 265756 -- Learn Apprentice Riding.
 
 step Genn and the riding galestriders
   only Skyborne
-  when way mount
+  when done pick-mount
   zone Zephras Isle
   turnin 97205
   accept 96996
@@ -159,7 +160,7 @@ step Genn and the riding galestriders
 
 step Back to Innkeeper Wiley
   only Orc,Troll,Tauren,Skyborne,!Warlock
-  when way mount
+  when done pick-mount
   when bound "Ratchet"
   when has 6948
   when !cooldown item 6948
@@ -168,16 +169,16 @@ step Back to Innkeeper Wiley
 
 step Skycutter if your hearthstone is unavailable
   only Skyborne
-  when way mount
+  when done pick-mount
   when zone "Zephras Isle"
   zone Zephras Isle
-  keep boarding Return to Mulgore on the Windshapers' skycutter.
+  note "Return to Mulgore on the Windshapers' skycutter."
   goto 58.06,80.41 "West dock" live
   enter "Mulgore"
 
 step Return from Mulgore
   only Tauren,Skyborne
-  when way mount
+  when done pick-mount
   when zone "Mulgore"
   zone Thunder Bluff
   enter "Thunder Bluff"
@@ -186,7 +187,7 @@ step Return from Mulgore
 
 step Return from Orgrimmar
   only Orc,!Warlock
-  when way mount
+  when done pick-mount
   when zone "Orgrimmar"
   zone Orgrimmar
   goto 45.28,63.75 "Orgrimmar flight master" era
@@ -194,7 +195,7 @@ step Return from Orgrimmar
 
 step Return from Sen'jin Village
   only Troll,!Warlock
-  when way mount
+  when done pick-mount
   when zone "Durotar"
   zone The Barrens
   enter "Ratchet"
@@ -257,7 +258,7 @@ step Drazzit's camp
 step Wyrmtail and scales among the nests
   label nests
   along until drazzit
-  collect 280092 x10 quest 98231.1
+  collect 280092 x10 quest 98231.1 @41.52,72.18 map 1445 era
   collect 279934 x20 quest 98215.1
 
 step Searing hatchlings and whelps east of camp
@@ -269,7 +270,7 @@ step Searing hatchlings and whelps east of camp
 
 step Last plants and scales on the return
   label drazzit
-  collect 280092 x10 quest 98231.1
+  collect 280092 x10 quest 98231.1 @44.97,73.06 map 1445 era
   collect 279934 x20 quest 98215.1
 
 step Drazzit and Gizzix

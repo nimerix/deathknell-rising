@@ -4,7 +4,7 @@ levels 51-55
 zone Felwood
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 4
+version 5
 next deathknell-rising/horde/undead-solo/elderwild
 
 step Dreka'Sur at Bloodvenom Post
@@ -127,12 +127,13 @@ step Donova Snowden at Frostfire Hot Springs
   accept 4842
 
 step Linken's elixir
-  way elixir "Take the elixir trip through Feralas and Gadgetzan" either
-  way direct "Skip the elixir and stay alive" either
+  label pick-elixir
+  task "Take the elixir trip through Feralas and Gadgetzan" -- Check this task to take this route.
+  note "If you skip this step, leave out the elixir and stay alive."
   note "The elixir kills you so you can speak to a ghost in Tanaris. Skip this trip on a no-death run."
 
 step The Videre Elixir
-  when way elixir
+  when done pick-elixir
   when turnedin 3908
   accept 3909
 
@@ -164,12 +165,12 @@ step Talo's report
   turnin 4120
 
 step Northspring harpies
-  when way elixir
+  when done pick-elixir
   when onquest 3909
   accept 3063
 
 step The Twin Colossals road
-  skipto returnflight when way direct
+  skipto returnflight when !done pick-elixir
   skipto returnflight when !onquest 3909
   goto 45.12,25.57 "Gregan Brewspewer" era
 
@@ -299,20 +300,20 @@ step Umi Rumplesnicker
   accept 977
 
 step The flight to Tanaris
-  when way elixir
+  when done pick-elixir
   when onquest 3912
   goto 60.47,36.30 "Everlook flight master"
   fly "Gadgetzan"
 
 step A ghost near Gadgetzan
-  when way elixir
+  when done pick-elixir
   when onquest 3912
   zone Tanaris
   use 11243 @53.81,29.06 era -- Drink the elixir at the graveyard, then release your spirit.
   tip Stay dead until you have spoken to Gaeriyan.
 
 step Gaeriyan north of the graveyard
-  when way elixir
+  when done pick-elixir
   when onquest 3912
   turnin 3912
   accept 3913
@@ -357,77 +358,77 @@ step The short way to Bloodvenom Post
 step Ekkal's report for Ursolan
   skipto bloodvenom when !rep "Timbermaw Hold" Neutral
   zone Azshara
-  accept 86752
+  accept 86752 "Report to Rageroar" npc 235903 @42.00,38.88 map 1447 era
 
 step Furze on the road to Ursolan
-  accept 86799
+  accept 86799 "Encroaching Corruption" npc 235909 @45.27,22.34 map 1447 era
 
 step Ursolan
-  turnin 86752
-  accept 86791
-  turnin 86799
-  accept 86804
+  turnin 86752 "Report to Rageroar" npc 236573 @42.28,20.13 map 1447 era
+  accept 86791 "Missing Blackmaw Scouts" npc 236573 @42.28,20.13 map 1447 era
+  turnin 86799 "Encroaching Corruption" npc 235906 @41.67,19.54 map 1447 era
+  accept 86804 "An Unlikely Source" npc 235906 @41.67,19.54 map 1447 era
 
 step The cauldron in the Legashi Encampment
-  turnin 86804
-  accept 86925
+  turnin 86804 "An Unlikely Source" object 506307 @57.70,21.02 map 1447 era
+  accept 86925 "Toil and Trouble" object 506307 @57.70,21.02 map 1447 era
 
 step Korsa outside Legashi Stronghold
-  turnin 86791
-  accept 86777
-  accept 86792
+  turnin 86791 "Missing Blackmaw Scouts" npc 236770 @63.01,21.43 map 1447 era
+  accept 86777 "Master Feardred" npc 236770 @63.01,21.43 map 1447 era
+  accept 86792 "Thinning Their Forces" npc 236770 @63.01,21.43 map 1447 era
 
 step Legashi Stronghold
-  kill 236874 x6 quest 86792.1
-  kill 236867 x4 quest 86792.2
-  kill 236876 x2 quest 86792.3
-  collect 235645 quest 86925.1
+  kill 236874 x6 quest 86792.1 @62.25,20.82 map 1447 era
+  kill 236867 x4 quest 86792.2 @62.56,19.88 map 1447 era
+  kill 236876 x2 quest 86792.3 @63.75,19.48 map 1447 era
+  collect 235645 quest 86925.1 @63.75,19.48 map 1447 era
   tip Any Legashi satyr can drop the firewater recipe.
 
 step Graal's cage
-  accept 86796
+  accept 86796 "Later, Satyr" npc 237007 @66.58,14.58 map 1447 era
   tip Clear the path near the tents and wooden gate before freeing him. Pairs of satyrs can ambush the escort.
-  complete 86796 -- Stay beside Graal until he is clear of the stronghold.
+  complete 86796 "Later, Satyr" -- Stay beside Graal until he is clear of the stronghold.
 
 step Master Feardred in the encampment
-  collect 235334 quest 86777.1
+  collect 235334 quest 86777.1 @61.55,23.20 map 1447 era
 
 step Korsa
-  turnin 86796
-  turnin 86777
-  turnin 86792
-  accept 86797
+  turnin 86796 "Later, Satyr" npc 236770 @63.01,21.43 map 1447 era
+  turnin 86777 "Master Feardred" npc 236770 @63.01,21.43 map 1447 era
+  turnin 86792 "Thinning Their Forces" npc 236770 @63.01,21.43 map 1447 era
+  accept 86797 "Return to Rageroar" npc 236770 @63.01,21.43 map 1447 era
 
 step The firewater recipe
-  turnin 86925
-  accept 86926
+  turnin 86925 "Toil and Trouble" object 506307 @57.70,21.02 map 1447 era
+  accept 86926 "Felfire Burn, Cauldron Bubble" object 506307 @57.70,21.02 map 1447 era
 
 step Satyrweed and the fel mote
-  collect 235470 x5 quest 86926.1
-  collect 235471 quest 86926.2
+  collect 235470 x5 quest 86926.1 @57.93,22.13 map 1447 era
+  collect 235471 quest 86926.2 @61.46,25.11 map 1447 era
 
 step The Legashi cauldron
-  turnin 86926
-  accept 86927
+  turnin 86926 "Felfire Burn, Cauldron Bubble" object 506307 @57.70,21.02 map 1447 era
+  accept 86927 "Running Firewater" object 506307 @57.70,21.02 map 1447 era
 
 step Ursolan
-  turnin 86927
-  accept 86812
-  turnin 86797
-  accept 86798
+  turnin 86927 "Running Firewater" npc 235906 @41.67,19.54 map 1447 era
+  accept 86812 "Transmuted Tincture" npc 235906 @41.67,19.54 map 1447 era
+  turnin 86797 "Return to Rageroar" npc 236573 @42.28,20.13 map 1447 era
+  accept 86798 "Timbermaw Reinforcements" npc 236573 @42.28,20.13 map 1447 era
 
 step The stags and hippogryphs below Ursolan
-  complete 86812 @46.18,18.59 -- Weaken a green-glowing Mosshoof Courser or Thunderhead Skystormer, then use the Satyrweed Tincture. Do this three times.
+  complete 86812 "Transmuted Tincture" @46.18,18.59 -- Weaken a green-glowing Mosshoof Courser or Thunderhead Skystormer, then use the Satyrweed Tincture. Do this three times.
 
 step Elder Bramblesnap
-  turnin 86812
-  accept 86813
+  turnin 86812 "Transmuted Tincture" npc 235906 @41.67,19.54 map 1447 era
+  accept 86813 "Potential Panacea" npc 235906 @41.67,19.54 map 1447 era
 
 step Furze
-  complete 86813 @45.27,22.34 -- Give Furze Bramblesnap's Panacea.
+  complete 86813 "Potential Panacea" @45.27,22.34 -- Give Furze Bramblesnap's Panacea.
 
 step Elder Bramblesnap
-  turnin 86813
+  turnin 86813 "Potential Panacea" npc 235906 @41.67,19.54 map 1447 era
 
 step Back to the Valormok wind rider
   zone Azshara
@@ -519,7 +520,7 @@ step Eridan's supplies
   when onquest 4084
   turnin 4084
   accept 4005
-  use 11617 anywhere -- Open Eridan's Supplies.
+  use 11617 @51.35,81.51 map 1448 era -- Open Eridan's Supplies.
   collect 11169 x1 anywhere -- Keep the Book of Aquor, claws and heart for Tanaris.
 
 step The remains for Jessir
@@ -538,16 +539,16 @@ step Deadwood at Felpaw Village
 
 step Gorn One Eye inside Timbermaw Hold
   when onquest 86798
-  turnin 86798
-  accept 87346
+  turnin 86798 "Timbermaw Reinforcements" npc 11555 @65.18,2.68 map 1448 era
+  accept 87346 "Chieftain Bloodmaw" npc 11555 @65.18,2.68 map 1448 era
 
 step Chieftain Bloodmaw
   when onquest 87346
-  collect 236631 quest 87346.1 -- Pull him away from the other furbolgs.
+  collect 236631 quest 87346.1 @62.75,7.74 map 1448 era -- Pull him away from the other furbolgs.
 
 step Gorn One Eye
   when onquest 87346
-  turnin 87346
+  turnin 87346 "Chieftain Bloodmaw" npc 11555 @65.18,2.68 map 1448 era
 
 step Back to Winterspring
   zone Felwood
