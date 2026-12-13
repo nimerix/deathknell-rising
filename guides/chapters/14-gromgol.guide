@@ -1,0 +1,103 @@
+guide deathknell-rising/horde/undead-solo/gromgol
+title Grom'gol, Nesingwary's camp and the Bloodscalp ruins
+levels 34-36
+zone Stranglethorn Vale
+faction Horde
+folder Deathknell Rising 3.0 - Horde solo 1-60
+version 5
+next deathknell-rising/horde/undead-solo/mosh-ogg
+
+step Grom'gol Base Camp
+  sethome "Grom'gol Base Camp"
+  accept 568
+  turnin 1240
+  accept 581
+  accept 97453
+  getfp "Grom'gol"
+
+step Weeds below the camp
+  kill 269175 x6 quest 97453.1
+
+step Nerrist at Grom'gol
+  turnin 97453
+
+step Tusks and ears on the road to Nesingwary
+  along until tusks
+  collect 1519 x15 quest 189.1
+  collect 3901 x9 quest 581.1
+
+step Nesingwary's Expedition
+  tip Loot Bloodscalp trolls as you pass. Save the Lashtail raptors until you have both hunts.
+  turnin 5762
+  turnin 5763
+  accept 583
+  turnin 583
+  accept 185
+  accept 190
+  accept 194
+
+step Young tigers and panthers
+  collect 4053 x2 quest 575.1 -- River crocolisks patrol the bank by camp.
+  kill 681 x10 quest 185.1
+  kill 683 x10 quest 190.1
+
+step Nesingwary's hunters
+  turnin 185
+  turnin 190
+  accept 186
+  accept 191
+
+step Tigers and panthers on the way to the supplies
+  along until cats
+  kill 682 x10 quest 186.1
+  kill 736 x10 quest 191.1
+
+step The scavenged supplies
+  accept 97328
+  tip Loot scavengers for tusks and ears. Save the shipments for the headhunter hunt.
+
+step Tigers, panthers and raptors to the west
+  label cats
+  kill 682 x10 quest 186.1
+  kill 736 x10 quest 191.1
+  kill 685 x10 quest 194.1
+
+step Back to Nesingwary
+  accept 97328 only Horde -- Pick this up on the way back if you missed the supplies.
+  turnin 186
+  turnin 191
+  turnin 194
+  accept 187
+  accept 192
+  accept 195
+
+step Lashtails above Grom'gol
+  along until lashtails
+  kill 686 x15 quest 568.1
+  kill 686 x10 quest 195.1
+
+step Elder tigers
+  kill 1085 x10 quest 187.1
+
+step Ajeck Rouack
+  turnin 187
+  accept 188
+
+step Sin'Dall's ridge
+  collect 3879 quest 188.1
+
+step The southern Bloodscalp camp below Sin'Dall
+  label tusks
+  collect 3901 x9 quest 581.1 npc 694 @29.69,19.62 era
+  collect 1519 x15 quest 189.1 optional
+  tip Loot tusks and ears from the axe throwers, warriors and shamans. Nine tusks unlock Headhunting in Grom'gol.
+
+step Lashtail raptors and the reports at Grom'gol
+  label lashtails
+  kill 686 x15 quest 568.1
+  kill 686 x10 quest 195.1
+  turnin 581
+  accept 582
+  turnin 568
+  accept 569
+  accept 570

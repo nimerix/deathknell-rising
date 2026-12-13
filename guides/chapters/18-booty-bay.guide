@@ -1,0 +1,220 @@
+guide deathknell-rising/horde/undead-solo/booty-bay
+title Skullsplitter camps, Booty Bay and the Bloodsail coast
+levels 40-43
+zone Stranglethorn Vale
+faction Horde
+folder Deathknell Rising 3.0 - Horde solo 1-60
+version 5
+next deathknell-rising/horde/undead-solo/brackenwall
+
+step Nimboya and Mok'thardin in Grom'gol
+  accept 1261 object 2076
+  accept 584
+  accept 572
+
+step The Bloodscalp chieftains
+  tip Gan'zulah and Nezzliok hold the inner Bloodscalp ruins.
+  collect 3904 quest 584.1
+  collect 3905 quest 584.2
+
+step The cauldron in Grom'gol
+  turnin 584
+  accept 585
+
+step Skullsplitter tusks in all three camps
+  when onquest 209
+  when onquest 585
+  along until tusks
+  collect 1524 x18 quest 209.1 npc 667 @41.93,36.28 era
+
+step Trophy skulls of the three tribes
+  collect 3907 quest 585.2
+  collect 3906 quest 585.1
+  collect 3908 quest 585.3
+  tip Loot warriors and axe throwers for Kebok while clearing the way to each trophy.
+
+step The last tusks on the way to the mine
+  label tusks
+  when onquest 585
+  when onquest 209
+  collect 1524 x18 quest 209.1 npc 667 @43.79,40.17 era
+
+step The Venture Company mine
+  collect 3917 x10 quest 600.1 npc 674 @40.35,43.27 era
+
+step Jungle stalkers on the western ridge
+  kill 687 x10 quest 196.1
+  collect 3863 x10 quest 572.1
+
+step Hemet Nesingwary
+  turnin 196
+
+step Grom'gol hand-ins
+  turnin 585
+  turnin 572
+
+step South to Booty Bay
+  fly "Booty Bay"
+
+step Booty Bay
+  sethome "Booty Bay"
+  turnin 600
+  accept 621
+
+step Kebok in the tavern
+  when !onquest 595
+  when !turnedin 595
+  when onquest 209
+  skipto latehunt when !complete 209
+  turnin 209
+
+# A pickup from the earlier tavern visit must not mark Grom'gol as passed.
+step Kebok if you were under 37 on the last visit
+  label latehunt
+  when !turnedin 209
+  when !onquest 209
+  accept 209 only Horde
+
+# A character already out on the coast can take these before the Ratchet boat.
+step Krazek beside Kebok
+  when !onquest 595
+  when !turnedin 595
+  accept 2864
+
+step Contracts on the docks
+  accept 617
+  accept 606
+
+step Stoley's debt from Sea Wolf MacKinley
+  when !onquest 595
+  when !turnedin 595
+  accept 2872
+
+step First Mate Crazz
+  accept 595
+
+step The Bloodsail correspondence
+  tip The letter lies in the pirate camp on the coast north of Booty Bay.
+  turnin 595
+  accept 597
+
+step Naga explorers north of the cove
+  skipto mistvale when level<41
+  collect 4029 x10 quest 617.1 npc 1907 @25.07,63.69 era
+  tip Hunt just north of the cove, then turn east for the gorillas.
+
+step Elder Mistvale gorillas
+  label mistvale
+  collect 3919 x5 quest 606.1 npc 1557 @31.15,67.93 era
+
+step Shaky Phillipe on the way into Booty Bay
+  turnin 606
+  accept 607
+
+step First Mate Crazz
+  turnin 597
+  accept 599
+
+step Deeg and Fleet Master Seahorn
+  accept 587
+  turnin 599
+  accept 604
+
+step Privateer Bloads if the reeds are ready
+  when onquest 617
+  skipto mackinley when !complete 617
+  turnin 617
+
+step Sea Wolf MacKinley and Dizzy One-Eye
+  label mackinley
+  turnin 607
+  accept 609
+  accept 576
+
+step Pirates guarding the charts
+  along until swashbucklers
+  kill 1563 x10 quest 604.1 @26.53,83.51 era
+  collect 3910 x15 quest 587.1 npc 1563 @26.53,83.51 era
+  collect 3897 quest 576.1 npc 1563 @26.53,83.51 era
+
+step Bloodsail charts on the bay
+  collect 3920 quest 604.2
+  collect 3921 quest 604.3
+
+step Bloodsail swashbucklers on the south coast
+  label swashbucklers
+  kill 1563 x10 quest 604.1 @26.53,83.51 era
+  collect 3910 x15 quest 587.1 npc 1563 @26.53,83.51 era
+  collect 3897 quest 576.1 npc 1563 @26.53,83.51 era
+  tip Loot every pirate while searching for the charts. The other Bloodsail crews drop snuff and the eye too.
+
+step Bloodsail reports on the way through Booty Bay
+  turnin 604
+  turnin 587
+  turnin 576
+
+step Akiris reeds on the way north
+  when onquest 617
+  collect 4029 x10 quest 617.1 npc 1907 @25.67,61.32 era
+
+step Zanzil's mixture in both camps
+  along until mixture
+  collect 4016 x12 quest 621.1
+
+step Maury and Jon-Jon
+  collect 3924 quest 609.1
+  collect 3925 quest 609.2
+
+step Chucky in the eastern ruins
+  collect 3926 quest 609.3
+
+step The last mixture before leaving the ruins
+  label mixture
+  when !onquest 209
+  collect 4016 x12 quest 621.1 npc 1488 @39.55,58.29 era
+
+step From the last mixture to the Skullsplitter camps
+  when onquest 209
+  collect 4016 x12 quest 621.1 npc 1488 @39.55,58.29 era
+  collect 1524 x18 quest 209.1 npc 667 only Horde
+  tip Stick to the warriors and axe throwers on the outer edge.
+
+# The cooldown can start before the game reports the new location.
+step Hearthstone for Booty Bay
+  label ready
+  when !cooldown item 6948
+  note "If you hearth, start with Crank. On foot, start with Sea Wolf MacKinley."
+
+step Hearth back from the ruins
+  label landed
+  when done ready
+  when onquest 621
+  when bound "Booty Bay"
+  when has 6948
+  use 6948 anywhere optional
+  enter "Booty Bay"
+  tip Use your Hearthstone or skip this step to walk.
+
+step Crank if you hearthed to the inn
+  skipto seawolf when !done landed
+  turnin 621
+
+step Kebok if you still have the tusks
+  when onquest 209
+  turnin 209 only Horde
+
+step Sea Wolf MacKinley
+  label seawolf
+  turnin 609
+
+step Crank and Kebok if you walked into town
+  when onquest 621,209
+  turnin 621
+  turnin 209 only Horde
+
+# Check the reeds here too. Two identical Bloads hand-ins can hide
+# the last one on an older save that passed the early stop.
+step Privateer Bloads before the Ratchet boat
+  when onquest 617
+  collect 4029 x10 quest 617.1 npc 1907 @25.67,61.32 era
+  turnin 617

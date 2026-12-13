@@ -1,0 +1,116 @@
+guide deathknell-rising/horde/undead-solo/emerald-sanctuary
+title Emerald Sanctuary and southern Felwood
+levels 49-51
+zone Orgrimmar
+faction Horde
+folder Deathknell Rising 3.0 - Horde solo 1-60
+version 5
+next deathknell-rising/horde/undead-solo/valormok
+
+step Zilzibin Drumlore
+  when onquest 32
+  turnin 32
+
+step Jes'rimon in the Cleft of Shadow
+  accept 91735
+
+step Belgrom Rockmaul in the Valley of Honor
+  accept 3504
+
+step Class training before Felwood
+  train class optional
+
+step The Orgrimmar flight master
+  getfp "Orgrimmar"
+
+step Flight to Splintertree Post
+  when taxi "Splintertree Post"
+  goto 45.3,63.8 "Orgrimmar flight master"
+  fly "Splintertree Post"
+
+step The north road into Felwood
+  zone Ashenvale
+  goto 55.85,31.70 "Road into Felwood"
+  enter "Felwood"
+
+step Grazle on the road to Deadwood Village
+  zone Felwood
+  tip Without the Splintertree flight path, ride north from Orgrimmar through Ashenvale.
+  accept 8460
+
+step Deadwood Village
+  kill 7153 x6 quest 8460.1
+  kill 7155 x6 quest 8460.2
+  kill 7154 x6 quest 8460.3
+  tip Leave Overlord Ror at the back of the village for now. His claw only drops once you hold Dreka'Sur's quest.
+
+step Hunt Deadwood furbolgs to level 49
+  level 49 grind 7153
+  tip Jaedenar's cultists and adepts are level 51-52. Deadwood furbolgs (48-50) are safe, and every kill also raises Timbermaw Hold standing, which you need later to pass Timbermaw Hold.
+
+step Grazle
+  turnin 8460
+  accept 8462
+
+step Emerald Sanctuary
+  accept 5155
+  accept 86577
+
+step Bear and wolf organs on both passes
+  along until pelts
+  collect 277958 x8 quest 86577.1 npc 8956 @48.43,78.77 era
+  collect 277959 x10 quest 86577.2 npc 8959 @47.36,77.04 era
+
+step Jaedenar
+  kill 7125 x4 quest 5155.1
+  kill 7113 x4 quest 5155.2
+  kill 7115 x6 quest 5155.3
+  kill 7112 x6 quest 5155.4
+  tip Work the outer buildings. Stay out of Shadow Hold, the cave at the back.
+
+step The Statue of Malorne
+  accept 86612
+
+step Bloodvenom Post
+  getfp "Bloodvenom Post"
+  accept 6162
+
+step Winna Hazzard
+  turnin 86612
+
+# After Greta's report, an empty-handed player is closer to the south road.
+# Take the flasket on the flight back to Winna in the Timbermaw chapter.
+step Winna's flasket before heading south
+  when !turnedin 5157
+  accept 4505 @34.21,52.34 era
+
+step The Jadefire moonwell on the way south
+  when onquest 4505
+  use 12566 quest 4505.1 @32.32,66.56 era -- Fill the flasket in the Ruins of Constellas.
+  tip Keep the sample. You fly back to Winna after Un'Goro.
+
+step Finish the hunt and report at Emerald Sanctuary
+  label pelts
+  collect 277958 x8 quest 86577.1 npc 8958 @43.83,67.56 era
+  collect 277959 x10 quest 86577.2 npc 8960 @44.44,69.44 era
+  turnin 86577
+  turnin 5155
+  accept 5157
+
+step The Jaedenar moonwell
+  use 12922 quest 5157.1 @35.17,59.79 -- Fill the empty canteen at the moonwell.
+
+step Greta Mosshoof
+  turnin 5157
+  accept 5158
+
+step Overlord Ror
+  collect 15879 quest 6162.1
+  tip Ror stands at the south end of Deadwood Village. Keep his claw: Dreka'Sur takes it when you next land at Bloodvenom Post.
+
+step The south road into Ashenvale
+  zone Ashenvale
+  goto 55.85,31.70 "Felwood road in Ashenvale"
+
+step The east road to Azshara
+  goto 94.56,47.6 "Road into Azshara"

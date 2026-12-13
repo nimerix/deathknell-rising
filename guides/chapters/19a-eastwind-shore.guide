@@ -1,0 +1,211 @@
+guide deathknell-rising/horde/undead-solo/eastwind-shore
+title The Wastewander camps, Eastwind Shore and Misty Reed Post
+zone Thousand Needles
+levels 42-44
+faction Horde
+folder Deathknell Rising 3.0 - Horde solo 1-60
+version 4
+next deathknell-rising/horde/undead-solo/camp-mojache
+
+step Fizzle and Razzeric at Mirage Raceway
+  when onquest 1137,1187
+  turnin 1137
+  turnin 1187
+  accept 1188
+
+step Pozzik beside Razzeric
+  when turnedin 1137
+  when !turnedin 1190
+  accept 1190
+
+step Rizzle's plans
+  when onquest 1190
+  talk 4709 -- Ask Zamek to distract Rizzle, then open the plans.
+  turnin 1190 object 20805
+  accept 1194 object 20805
+  turnin 1194
+
+step The road from the Flats
+  goto 74.24,93.62 "Pass to Tanaris"
+  enter "Tanaris"
+
+step The Egg-O-Matic
+  zone Tanaris
+  when level>=42
+  accept 2741 object 142071 either
+  task "Skip the egg if the machine offers no quest." either
+  tip Keep the quest for the nests just beyond the Gordunni camps in Feralas.
+
+step Tran'rek on the way to the Gizmorium
+  zone Tanaris
+  turnin 2864
+
+step Shreev at the Gizmorium
+  zone Tanaris
+  when onquest 1188
+  turnin 1188
+
+step The Gadgetzan water works
+  zone Tanaris
+  accept 97534
+  accept 1690
+  accept 1707
+
+step Gnomish garbage along the way
+  along until waterworks
+  collect 278191 x7 quest 97534.1 @57.50,24.64 era
+
+step The bandit camps east of Gadgetzan
+  kill 5618 x10 quest 1690.1
+  kill 5616 x10 quest 1690.2
+  collect 8483 x5 quest 1707.1
+
+step Last debris at the wells
+  label waterworks
+  collect 278191 x7 quest 97534.1 @60.27,24.65 era
+  tip At 44 or higher, take the road straight to the port. Turn these in after Feralas and hunt the southern camps with Caliph.
+
+step Back at the water works
+  skipto port when level>=44
+  turnin 97534
+  turnin 1707
+  turnin 1690
+  accept 1691
+
+step The southern Wastewander camps
+  kill 5615 x8 quest 1691.1
+  kill 5623 x6 quest 1691.2
+  kill 5617 x10 quest 1691.3 @60.79,32.53 era
+  tip Hunt east through the camps and continue to the port. Bring the report to Bilgewhizzle when you fly back from Feralas.
+
+step Stoley and Yeh'kinya in Steamwheedle Port
+  label port
+  turnin 2872
+  accept 3520
+
+step The Steamwheedle docks
+  keep boarding Board the ship for Powderfuse Port.
+  goto 68.58,22.99 "Powderfuse Port boat" r 25
+
+# Carried pirate jobs must not place the player beyond the Flats on load.
+step Powderfuse Port
+  zone Riverglades
+  goto 80.60,54.61 "Disembark at Powderfuse Port"
+  enter "Riverglades"
+  accept 95288 only Horde
+  accept 95119 only Horde
+
+step The Eastwind shoreline
+  tip Finish your remaining kills and goods together before taking the northern camp.
+  kill 257901 x10 quest 95119.1 only Horde
+  kill 257910 x10 quest 95119.2 only Horde
+  collect 268796 x8 quest 95288.1 only Horde
+
+step The docks
+  turnin 95288 only Horde
+  accept 95293 only Horde
+  turnin 95119 only Horde
+  accept 95122 only Horde
+  accept 95123 only Horde
+
+step The northern Eastsea camp
+  kill 257915 x8 quest 95122.1 only Horde
+  kill 257916 x8 quest 95122.2 only Horde
+  collect 268346 x5 quest 95123.1 only Horde
+
+step Wharfmaster Whizzbuzz
+  turnin 95122 only Horde
+  turnin 95123 only Horde
+  accept 95124
+  accept 95165
+
+step Captain Bentcoin and the southern ship
+  turnin 95293 only Horde
+  accept 95294 -- Captain Haynes is beside Bentcoin.
+  use 268505 quest 95165.3 @90.87,39.35 live -- Look beside the cannons below the main deck.
+
+step The admiral's ship
+  tip Pull the other pirates on the upper deck separately before challenging Lamora. Loot his key and open the chest on the lowest deck.
+  kill 257861 quest 95124.1
+  collect 268506 quest 95124.2
+  use 268505 quest 95165.2 @90.63,29.45 live
+
+step The northernmost ship
+  use 268505 quest 95165.1 @88.27,25.77 live
+
+step Back at Powderfuse Port
+  turnin 95124
+  turnin 95165
+  turnin 95294
+  accept 95296
+
+step Tan'jani in Rog'mar
+  accept 95033
+
+step Grakna at Rog'mar
+  goto 59.61,45.06 "Rog'mar flight master" live
+  fly "Stonard"
+
+step Dar and Fel'zerul
+  zone Swamp of Sorrows
+  accept 698 only Horde
+  accept 1430
+  accept 1424
+
+step The marsh and the Pool of Tears
+  collect 6169 x8 quest 698.1 npc 1082 @53.60,55.99 era only Horde
+  tip Finish any missing flanks on the way east from Stonard. Follow the crocolisks toward the pool.
+  tip Collect the submerged artifacts around the outer edge and surface between dives. Skip the western shore by Mukomonji and give the patrolling dragon Somnus a wide berth.
+  collect 6175 x10 quest 1424.1
+
+step Tok'Kar at Misty Reed Post
+  turnin 698 only Horde
+  accept 699
+
+step Crawlers on the strand
+  along until legs
+  background
+  collect 6184 x10 quest 1430.1 npc 1088 @85.00,95.40 era
+
+step Snappers and crawlers south of the post
+  collect 6168 x6 quest 699.1 npc 1087 @83.80,95.42 era
+  tip Hunt snappers just inland and crawlers on the water's edge. If the south end is picked clean, try the shore north of the post.
+
+step The trolls at Misty Reed Post
+  turnin 699
+  accept 1422
+  turnin 1422
+  accept 1426
+
+step The Misty Reed strand
+  tip Clear the beach north from the post. Draw murlocs onto open ground one at a time.
+  kill 747 x10 quest 1426.1 @85.93,84.97
+  kill 750 x10 quest 1426.2 @88.19,80.18
+  kill 751 x10 quest 1426.3 @88.11,78.24
+
+step Katar and Tok'Kar
+  turnin 1426
+  accept 1427
+  turnin 1427
+  accept 1428
+
+step The shoreline camps
+  tip Look for oracles in the outdoor camps. Walk back along the strand for the other two murlocs.
+  kill 752 x10 quest 1428.3 @89.05,78.45
+  kill 751 x10 quest 1428.2 @88.11,78.24
+  kill 750 x10 quest 1428.1 @88.19,80.18
+
+step Back to Katar
+  turnin 1428
+
+step Last crawler legs
+  label legs
+  collect 6184 x10 quest 1430.1 @87.00,84.80
+
+step Dar and Fel'zerul in Stonard
+  turnin 1430
+  turnin 1424
+  accept 1429
+
+step Freewind Post
+  hearth "Freewind Post"

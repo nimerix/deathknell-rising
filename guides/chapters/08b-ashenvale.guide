@@ -1,0 +1,437 @@
+guide deathknell-rising/horde/undead-solo/ashenvale
+title Stonetalon Peak and the Ashenvale outposts
+folder Deathknell Rising 3.0 - Horde solo 1-60
+version 6
+faction Horde
+levels 23-26
+zone Stonetalon Mountains
+next deathknell-rising/horde/undead-solo/tarren-mill
+
+# Quest and taxi sources: QuestieDB Forever 1.1.13 and the compiled Horde taxi graph.
+# Field references: https://www.wowhead.com/classic/quest=1058 and https://www.wowhead.com/classic/quest=6462
+# Va'xug's eye: https://www.foreverwiki.net/w/A_Void_Path/
+
+step The road from Sun Rock Retreat
+  accept 6562
+  accept 1087
+
+step Ingredients on the climb to Stonetalon Peak
+  when onquest 1058
+  along until peak
+  collect 5582 x5 quest 1058.1 npc 4020
+  collect 5584 x5 quest 1058.2 npc 4067
+  collect 5585 x30 quest 1058.3 npc 4018
+  collect 5583 quest 1058.4 npc 4016
+
+step The grove below Stonetalon Peak
+  kill 4057 x4 quest 1087.1
+  kill 4053 x4 quest 1087.2
+  kill 4051 x4 quest 1087.3
+  tip Work the grove below the Alliance settlement.
+
+step The witch doctor's ingredients
+  label peak
+  when onquest 1058
+  zone Stonetalon Mountains
+  collect 5582 x5 quest 1058.1 npc 4020
+  collect 5584 x5 quest 1058.2 npc 4067
+  collect 5585 x30 quest 1058.3 npc 4018
+  collect 5583 quest 1058.4 npc 4016
+  tip Hunt coursers on the approach, then take the northwestern woods for the twilight runners.
+
+step Braelyn Firehand
+  turnin 1087
+
+step Jin'Zil in Malaka'jin
+  when onquest 1058
+  turnin 1058
+
+step Mor’shan Rampart
+  zone The Barrens
+  hearth "The Crossroads"
+  goto 48.44,11.33 "Road north to Ashenvale" era
+  enter "Ashenvale"
+
+step Torek on the road to Splintertree
+  zone Ashenvale
+  goto 68.63,86.25 "The Mor’shan rampart" era
+  accept 6544
+
+step Silverwing Outpost
+  complete 6544 @64.65,75.35 era -- Escort Torek and his raiders west to Duriel Moonfire.
+  tip Stay behind the raiders so they take the first hits.
+
+step The watch south of Splintertree
+  accept 6503
+
+step Outrunners on the south road
+  kill 12856 x9 quest 6503.1
+  tip Look for the stealthed scouts in the trees just south of the road.
+
+step Kuray'bin at the watch
+  turnin 6503
+
+step Splintertree Post
+  turnin 6544
+  getfp "Splintertree Post"
+
+step The Splintertree hunt
+  zone Ashenvale
+  accept 6383
+  turnin 6383
+  accept 25
+  accept 6441
+
+step The satyrs of Night Run
+  collect 5481 x16 quest 6441.1 npc 3758 @66.25,51.67 era
+  tip The other Felmusk satyrs here also drop horns.
+
+step Mystral Lake
+  kill 3917 x12 quest 25.1
+  complete 25 @48.92,69.56 era
+  collect 16408 x1 npc 12759 optional -- If Tideress is on the island, loot her globe. Continue if she is absent.
+  tip Walk onto the gazebo on the lake to finish scouting.
+
+step The water globe
+  when has 16408
+  accept 1918 item 16408
+
+step Va'xug by Fallen Sky Lake
+  zone Ashenvale
+  accept 98251
+
+step Game around Va'xug's camp
+  kill 3817 x6 quest 98251.1 @39.95,63.48 era
+  kill 3809 x6 quest 98251.2 @37.88,62.21 era
+  collect 16303 x1 npc 12678 optional -- If Ursangous crosses your path, loot his paw. Continue if he is absent.
+
+step The bear’s paw
+  when has 16303
+  accept 23 item 16303
+
+step Va'xug's eye
+  turnin 98251
+  accept 98252
+
+step Lead the eye to the road
+  complete 98252 @39.0,58.0 live -- Lead the eye northwest until you reach the main road.
+  turnin 98252 -- Speak to the eye beside you.
+
+step The Zoram Strand
+  tip Take the road around Astranaar and stay clear of its Alliance guards.
+  getfp "Zoram'gar Outpost"
+  turnin 6562
+  accept 6442
+  accept 216
+  accept 6462
+
+step Wrathtail naga on the strand
+  collect 5490 x20 quest 6442.1
+  tip Stay on the shore north of the outpost.
+
+step Marukai at the outpost
+  turnin 6442
+
+step Thistlefur Village
+  kill 3925 x8 quest 216.1
+  kill 3924 x8 quest 216.2
+
+step The chests in Thistlefur Hold
+  collect 16602 x8 quest 6462.1
+  tip Open the Troll Chests in the cave at the end of the village. Clear one room at a time.
+
+step Ruul Snowhoof inside the hold
+  accept 6482
+  tip Clear the way out before starting the escort.
+
+step Escort Ruul out of the village
+  complete 6482 @38.53,37.32 era
+
+step Return to Karang and Mitsuwa
+  turnin 216
+  turnin 6462
+
+step The wind rider to Splintertree
+  zone Ashenvale
+  goto 12.19,33.77 "Zoram'gar wind rider" era
+  fly "Splintertree Post"
+
+step Back to Splintertree
+  turnin 6482
+  turnin 25
+
+step Mastok and the globe
+  when onquest 1918
+  turnin 1918
+  accept 824
+
+step Senani's hunt
+  when onquest 23
+  turnin 23
+
+step Pixel by the wind rider
+  turnin 6441
+  goto 73.26,61.67 "Splintertree wind rider" era
+
+step Je'neu at the western outpost
+  when onquest 824
+  zone Ashenvale
+  fly "Zoram'gar Outpost"
+  turnin 824
+
+step Fly to Camp Taurajo for Grunt Logmar
+  only Warlock
+  when onquest 1511
+  zone Ashenvale
+  fly "Camp Taurajo"
+
+step Grunt Logmar and Grunt Dogran
+  only Warlock
+  when onquest 1511
+  zone The Barrens
+  tip Dogran is held in the quilboar camp north-west of Camp Taurajo, the one with two huts side by side. A rare level 22 elite quilboar can guard it: send the voidwalker in first.
+  turnin 1511
+  accept 1515
+  turnin 1515
+  accept 1512
+
+step The Camp Taurajo wind rider
+  only Warlock
+  when onquest 1512
+  zone The Barrens
+  goto 44.46,59.10 "Camp Taurajo wind rider" era
+  fly "Orgrimmar"
+
+step The Ashenvale wind rider to Orgrimmar
+  when !onquest 1512
+  zone Ashenvale
+  fly "Orgrimmar"
+
+step The succubus binding in Neeru's tent
+  only Warlock
+  when onquest 1512
+  zone Orgrimmar
+  tip The succubus is level 20 and not elite: summon the voidwalker before you use the pendant on the circle. If she wins, use the pendant again.
+  turnin 1512
+  accept 1513
+  use 6626 @49.4,50.0 -- Dogran's Pendant, on the circle in Neeru Fireblade's tent
+  kill 5677 quest 1513.1
+  turnin 1513
+
+step Learn Poisons on this visit
+  only Rogue
+  way poisons "Learn Poisons at the Venture Co. tower" either
+  way later "Return for Poisons at a higher level" either
+  tip Gallywix is a level 23 elite. If you defer at the tower, keep the quest so you can return without speaking to Fizzule again. Cross the river east to the zeppelin if your hearth is cooling.
+
+step Shenthul in the Cleft of Shadow
+  only Rogue
+  when way poisons
+  zone Orgrimmar
+  tip Forever teaches Poisons only through this chain. Shenthul speaks three lines after you accept; after the third, target him and salute. If it does not count, abandon and take the quest again.
+  accept 2460
+  task "Target Shenthul and type /salute after his third line"
+  complete 2460 @43.05,53.74
+  turnin 2460
+  accept 2458
+
+step Across the river to the Sludge Fen
+  only Rogue
+  when way poisons
+  when onquest 2458
+  zone The Barrens
+  enter "The Barrens"
+
+step Taskmaster Fizzule by the Venture Co. tower
+  only Rogue
+  when way poisons
+  when onquest 2458
+  zone The Barrens
+  tip Leave Orgrimmar by the front gate. Head southwest through Durotar, cross the river and keep west to the Sludge Fen.
+  tip Fizzule waits under a tree east of the tower. To keep him from attacking, fire two flares from about 50 yards away, then salute in front of him.
+  use 8051 @55.4,5.6 -- Flare Gun, twice, at Fizzule
+  task "Type /salute in front of Fizzule"
+  turnin 2458
+  accept 2478
+
+step The Venture Co. tower
+  only Rogue
+  when way poisons
+  when onquest 2478
+  tip Pick Pocket Foreman Silixiz outside for the key: killing him does not give it. Inside, the drones die to one Ambush. Gallywix on the top floor is a level 23 elite: open with Ambush, then Gouge, Evasion and a healing potion. His lockbox poisons you until Serge Hinott cures it.
+  collect 8072 quest 2478.5 "Pick Pocket Foreman Silixiz for Silixiz's Tower Key"
+  kill 7310 x2 quest 2478.1
+  kill 7308 x2 quest 2478.3
+  kill 7307 x2 quest 2478.2
+  collect 8074 quest 2478.4
+  collect 8073 quest 2478.6
+
+step Hearth from the tower
+  only Rogue
+  when onquest 2478
+  when zone "The Barrens"
+  when bound "The Crossroads"
+  when has 6948
+  when !cooldown item 6948
+  zone The Barrens
+  hearth "The Crossroads"
+  enter "The Crossroads"
+
+step Wind rider if you are at the Crossroads
+  only Rogue
+  when onquest 2458,2478
+  when subzone "The Crossroads"
+  zone The Barrens
+  goto 51.50,30.41 "Crossroads wind rider" era
+  fly "Orgrimmar"
+
+step Back across the river if you are still at the tower
+  only Rogue
+  when onquest 2458,2478
+  when zone "The Barrens"
+  zone Durotar
+  enter "Durotar"
+
+step Leave Shenthul's salute for later
+  only Rogue
+  when way later
+  when onquest 2460
+  abandon 2460
+
+step Leave Fizzule's assignment for later
+  only Rogue
+  when way later
+  when onquest 2458
+  abandon 2458
+
+step Shenthul and Rekkul
+  only Rogue
+  when way poisons
+  when onquest 2478
+  zone Orgrimmar
+  tip From the Crossroads, fly to Orgrimmar. From the tower, cross the river east and turn northeast for the city gate.
+  tip Serge Hinott in Tarren Mill teaches Poisons next; Instant Poison then takes one Dust of Decay and one Empty Vial from Rekkul.
+  turnin 2478
+  accept 2479
+  buy 2928 x10 npc 3334 optional
+  buy 3371 x10 npc 3334 optional
+
+step Ur’kyo in Orgrimmar
+  only Troll,Priest
+  zone Orgrimmar
+  accept 5680
+  turnin 5680
+
+step Fly to Thunder Bluff
+  only Druid
+  when !knows 768
+  label cat-form-trip
+  zone Orgrimmar
+  goto 45.12,63.89 "Orgrimmar wind rider"
+  fly "Thunder Bluff"
+
+step Turak Runetotem
+  only Druid
+  when done cat-form-trip
+  zone Thunder Bluff
+  accept 98340
+  train class optional
+  cast 18960 "Teleport: Moonglade"
+  enter "Moonglade"
+
+step Dendrite Starblaze
+  only Druid
+  when done cat-form-trip
+  zone Moonglade
+  turnin 98340
+  accept 98405 only Tauren
+  accept 98341 only Skyborne
+
+step The Great Cat Spirit
+  only Tauren,Druid
+  when done cat-form-trip
+  zone Moonglade
+  turnin 98405
+  accept 98342
+
+step The Avatar of Saeyleenan
+  only Skyborne,Druid
+  when done cat-form-trip
+  zone Moonglade
+  turnin 98341
+  accept 98404
+
+step Blessing at the dens entrance
+  only Druid
+  when done cat-form-trip
+  zone Moonglade
+  task "Leave Bear Form before using the statue."
+  interact 673394 -- Take the stealth blessing before passing the guards.
+
+step Relics below the entrance
+  only Druid
+  when done cat-form-trip
+  zone Moonglade
+  collect 280679 quest 98342.2 only Tauren
+  collect 280680 quest 98342.3 only Tauren
+  collect 280502 quest 98342.1 only Tauren
+  collect 280679 quest 98404.2 only Skyborne
+  collect 280680 quest 98404.3 only Skyborne
+  collect 280502 quest 98404.1 only Skyborne
+  tip Cross the bridge for the Claw, take the lower railing for the Silent Shadow, and follow the deepest passage for the Fang.
+
+step Return to the cat spirit
+  only Druid
+  when done cat-form-trip
+  zone Moonglade
+  turnin 98342 only Tauren
+  accept 98739 only Tauren
+  turnin 98404 only Skyborne
+  accept 98738 only Skyborne
+
+step Dendrite’s letter and the flight home
+  only Druid
+  when done cat-form-trip
+  zone Moonglade
+  cast 18960 "Teleport: Moonglade"
+  turnin 98739 only Tauren
+  turnin 98738 only Skyborne
+  accept 98362
+  talk 11798 -- Ask Bunthen for the free druid flight to Thunder Bluff.
+
+step Cat Form from Turak
+  only Druid
+  when done cat-form-trip
+  zone Thunder Bluff
+  goto 47.0,49.83 "Thunder Bluff wind rider landing"
+  turnin 98362
+
+step Back to Orgrimmar
+  only Druid
+  when done cat-form-trip
+  zone Thunder Bluff
+  goto 47.0,49.83 "Tal on the central mesa"
+  fly "Orgrimmar"
+
+step The Undercity zeppelin
+  zone Durotar
+  keep boarding Take the zeppelin bound for the Undercity.
+  goto 50.82,13.54 "Undercity zeppelin" r 25
+
+step Back in Tirisfal
+  zone Tirisfal Glades
+  goto 60.74,58.87 "Disembark at the zeppelin tower"
+  enter "Tirisfal Glades"
+
+step Into the Undercity
+  zone Undercity
+  enter "Undercity"
+  train class optional only Warrior,Paladin,Rogue,Priest,Mage,Warlock
+
+step Aelthalyste in the War Quarter
+  only Undead,Priest
+  zone Undercity
+  tip At 20 Aelthalyste teaches Dark Sacrifice through a quest she gives and takes back at once.
+  level 20
+  accept 5679
+  turnin 5679

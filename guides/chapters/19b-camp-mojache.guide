@@ -1,0 +1,487 @@
+guide deathknell-rising/horde/undead-solo/camp-mojache
+title Camp Mojache, the Woodpaw camps and the Forgotten Coast
+folder Deathknell Rising 3.0 - Horde solo 1-60
+version 4
+faction Horde
+levels 42-47
+zone Thousand Needles
+next deathknell-rising/horde/undead-solo/tanaris-frontier
+
+step Nyse at Freewind Post
+  fly "Camp Mojache"
+
+step Camp Mojache
+  zone Feralas
+  sethome "Camp Mojache"
+  accept 2862
+  accept 2973
+  accept 2822
+  turnin 95033
+  accept 3121
+
+step Woodpaw Hills and the Sprite Darters
+  collect 9237 x10 quest 2862.1 @69.81,51.15
+  collect 9369 x10 quest 2973.1 @64.42,48.87
+
+step Feral Scar Vale
+  collect 8973 x10 quest 2822.1 @54.29,55.63 era
+
+step Oglethorpe's beacon
+  when has 8705
+  accept 2766
+
+step The robot in Feral Scar Vale
+  when onquest 2766
+  turnin 2766
+
+step Vale screechers near the road
+  kill 5308 x3 @52.29,49.19 -- Stop after each kill to capture its spirit.
+  use 10699 anywhere -- Use the bramble on the fresh corpse.
+  talk 8612 quest 3520.1 @52.29,49.19 -- Speak to the spirit before the next pull.
+
+step North from Feralas
+  goto 45.45,2.82 "Road to Desolace" live
+  enter "Desolace"
+
+step Western pass into the Valley of Bones
+  zone Desolace
+  goto 58.39,88.23 "Valley of Bones" live
+  enter "Shen'dralas"
+
+step Western pylon
+  zone Shen'dralas
+  accept 92914 object 577959 -- Stay beside it until the western pylon counts.
+
+step The eastern pylon at Bristleback Retreat
+  when onquest 92914
+  when !complete 92914
+  keep phasing Approaching the eastern pylon gives credit for Strange Pylons.
+  goto 73.01,23.64 "Eastern pylon" live r 15
+  tip Check that both the western and eastern pylons count before heading south to the temple.
+
+step Temple ground floor
+  complete 92914 @47.60,76.66 live -- Approach the temple pylon.
+
+step Liranne on the way to the overlook
+  when onquest 92914
+  when has 259461
+  accept 93568
+  turnin 93568
+
+step Mordent Evenshade
+  turnin 92914
+  accept 96010
+
+step The northern pass
+  goto 32.98,5.85 "Road to Magram Village" live
+  enter "Desolace"
+
+step Magram and Gelkis villages
+  zone Desolace
+  collect 255656 quest 96010.1 @68.06,78.90
+  collect 255657 quest 96010.2 @36.19,85.65
+
+step The western pass
+  goto 58.39,88.23 "Valley of Bones" live
+  enter "Shen'dralas"
+
+step The fragments at Evenshade's Overlook
+  zone Shen'dralas
+  turnin 96010
+  accept 96018
+
+step A journal from the necromancers
+  when has 260347
+  accept 93644
+
+step Mordent's journal
+  when onquest 93644
+  turnin 93644
+
+step Upstairs in the temple
+  collect 255662 quest 96018.1 @46.02,78.06 live
+
+step Unstable mana rifts
+  goto 47.24,64.18 "Unstable Mana Rift" live
+  task "Carry the Mana Sieve through the bursts until you have eight Coalesced Mana Crystals."
+  tip Each pylon takes four crystals.
+
+step Repair the eastern pylon first
+  use 271882 quest 96018.3 @73.62,23.07 live
+
+step The western pylon on the way back to Mordent
+  use 271882 quest 96018.2 @43.68,34.74 live
+
+step Mordent's history lesson
+  turnin 96018
+  accept 93016
+  talk 253471 quest 93016.1
+  turnin 93016
+  accept 93394
+
+step Liranne on the way back to the temple
+  when onquest 93394
+  when !turnedin 93568
+  when has 259461
+  accept 93568
+  turnin 93568
+
+step Kirandis, Biraxas and Mithera
+  turnin 93394
+  accept 99257
+  accept 93341
+
+step The Forlorn Gardens
+  complete 93341 @70.30,79.71 live -- Approach the pedestal in the stone shrine.
+
+step Mithera at the temple
+  turnin 93341
+  accept 93362
+  accept 93594
+
+step Flowers on the way to Woodwyrd
+  along until flowers
+  kill 254566 x4 quest 93362.1 @61.03,74.56 live
+  kill 254567 x4 quest 93362.2 @62.42,75.33 live
+  kill 254572 x20 quest 93362.3 @64.89,72.26 live
+
+step Woodwyrd in the gardens
+  turnin 93594
+  tip Cut through the flower beds on the way in. Walk over the marigolds to trample them.
+
+step The last flowers near Woodwyrd
+  label flowers
+  kill 254566 x4 quest 93362.1
+  kill 254567 x4 quest 93362.2
+  kill 254572 x20 quest 93362.3 -- Walk over the marigolds.
+
+step The guardian's heart at the western pylon
+  collect 286647 quest 99257.1 npc 252711 @46.38,39.13 live
+  tip Head northwest from the gardens. Bring both reports back to the temple together.
+
+step A collar from the prowlers
+  when !turnedin 93568
+  when has 259461
+  accept 93568
+
+step Liranne on the temple grounds
+  when onquest 93568
+  turnin 93568
+
+step Mithera at the temple
+  turnin 93362
+
+step Historian Biraxas inside the temple
+  turnin 99257
+
+step Return to Camp Mojache
+  when !cooldown item 6948
+  hearth "Camp Mojache"
+
+step The western pass if the hearthstone is cooling
+  when zone "Shen'dralas"
+  goto 21.02,22.39 "Western pass to Desolace" live
+  enter "Desolace"
+
+step South through Desolace
+  when zone "Desolace"
+  zone Desolace
+  goto 40.91,90.72 "Road into Feralas" live
+  enter "Feralas"
+
+step Back at Camp Mojache
+  zone Feralas
+  turnin 2822
+  accept 7734
+  turnin 2973
+  accept 2974
+  turnin 2862
+  accept 2863
+
+step Woodpaw Alphas
+  tip Alpha Strike has a one-hour timer. Hunt the alphas south of camp and report to Hadoken straight away.
+  kill 5258 x5 quest 2863.1 @73.27,56.17 era
+
+step Hadoken Swiftstrider
+  turnin 2863
+  accept 2902
+
+step The Grimtotem camp
+  collect 9460 x20 quest 2974.1 @68.83,47.32 era
+
+step The Woodpaw battle map
+  turnin 2902 object 142195 @71.63,55.92
+  accept 2903 object 142195
+
+step Woodpaw Alphas by the battle map
+  when level<44
+  level 44 grind 5258
+  tip Leave as soon as both reports cover the rest of level 43.
+
+step The reports
+  turnin 2903
+  accept 7730
+  accept 7731
+  turnin 2974
+  accept 2976
+
+step Before the eastern hive
+  when level<44
+  level 44 grind 5258 -- Hunt Woodpaw Alphas southwest of Camp Mojache before taking on Stinglasher.
+
+step The Writhing Deep
+  collect 18961 x20 quest 7730.1 @72.81,61.49
+  collect 18962 quest 7731.1 @75.58,60.85
+  tip Look for Stinglasher along the eastern tunnels. Pull the insects in its path individually.
+
+step Hadoken's report
+  turnin 7730
+  turnin 7731
+  accept 7732
+
+step Shyn in Camp Mojache
+  fly "Orgrimmar"
+
+step The reports for Orgrimmar
+  zone Orgrimmar
+  turnin 7732
+  turnin 2976
+  accept 2981
+  turnin 3121
+  accept 3122
+  train class optional
+
+step Zor Lonetree in the Valley of Wisdom
+  when onquest 1262
+  turnin 1262
+  accept 7541
+  turnin 7541
+
+step Return to Feralas
+  goto 45.28,63.75 "Orgrimmar flight master" era
+  fly "Camp Mojache"
+
+step Rok Orhan and the witch doctor
+  zone Feralas
+  turnin 3122
+  turnin 2981
+  accept 2975
+  accept 2987
+
+step Gordunni Outpost
+  tip Go north of Camp Mojache. Use Orwin's shovel where the earth glows blue and loot the mound it uncovers.
+  use 9466 quest 2987.1 @74.30,29.00
+  collect 9463 x12 quest 2987.1 @74.30,29.00
+  kill 5229 x10 quest 2975.1 @74.48,26.77
+  kill 5237 x10 quest 2975.2 @74.79,29.29
+  kill 5232 x5 quest 2975.3 @74.68,29.56
+  collect 9370 @74.52,27.90
+  accept 2978
+
+step Rok Orhan and Orwin Gizzmick
+  turnin 2975
+  accept 2980
+  turnin 2978
+  accept 2979
+  turnin 2987
+
+step The Gordunni camps south of the road
+  kill 5234 x5 quest 2980.3 @58.93,65.03
+  kill 5236 x10 quest 2980.1 @58.44,67.55
+  kill 5240 x10 quest 2980.2 @57.99,72.27
+  collect 9371 quest 2979.1 @57.76,70.20
+
+step Hippogryph nests south of the ogres
+  when onquest 2741
+  collect 8564 quest 2741.1 either
+  task "Leave the nests if they are empty or guarded." either
+
+step Before the coast
+  zone Feralas
+  when level<45
+  level 45 grind 5292 -- Hunt Feral Scar Yetis in the vale on the way back to the road.
+
+step Zorbin Fandazzle at the mainland docks
+  accept 7003
+  accept 7721
+
+step Elemental cores while shrinking giants
+  when onquest 7721
+  along until cores
+  collect 18958 x10 quest 7721.1
+
+step The Forgotten Coast
+  tip Shrink each giant from range before attacking it. Loot Sea Elementals and Sea Sprays for cores in both directions.
+  use 18904 quest 7003.1 @37.71,34.47
+  collect 18956 x15 quest 7003.1 @37.71,34.47
+
+step Last cores on the way back to Zorbin
+  label cores
+  collect 18958 x10 quest 7721.1 @39.73,36.89 era
+
+step Back at the docks
+  turnin 7003
+  turnin 7721
+
+step The Rage Scar cave
+  collect 18947 x10 quest 7734.1 @51.80,30.79
+  tip Hunt Rage Scar Yetis around the cave mouth. Keep a Perfect Yeti Hide if one drops.
+
+step Hunting outside the cave
+  when level<46
+  level 46 grind 5296 -- Hunt the lower-level yetis at the cave mouth.
+  tip Leave as soon as the reports at Camp Mojache cover the remaining XP for Uzer'i's delivery.
+
+step A perfect hide
+  when has 18972
+  accept 7738
+
+step Camp Mojache hand-ins
+  hearth "Camp Mojache"
+  turnin 7734
+
+step Jangdor's perfect hide
+  when onquest 7738
+  turnin 7738
+
+step Rok Orhan
+  turnin 2980
+  turnin 2979
+  accept 3002
+
+step Uzer'i at Camp Mojache
+  when level>=46
+  accept 3380
+
+step Shyn at Camp Mojache
+  fly "Gadgetzan"
+
+step The Egg-O-Matic
+  zone Tanaris
+  when complete 2741
+  turnin 2741 object 142071
+
+step Empty nests
+  when onquest 2741
+  abandon 2741
+
+step Gadgetzan inn on the way to Bilgewhizzle
+  zone Tanaris
+  sethome "Gadgetzan"
+
+step Bilgewhizzle's report from the southern camps
+  zone Tanaris
+  when onquest 1691
+  skipto debris when !complete 1691
+  turnin 1691 only Horde
+
+step Quinn's debris from the wells
+  label debris
+  zone Tanaris
+  when onquest 97534
+  turnin 97534
+
+step Water pouches
+  when onquest 1707
+  turnin 1707
+
+step The bandit hunt from the first crossing
+  when onquest 1690
+  turnin 1690
+  accept 1691 only Horde
+
+step The Steamwheedle wharf
+  zone Tanaris
+  turnin 95296
+  accept 95383
+  turnin 95383
+  accept 95312
+
+step Steamwheedle Port
+  accept 2873
+  accept 97530
+  accept 8366
+  accept 2781
+  accept 2875
+  turnin 3520
+  accept 8365
+
+step Wastewanders on the way to Caliph
+  when onquest 1691
+  along until camps
+  kill 5615 x8 quest 1691.1 @60.90,32.09 era only Horde
+  kill 5623 x6 quest 1691.2 @60.67,32.76 era only Horde
+  kill 5617 x10 quest 1691.3 @60.79,32.53 era only Horde
+
+step Caliph Scorpidsting
+  collect 8723 quest 2781.1
+  tip Caliph has two guards. Clear the nearby bandits before pulling him.
+
+step Last Wastewanders on the way east to the cove
+  label camps
+  when onquest 1691
+  kill 5615 x8 quest 1691.1 @65.15,37.01 era only Horde
+  kill 5623 x6 quest 1691.2 @65.21,37.89 era only Horde
+  kill 5617 x10 quest 1691.3 @65.44,36.95 era only Horde
+
+step Hats throughout Lost Rigger Cove
+  along until hats
+  collect 20519 x20 quest 8365.1
+
+step Lost Rigger Cove
+  kill 7855 x10 quest 8366.1
+  kill 7856 x10 quest 8366.2
+  kill 7857 x10 quest 8366.3
+  kill 7858 x10 quest 8366.4
+  collect 9246 quest 2875.1
+  collect 9244 quest 2873.1 -- Stoley's cargo is upstairs.
+  tip Save 15 Silk Cloth from the pirates for the outhouse quest in Searing Gorge.
+
+step Last hats before leaving the cove
+  label hats
+  collect 20519 x20 quest 8365.1 -- All four pirate types carry hats.
+
+step A schedule in the pirate loot
+  when has 9250
+  accept 2876
+
+step Steamwheedle hand-ins
+  turnin 2873
+  turnin 2875
+  turnin 8366
+
+step The ship schedule
+  when onquest 2876
+  turnin 2876
+
+step Haughty Modiste
+  turnin 8365
+  tip Finish the port hand-ins before hearthing to Gadgetzan. If your hearth is cooling, take the road west.
+
+step Hearth from Steamwheedle Port
+  when bound "Gadgetzan"
+  when !cooldown item 6948
+  hearth "Gadgetzan"
+
+step The southern camps if you hunted them with Caliph
+  when onquest 1691
+  turnin 1691 only Horde
+
+step Back through Gadgetzan
+  turnin 2781
+  turnin 95312
+  accept 95321
+
+step Fizzledowser in Gadgetzan
+  accept 992
+
+step Sandsorrow Watch
+  use 8584 quest 992.1 @39.0,29.0 -- Sample the pool and back away from the water.
+
+step Fizzledowser's survey
+  turnin 992
+  accept 82
+
+step Before the Dunemaul camp
+  when level<47
+  level 47 grind 5426 -- Hunt Blisterpaw Hyenas on the open sand outside Gadgetzan.

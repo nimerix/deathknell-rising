@@ -1,0 +1,197 @@
+guide deathknell-rising/horde/undead-solo/bandarion
+title Bandarion Keep and Shadowvale
+folder Deathknell Rising 3.0 - Horde solo 1-60
+version 5
+faction Horde
+race Undead
+levels 11-13
+zone Tirisfal Glades
+next deathknell-rising/horde/undead-solo/sepulcher
+
+step Leonid Barthalomew at Bandarion Keep
+  turnin 96899
+  accept 96896
+  turnin 96896
+  accept 98545
+
+step Hilda the Breaker
+  accept 99152
+
+step Ephram Barbaro
+  accept 99153
+
+step Breton Samuels
+  only Paladin
+  turnin 91282
+  accept 91285
+
+step Murlocs at the keep's gates
+  only Paladin
+  kill 250283 x8 quest 91285.1
+  kill 250282 x8 quest 91285.2
+
+step Breton Samuels
+  only Paladin
+  turnin 91285
+  accept 91294
+
+step Tour the keep
+  only Paladin
+  talk 246389 quest 91294.1
+  talk 246393 quest 91294.2
+  talk 246394 quest 91294.3
+  talk 246378 quest 91294.4
+
+step Danitha Morr and Jorin Croge
+  only Paladin
+  turnin 91294
+  accept 91317
+  accept 91316
+
+step Tarnished patrols among the ruins
+  only Paladin
+  along until tarnished
+  collect 270435 quest 91317.1
+  kill 259434 x8 quest 91317.2
+  kill 259433 x6 quest 91317.3
+
+step Shadowvale
+  collect 286259 x6 quest 99152.1
+  collect 286269 quest 99153.1
+  collect 268801 x8 quest 95314.1
+  collect 246213 x12 quest 91316.1 only Paladin
+  tip The lumber piles and elixir bottles share the ruined camp with the Shadowvale mystics.
+
+step The Tarnished camp
+  label tarnished
+  only Paladin
+  collect 270435 quest 91317.1
+  kill 259434 x8 quest 91317.2
+  kill 259433 x6 quest 91317.3
+
+step Back at Bandarion Keep
+  turnin 99152
+  turnin 99153
+
+step Danitha Morr and Jorin Croge
+  only Paladin
+  turnin 91317
+  accept 95803
+  turnin 91316
+
+step Redemption, the paladin's resurrection
+  only Paladin
+  tip Redemption raises other players. Learning it at 12 takes ten Linen Cloth and a trip to the eastern glades and back.
+  way redemption "Learn Redemption now" either
+  way skip "Skip Redemption on this solo route" either
+
+step Danitha Morr
+  only Paladin
+  when way redemption
+  level 12
+  accept 94427
+
+step Return from Bandarion Keep
+  when !cooldown item 6948
+  hearth "Gallows' End Tavern"
+
+step Carolai Anise in Brill
+  turnin 95314
+
+step Into the Undercity
+  zone Undercity
+  enter "Undercity"
+  keep door The elevators below the Ruins of Lordaeron lead down to the city.
+
+step Glix Xizzix
+  zone Undercity
+  turnin 98545
+
+step Lady Sylvanas Windrunner
+  only Paladin
+  zone Undercity
+  turnin 95803
+
+step Anastasia Hartwell
+  only Mage
+  zone Undercity
+  turnin 1882
+
+step Carendin Halgar
+  only Warlock
+  zone Undercity
+  turnin 1473
+  accept 1471
+
+step The Voidwalker's binding
+  only Warlock
+  zone Undercity
+  kill 5676 quest 1471.1 @85.1,26.0 -- Use the Runes of Summoning beside Halgar
+
+step Carendin Halgar
+  only Warlock
+  zone Undercity
+  turnin 1471
+
+step Undercity trainers
+  zone Undercity
+  train class optional
+
+step Tanis Alderwood in the Trade Quarter
+  only Paladin
+  when way redemption
+  zone Undercity
+  turnin 94427
+  accept 94434
+
+step Linen Cloth for Tanis
+  only Paladin
+  when way redemption
+  zone Undercity
+  tip Scarlet and Dalaran humanoids drop Linen Cloth; the Undercity Auction House sells it too.
+  collect 2589 x10 quest 94434.1
+  turnin 94434
+  accept 94435
+
+step Out of the Undercity
+  only Paladin
+  when way redemption
+  zone Tirisfal Glades
+  enter "Tirisfal Glades"
+
+step Back to Bandarion Keep
+  only Paladin
+  when way redemption
+  zone Tirisfal Glades
+  tip Take the elevators up to the Ruins of Lordaeron, then head west past Brill to Bandarion Keep.
+  turnin 94435
+  accept 94436
+  turnin 94436 -- Deathguard Billmuth, downstairs in the keep
+  accept 94438
+
+step Deathguard Falgan at Venomweb Vale
+  only Paladin
+  when way redemption
+  tip Falgan lies dead among the Scarlet Crusaders at the far east end of the glades; raised, he does not stay alive for long.
+  task "Use the Symbol of Life on Falgan's body" @86.64,47.63 -- Lost it? Danitha Morr gives another
+  turnin 94438
+  accept 94440
+
+step The Scarlet attack plans
+  only Paladin
+  when way redemption
+  collect 264693 quest 94440.1
+
+step Brill on the way back to the keep
+  only Paladin
+  when way redemption
+  when bound "Gallows' End Tavern"
+  when !cooldown item 6948
+  hearth "Gallows' End Tavern"
+
+step Redemption at Bandarion Keep
+  only Paladin
+  when way redemption
+  turnin 94440 -- Deathguard Billmuth, downstairs
+  accept 94441
+  turnin 94441 -- Danitha Morr, upstairs: Redemption

@@ -1,0 +1,228 @@
+guide deathknell-rising/horde/undead-solo/brill
+title Brill and the Tirisfal farms
+folder Deathknell Rising 3.0 - Horde solo 1-60
+version 5
+faction Horde
+race Undead
+levels 5-10
+zone Tirisfal Glades
+next deathknell-rising/horde/undead-solo/agamand
+
+step Eleanor Shackleton's camp
+  turnin 96656
+  accept 96607
+  complete 96607 -- Sit by the fire until the Boosted Rest buff appears.
+  turnin 96607
+
+step Executor Zygand in Brill
+  turnin 383
+  accept 427
+  accept 99134
+  accept 99141
+
+step Discipline around the tavern
+  along until zygand
+  use 286176 quest 99134.1 @60.7,51.93 era -- Use the motivator on five Deathguards around the tavern and the magistrate.
+
+step Gallows' End Tavern
+  turnin 8
+  sethome "Gallows' End Tavern"
+  train class optional
+
+step Gretchen Dedmar before the fields
+  when level>=7
+  when !turnedin 375
+  when !onquest 375
+  level 7
+  accept 375 only Undead
+
+step Shari Stilwell
+  only Paladin
+  talk 246152 quest 91209.1
+  turnin 91209
+
+step Dark Cleric Beryl
+  only Priest
+  turnin 5651
+  accept 5650
+
+step Magistrate Sevren
+  accept 358
+
+step The last Deathguards, Zygand and the wanted poster
+  label zygand
+  use 286176 quest 99134.1 @60.7,51.93 era
+  tip Look for Cyrus, Morris and Burgess by Zygand, then Gavin and Royann near the inn.
+  turnin 99134
+  accept 398
+
+step Junior Apothecary Holland
+  turnin 5481
+  accept 5482
+
+step Deathguards Dillinger and Bartholomew
+  accept 404
+  collect 286200 quest 99141.1 npc 1496
+  accept 86784
+
+step Dry branches on the way to the camp
+  along until fields
+  collect 279991 x6 quest 86784.1
+
+step Apothecary Johaan
+  accept 367
+
+step Deathguard Kel
+  only Priest
+  tip Kel is a friendly guard: heal him, never attack him. The quest wants Lesser Heal (Rank 2), a level 4 trainer spell.
+  cast 2052 "Lesser Heal (Rank 2)" @59.18,46.5 -- Target Kel and heal him
+  cast 1243 "Power Word: Fortitude" @59.18,46.5 -- Then buff Kel
+  kill 12428 quest 5650.1 "Heal and fortify Deathguard Kel" @59.18,46.5
+
+step Dark Cleric Beryl
+  only Priest
+  turnin 5650
+
+step The Rear Guard camp
+  collect 286201 quest 99141.2 npc 251001
+  accept 97558
+
+step Pelts from the same duskbats
+  when onquest 375
+  along until westroad
+  collect 2876 x5 npc 1553 @58.82,58.43 era optional
+
+step Hides and membranes on the way to the pumpkin fields
+  when onquest 97558
+  along until westroad
+  collect 278243 x6 npc 1547 @59.49,56.90 era
+  collect 278242 x8 npc 1553 @58.82,58.43 era
+
+step The fields south of Brill
+  label fields
+  collect 2858 x5 quest 367.1 npc 1547 @59.49,56.90 era
+  collect 278243 x6 quest 97558.2 npc 1547 @59.49,56.90 era optional
+  collect 278242 x8 quest 97558.1 npc 1553 @58.82,58.43 era optional
+  collect 279991 x6 quest 86784.1 @58.01,58.08 era
+  tip Loot the darkhounds for both blood and hides. Finish any missing hides and membranes on the eastern road later.
+
+step Eleanor if you missed her on the way into Brill
+  when onquest 96656
+  turnin 96656
+
+step Rest by the fire if you still need it
+  when turnedin 96656
+  when !turnedin 96607
+  accept 96607
+  complete 96607 -- Sit by the fire until the Boosted Rest buff appears.
+  turnin 96607
+
+step Eleanor Shackleton
+  turnin 86784
+
+step The rotting dead on the road to Gordo
+  collect 2855 x7 quest 404.1
+
+step Gordo by the road
+  collect 286202 quest 99141.3 npc 10666
+
+step Scarlet warriors and pumpkin fields
+  kill 1535 x10 quest 427.1
+  collect 2846 x10 quest 365.1
+  tip The pumpkin patch sits beside the Scarlet camp.
+
+step Bareth Dawnstone at the Crusader's Outpost
+  label westroad
+  accept 99144
+
+step Escort Bareth out of the outpost
+  complete 99144
+
+step Hearth from the outpost
+  when onquest 427
+  when bound "Gallows' End Tavern"
+  when has 6948
+  when !cooldown item 6948
+  use 6948 anywhere optional
+  enter "Gallows' End Tavern"
+  tip Hearth to the tavern or skip this step to take the west road into Brill.
+
+step Hides and membranes on the west road
+  when onquest 97558
+  when !subzone "Gallows' End Tavern"
+  along until discipline
+  collect 278243 x6 npc 1548 @47.33,50.98 era
+  collect 278242 x8 npc 1553 @45.23,51.20 era
+
+step Pelts on the same walk back
+  when onquest 375
+  when !subzone "Gallows' End Tavern"
+  along until discipline
+  collect 2876 x5 npc 1553 @45.23,51.20 era
+
+step Dillinger on the road into Brill
+  label westgate
+  skipto discipline when subzone "Gallows' End Tavern"
+  turnin 404
+  accept 426
+
+step Johaan on the way to Zygand
+  label westlab
+  turnin 367
+  accept 368
+  turnin 365
+  accept 407
+
+step Discipline if you still have the motivator assignment
+  label discipline
+  when onquest 99134
+  use 286176 quest 99134.1 @60.7,51.93 era -- Use the motivator on five Deathguards around the tavern and the magistrate.
+  turnin 99134
+
+step The wanted poster on the way past Zygand
+  when !onquest 398
+  when !turnedin 398
+  accept 398 only Horde
+
+step Executor Zygand
+  turnin 427
+  turnin 99141
+  accept 370
+
+step Deathguard Burgess
+  accept 374
+
+step Shari Stilwell
+  turnin 99144
+
+step Dillinger if you hearthed to Brill
+  when !done westgate
+  turnin 404
+  accept 426
+
+step Johaan on the way to the captive
+  when !done westlab
+  turnin 367
+  accept 368
+  turnin 365
+  accept 407
+
+step The captured zealot
+  turnin 407
+
+step Gretchen if you reached level 7 in the fields
+  when !onquest 375
+  when !turnedin 375
+  accept 375 only Undead
+
+step Pelts for Gretchen before leaving the tavern
+  when onquest 375
+  skipto coleman when !has 2876 x5
+  collect 2876 x5 anywhere
+  buy 2320 npc 2118
+  turnin 375
+
+step Coleman Farthing at the inn
+  label coleman
+  accept 362
+  accept 354

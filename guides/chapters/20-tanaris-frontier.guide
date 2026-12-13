@@ -1,0 +1,173 @@
+guide deathknell-rising/horde/undead-solo/tanaris-frontier
+title Gadgetzan and the Tanaris frontier
+levels 47-48
+zone Tanaris
+faction Horde
+folder Deathknell Rising 3.0 - Horde solo 1-60
+version 5
+next deathknell-rising/horde/undead-solo/revantusk
+
+step Gadgetzan inn if you missed it on the first visit
+  when !bound "Gadgetzan"
+  sethome "Gadgetzan"
+
+step Gadgetzan errands
+  accept 2605
+  accept 3362
+  accept 5863
+
+step Uzer'i's introduction
+  when onquest 3380
+  turnin 3380
+
+step Marvon Rivetseeker's camp
+  accept 3161
+  equip 9978 optional -- The detector shows the buried ornaments.
+
+step Buried ornaments
+  along until marvon
+  collect 8443 x30 quest 3161.1
+
+step The Noxious Lair
+  collect 8587 x5 quest 82.1
+  tip Workers and tunnelers drop the parts more often than the wasps.
+
+step The Dunemaul Compound
+  collect 278186 quest 97530.1 npc 5474 optional
+  kill 5474 x10 quest 5863.1
+  kill 5472 x10 quest 5863.2
+  kill 12046 quest 5863.3
+  tip The ogres can drop the bangle. Gor'marok is in the cave at the back.
+
+step Last ornaments in the ruins
+  label marvon
+  collect 8443 x30 quest 3161.1
+
+step Thistleshrub Valley
+  kill 5490 x8 quest 3362.1
+  kill 5485 x8 quest 3362.2
+  collect 8428 quest 2605.1
+  tip Dew collectors share the valley with the thistleshrubs.
+
+step Tooga on the edge of the valley
+  accept 1560 -- Start after clearing the thistleshrubs.
+
+step Across the sand to Torta
+  when onquest 1560
+  complete 1560 @66.58,25.67 -- Stay with Tooga. Skirt the ogres and Wastewander camps to the north, then turn east to Torta.
+  turnin 1560
+
+step Tazzik on the way off the beach
+  when turnedin 1560
+  talk 260857 quest 95321.1
+
+step Collect Tazzik's dues before leaving port
+  when turnedin 1560
+  turnin 95321
+
+step The bangle after the escort
+  when turnedin 1560
+  when complete 97530
+  collect 278186 x1 anywhere
+  turnin 97530
+
+step Gadgetzan reports and Scrimshank's trail
+  turnin 5863
+  turnin 3362
+  turnin 2605
+  accept 2606
+  turnin 2606
+  accept 2641
+  turnin 82
+  accept 10
+  tip Bring the insect parts back with the other reports before heading to the southern hive.
+
+step Tazzik if you still have his dues to collect
+  when onquest 95321
+  talk 260857 quest 95321.1
+  turnin 95321
+
+step The bangle if you still have it
+  when complete 97530
+  turnin 97530
+
+step If no bangle dropped
+  when onquest 97530
+  abandon 97530
+
+step Marvon Rivetseeker
+  turnin 3161
+
+step A distress beacon in the desert
+  when has 8623
+  accept 351
+
+step The homing robot
+  when onquest 351
+  turnin 351
+
+step Junior Surveyor Scrimshank
+  collect 8593 quest 10.1 -- The surveying gear lies in the southern hive.
+
+step Hearth to Gadgetzan
+  when !cooldown item 6948
+  hearth "Gadgetzan"
+
+step Outstanding reports after the southern hive
+  when onquest 5863,3362,2605
+  turnin 5863
+  turnin 3362
+  turnin 2605
+
+step From Noggenfogger to Sprinkle before seeing Fizzledowser
+  when turnedin 2605
+  when !turnedin 2606
+  accept 2606
+  turnin 2606
+
+step Sprinkle's errand to the Hinterlands
+  when turnedin 2606
+  when !onquest 2641
+  when !turnedin 2641
+  accept 2641
+
+step Fizzledowser in Gadgetzan
+  turnin 10
+  accept 110
+
+step Alchemist Pestlezugg
+  turnin 110
+  accept 113
+
+step Fizzledowser's report
+  turnin 113
+  accept 32
+
+step Flight to Orgrimmar
+  goto 51.6,25.5 "Gadgetzan flight master"
+  fly "Orgrimmar"
+
+step The Gordunni Orb
+  zone Orgrimmar
+  turnin 3002
+
+step Zilzibin on the way to the Droffers
+  when !onquest 649
+  when !turnedin 649
+  turnin 32
+
+step Dran and Malton Droffers
+  accept 649
+  turnin 649
+
+# Keep Malton's pickup with the return stop so an old save between
+# Dran and Malton still points to Zilzibin on the way out.
+step Malton and Zilzibin if you still have the report
+  when onquest 32
+  accept 650
+  turnin 32 only Horde
+
+step Malton's errand
+  when !onquest 650
+  when !turnedin 650
+  accept 650 only Horde

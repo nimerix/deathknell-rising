@@ -1,0 +1,265 @@
+guide deathknell-rising/horde/undead-solo/tarren-mill
+title Tarren Mill and the Battle of Hillsbrad
+folder Deathknell Rising 3.0 - Horde solo 1-60
+version 5
+faction Horde
+levels 24-30
+zone Hillsbrad Foothills
+next deathknell-rising/horde/undead-solo/central-kalimdor
+
+step Michael Garrett
+  zone Undercity
+  goto 63.1,48.3 "Michael Garrett, the bat handler"
+
+step Fly to the Sepulcher
+  only Undead
+  fly "The Sepulcher"
+
+step Learn the Undercity flight path
+  only Orc,Troll,Tauren,Skyborne
+  zone Undercity
+  getfp "Undercity"
+
+step The road from Lordaeron to Silverpine
+  only Orc,Troll,Tauren,Skyborne
+  zone Tirisfal Glades
+  enter "Tirisfal Glades"
+
+step Learn the Sepulcher flight path
+  only Orc,Troll,Tauren,Skyborne
+  zone Silverpine Forest
+  tip Take the elevators up, leave the ruins and follow the road southwest into Silverpine.
+  enter "Silverpine Forest"
+  getfp "The Sepulcher"
+
+step Apothecary Renferrel if you still need the delivery
+  zone Silverpine Forest
+  when !onquest 493
+  when !turnedin 493
+  accept 493 only Horde
+
+step East into Hillsbrad
+  zone Hillsbrad Foothills
+  enter "Hillsbrad Foothills"
+
+step Deathstalker Lesh at the Silverpine border
+  zone Hillsbrad Foothills
+  tip Follow the road east out of Silverpine into the foothills.
+  accept 494
+
+step Zarise at Tarren Mill
+  getfp "Tarren Mill"
+
+step Innkeeper Shay
+  sethome "Tarren Mill"
+
+step Tarren Mill well
+  only Shaman
+  when onquest 1536
+  use 7768 quest 1536.1 @62.18,20.79 era -- Fill the red waterskin at the well.
+  tip Keep it for Brine when the route returns to the Barrens.
+
+step Apothecary Lydon
+  turnin 493
+  accept 496
+
+step Serge Hinott's cure
+  only Rogue
+  when onquest 2479
+  tip Serge works beside Apothecary Lydon. Stay by him for about a minute while he brews the cure; if it never finishes, abandon and take the quest again from him.
+  turnin 2479
+  accept 2480
+  complete 2480
+  turnin 2480 reward 8095 -- Serge Hinott: Poisons
+
+step High Executor Darthalia
+  turnin 494
+  accept 527
+
+step The Dangerous! poster
+  accept 567
+
+step Apothecary Lydon
+  accept 501
+  accept 509
+
+step Mountain lion blood on the farm road
+  along until lions
+  background
+  collect 3496 x10 quest 501.1 npc 2384
+
+step Bears and moss creepers near Tarren Mill
+  along until bears
+  background
+  collect 3476 x10 quest 496.1 npc 2351
+  collect 3477 quest 496.2 npc 2350
+
+step The Hillsbrad farms
+  kill 2266 x6 quest 527.1
+  kill 2360 x6 quest 527.2
+  kill 232 quest 527.3
+  kill 2403 quest 527.4
+
+step Tarren Mill hand-ins
+  turnin 527
+  accept 528
+
+step Deathguard Samsa
+  accept 546
+
+step Skulls for Samsa
+  along until skulls
+  background
+  collect 3692 x30 quest 546.1 npc 2267
+
+step Hillsbrad peasants in the fields
+  tip The peasants, Syndicate and smithy workers all drop skulls.
+  kill 2267 x15 quest 528.1
+  kill 2451 quest 567.4
+
+step Starving mountain lions on the way back
+  label lions
+  collect 3496 x10 quest 501.1 npc 2384 @52.82,32.21 era
+
+step Tarren Mill hand-ins
+  turnin 528
+  accept 529
+  accept 98094
+  turnin 501
+  accept 502
+
+step Krusk and the Wanted poster
+  accept 498
+  accept 549
+
+step Bears and moss creepers on the road to Durnholde
+  label bears
+  collect 3476 x10 quest 496.1 npc 2351
+  collect 3477 quest 496.2 npc 2350
+  tip Forest Moss Creepers have the best chance to drop the ichor.
+
+step The Syndicate at Durnholde Keep
+  along until keep
+  kill 2260 x10 quest 549.1
+  kill 2261 x10 quest 549.2
+
+step Jailor Eston and the western chain
+  collect 3467 x1 npc 2427 optional -- Loot the Dull Iron Key before opening the chain.
+  interact 1721 quest 498.1
+
+step Jailor Marlgen and the eastern chain
+  collect 3499 x1 npc 2428 optional -- Loot the Burnished Gold Key before opening the chain.
+  interact 1722 quest 498.2
+
+step Finish the Syndicate on the way out
+  label keep
+  kill 2260 x10 quest 549.1
+  kill 2261 x10 quest 549.2
+
+step Deathstalker Masoj
+  turnin 98094
+
+step Mudsnout blossoms south of Masoj
+  collect 3502 x6 quest 509.1
+
+step Stanley at the Hillsbrad farms
+  zone Hillsbrad Foothills
+  tip Head northwest from the blossoms. Stay north of Southshore and save your hearth for the smithy.
+  turnin 502
+
+step The Hillsbrad smithy
+  kill 2449 quest 567.2 optional -- Take Citizen Wilkes if you pass him alone on the way in or out. Otherwise leave him for the town hall.
+  kill 2404 quest 529.1
+  kill 2265 x4 quest 529.2
+  collect 3564 quest 529.3
+
+step Finish the skulls outside the smithy
+  label skulls
+  collect 3692 x30 quest 546.1 npc 2268 @32.20,42.93 era
+
+step Footmen outside Hillsbrad
+  when level<28
+  level 28 grind 2268
+
+step Hearth to Tarren Mill
+  when !cooldown item 6948
+  hearth "Tarren Mill"
+
+step Krusk and Darthalia
+  turnin 498
+  turnin 549
+  turnin 529
+  accept 532
+
+step Deathguard Samsa and Apothecary Lydon
+  turnin 546
+  turnin 509
+  accept 513
+  turnin 496
+  accept 499
+
+step Umpi
+  turnin 499
+
+step The town hall in Hillsbrad
+  kill 2449 quest 567.2
+  kill 2387 x5 quest 532.2
+  kill 2448 quest 567.1
+  kill 2335 quest 532.1
+  interact 1761 quest 532.3
+  collect 3657 quest 532.4
+  tip Magistrate Burnside is level 30. Pull his councilmen away first.
+
+step Darthalia's report
+  turnin 532
+  accept 539
+
+step The Azurelode Mine
+  kill 2269 x10 quest 539.2
+  kill 2450 quest 567.3
+  kill 2305 quest 539.1
+  tip Clear the miners around Foreman Bonds before pulling him.
+
+step Miners near the entrance
+  when level<29
+  level 29 grind 2269
+
+step Return from the mine
+  when !cooldown item 6948
+  hearth "Tarren Mill"
+
+step Back to Tarren Mill
+  turnin 539
+  turnin 567
+
+step Krusk on the way to Novice Thaivand
+  skipto rod when level<30
+  accept 533
+  tip If you reach 31 at the yetis, the footpads are on the way back. Otherwise keep the assignment for the Dalaran patrols.
+
+step Novice Thaivand
+  label rod
+  accept 552
+
+step Helcular's Rod
+  collect 3708 quest 552.1 npc 2248 @42.06,33.18 era
+  tip Pull Cave Yetis one at a time near the entrance.
+
+step Cave yetis until level 30
+  when level<30
+  level 30 grind 2248
+
+step The Syndicate on the way back to Tarren Mill
+  when onquest 533
+  skipto thaivand when level<31
+  collect 3601 quest 533.1 npc 2240 @50.60,21.20 era
+  tip Pull level 32-33 footpads one at a time at the edge of the camp.
+
+step Krusk's report
+  when onquest 533
+  skipto thaivand when !complete 533
+  turnin 533
+
+step Return to Novice Thaivand
+  label thaivand
+  turnin 552

@@ -1,0 +1,112 @@
+guide deathknell-rising/horde/undead-solo/highperch
+title Highperch, Screeching Gorge and the road to Desolace
+levels 32-33
+zone Thousand Needles
+faction Horde
+folder Deathknell Rising 3.0 - Horde solo 1-60
+version 4
+next deathknell-rising/horde/undead-solo/desolace
+
+step Any remaining deliveries from Mirage Raceway
+  accept 1178 only Horde
+  accept 1106 only Horde
+  accept 1111 only Horde
+  accept 5762 only Horde
+
+step Silithid searchers west of the raceway
+  collect 5877 x1 npc 4130 @67.72,83.51 era
+  accept 1148 item 5877
+
+step Parts for Korran
+  collect 5855 quest 1148.1
+  collect 5854 x5 quest 1148.2
+  collect 5853 x3 quest 1148.3
+  tip Searchers and hive drones drop all three parts. Stay on the edge of the hive.
+
+step Back to Freewind
+  when !cooldown item 6948
+  hearth "Freewind Post"
+
+step Arnak Grimtotem
+  collect 12884 quest 5147.1
+
+step Highperch first if you are walking back to Freewind
+  when money<11s60c
+  collect 12356 x10 quest 4767.1 @11.83,33.18 era
+  tip Follow the ramp into Highperch and sweep the lower nests from north to south. Take the canyon on the way back.
+
+step Stolen supplies on the way through the canyon
+  along until supplies
+  collect 279383 x8 quest 98069.1
+
+step Screeching Gorge harpies
+  tip Loot the crates as you clear the harpies. The windcallers are farther south.
+  kill 4100 x5 quest 98070.1
+  kill 4101 x5 quest 98070.2
+  kill 4104 x5 quest 98070.3
+
+step Last crates in the canyon
+  label supplies
+  collect 279383 x8 quest 98069.1
+
+step Highperch wyvern eggs
+  collect 12356 x10 quest 4767.1 @11.83,33.18 era
+  tip Take the ramp up to Highperch. Sweep the lower nests from north to south before climbing for any eggs you still need.
+
+step The road from Highperch to Feralas
+  when onquest 4767,98069,98070,5147
+  when taxi "Freewind Post"
+  when !taxi "Camp Mojache"
+  when money>=11s60c
+  goto 7.98,10.93 "Pass into Feralas"
+  enter "Feralas"
+
+step Shyn at Camp Mojache
+  label shyn
+  when onquest 4767,98069,98070,5147
+  when taxi "Freewind Post"
+  when money>=11s60c
+  zone Feralas
+  tip Follow the canyon northwest to Feralas and get the flight path at Camp Mojache.
+  getfp "Camp Mojache"
+  tip Fly to Freewind Post for the hand-ins, then fly back to Shyn.
+
+step Fly back with the eggs and supplies
+  when zone "Feralas"
+  when taxi "Freewind Post"
+  fly "Freewind Post"
+
+step Freewind Post
+  zone Thousand Needles
+  turnin 4767
+  turnin 98069
+  turnin 98070
+  turnin 5147
+
+step Cliffwatcher Longhorn's report
+  when level>=32
+  accept 5361
+
+step Nyse at Freewind Post
+  when taxi "Camp Mojache"
+  when money>=7s30c
+  zone Thousand Needles
+  goto 45.02,49.13 "Freewind Post flight master" era
+  fly "Camp Mojache"
+
+step The Feralas road on foot
+  when !taxi "Camp Mojache"
+  zone Thousand Needles
+  goto 7.98,10.93 "Pass into Feralas"
+  enter "Feralas"
+
+step Camp Mojache on foot
+  when !done shyn
+  zone Feralas
+  getfp "Camp Mojache"
+
+step North into Desolace
+  zone Feralas
+  tip From Camp Mojache, follow the road northwest to Desolace.
+  goto 45.45,2.82 "Road to Desolace"
+  enter "Desolace"

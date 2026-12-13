@@ -1,0 +1,210 @@
+guide deathknell-rising/horde/undead-solo/revantusk
+title Revantusk Village and the Hinterlands
+levels 47-49
+zone Durotar
+faction Horde
+folder Deathknell Rising 3.0 - Horde solo 1-60
+version 5
+next deathknell-rising/horde/undead-solo/thorium-point
+
+step The Undercity zeppelin
+  keep boarding Take the zeppelin bound for the Undercity.
+  goto 50.82,13.54 "Undercity zeppelin" r 25
+
+step Back in Tirisfal
+  zone Tirisfal Glades
+  goto 60.74,58.87 "Disembark at the zeppelin tower"
+  enter "Tirisfal Glades"
+
+step Oran Snakewrithe in the Undercity
+  zone Undercity
+  accept 2995
+
+step Flight to Tarren Mill
+  fly "Tarren Mill"
+
+step The pass east into the Hinterlands
+  zone Hillsbrad Foothills
+  goto 85.06,31.27 "Pass into the Hinterlands"
+  enter "The Hinterlands"
+
+step Gilveradin Sunchaser
+  zone The Hinterlands
+  turnin 650
+  accept 77
+
+step Supply crates on the road east
+  collect 8684 x10 quest 77.1 @57.49,43.42 -- Search the ruins around Skulk Rock.
+  note "Keep any Long Elegant Feathers you loot on the way to Revantusk. Otho will need ten."
+
+step Revantusk Village
+  getfp "Revantusk Village"
+  sethome "Revantusk Village"
+  accept 7840
+  accept 7815
+
+step Revantusk errands
+  accept 7828
+  accept 7829
+  accept 7830
+  accept 7839
+  accept 7841
+  accept 7844
+  accept 98203
+  tip Leave the Call to Arms board and Primal Torntusk's quests: they lead into Jintha'Alor's elites.
+
+step The highlands west of Revantusk
+  kill 2505 x15 quest 7815.1 optional -- Take snapjaws by the shore on the way to the path up. Save the rest for the island trip.
+  kill 2926 x10 quest 7828.1
+  kill 2929 x20 quest 7829.1
+  collect 19025 quest 7830.1 -- Save ten Long Elegant Feathers from the gryphons for Otho's next quest.
+  collect 19033 quest 7839.1 @66.4,44.8
+  tip The tools lie in the Vilebranch camp. Keep out of the Nightmare incursion camps to the north and east: their dragonkin, hydras and bosses are elite.
+
+step Hiri'watha
+  kill 4466 x30 quest 7844.1
+  kill 4467 x15 quest 7844.2
+  kill 2925 x10 quest 7828.2
+
+step A distress beacon near the howlers
+  skipto pool when !has 8704
+  accept 485
+
+step The robot near Skulk Rock
+  when onquest 485
+  turnin 485
+
+step The Witherbark pool
+  label pool
+  when onquest 2641
+  collect 8526 quest 2641.1
+  tip Dive for the violet mushroom and keep it for Sprinkle when you return to Gadgetzan.
+
+step The exile in Shadra'Alor
+  turnin 1429
+  accept 1444
+
+step Ti'ik's cave west of Hiri'watha
+  collect 279913 quest 98203.1 @24.49,65.32
+  tip Ti'ik is a regular level 49 troll. Clear the larvae at the cave mouth first.
+
+step Shadra'Alor's venom bottles
+  accept 2933 @23.54,58.8
+
+step Gilveradin's supplies
+  turnin 77
+  accept 81
+
+step The Quel'Danil Lodge
+  kill 2692 x15 quest 7841.1
+  kill 2691 x15 quest 7841.2
+  kill 2694 x15 quest 7841.3
+  kill 2693 x15 quest 7841.4
+  interact 144071 quest 2995.1
+  interact 144072 quest 2995.2
+  interact 144073 quest 2995.3
+  tip Save up to 15 Silk Cloth from the elves for the outhouse in Searing Gorge. Move on when the lodge is clear, even if you're short.
+
+step Rin'ji in the lodge
+  accept 2742
+  complete 2742
+  tip Rin'ji walks out of the lodge to the southeast. Highvale elves ambush him on the way.
+
+step A beacon from the western camps
+  when !turnedin 485
+  skipto village when !has 8704
+  accept 485
+
+step The robot before leaving the highlands
+  when onquest 485
+  turnin 485
+
+step Hearth to the village
+  label village
+  when !cooldown item 6948
+  hearth "Revantusk Village"
+
+step Katoom if the snapjaws are done
+  when onquest 7815
+  skipto reports when !complete 7815
+  turnin 7815
+
+step Back to Revantusk Village
+  label reports
+  kill 2505 x15 quest 7815.1 optional -- On foot, take snapjaws on the way into the village. Leave the rest for the island trip.
+  turnin 7828
+  turnin 7829
+  turnin 7830
+  turnin 7839
+  turnin 7844
+  turnin 98203
+  turnin 7841
+  accept 7842
+
+step Feathers already in your bags
+  when onquest 7842
+  skipto skylords when !complete 7842
+  collect 4589 x10 quest 7842.1 @67.40,48.40
+  turnin 7842
+
+step Razorbeak skylords on the highlands
+  label skylords
+  when onquest 7842
+  kill 2505 x15 quest 7815.1 optional -- Take any snapjaws on the shore before heading inland.
+  collect 4589 x10 quest 7842.1 @67.40,48.40
+  tip The skylords circle the plateau between Revantusk and Hiri'watha.
+
+step A beacon from the last skylords
+  when !turnedin 485
+  when has 8704
+  accept 485
+
+step The robot near Skulk Rock
+  when onquest 485
+  turnin 485
+
+step Snapjaws along the shore to the island
+  when onquest 7815
+  along until shore
+  kill 2505 x15 quest 7815.1
+
+step Rin'ji's secret
+  turnin 2742
+  accept 2782
+
+step The island north of the cliffs
+  collect 19034 quest 7840.1
+  tip The kidnapper waits on the island. Swim across from the shore.
+
+step Last snapjaws on the way back to the village
+  label shore
+  when onquest 7815
+  kill 2505 x15 quest 7815.1
+
+step Remaining feathers for Otho
+  when onquest 7842
+  turnin 7842
+
+step Back at Revantusk
+  turnin 7840
+
+step Katoom before the flight
+  when onquest 7815
+  turnin 7815
+
+step Flight to Tarren Mill
+  fly "Tarren Mill"
+
+step Apothecary Lydon
+  zone Hillsbrad Foothills
+  turnin 2933
+
+step Flight to the Undercity
+  fly "Undercity"
+
+step Oran Snakewrithe
+  zone Undercity
+  turnin 2995
+  turnin 2782
+  accept 8273
+  turnin 8273

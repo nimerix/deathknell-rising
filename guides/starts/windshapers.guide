@@ -1,0 +1,289 @@
+guide deathknell-rising/horde/solo-starts/windshapers
+title Valanaar, the Windshapers and the skycutter
+folder Deathknell Rising 3.0 - Horde solo 1-60
+version 4
+faction Horde
+race Skyborne
+levels 8-13
+zone Zephras Isle
+next deathknell-rising/horde/solo-starts/northern-barrens
+
+# The level floor applies only to hunters already at 10 in the village.
+# Other hunters can start the taming lessons directly in Valanaar.
+step Elayaa's referral before leaving Shen'dar
+  only Hunter
+  when subzone "Shen'dar Village"
+  when level>=10
+  level 10
+  accept 94007
+
+step Valennia and Talaanis in Valanaar
+  turnin 92579
+  turnin 93948
+  accept 92700
+  sethome "Valanaar"
+  train class optional
+
+step Quel’ana Quickgale
+  only Hunter
+  when onquest 94007
+  turnin 94007
+
+step Ayessa Dawnsinger
+  turnin 92700
+  accept 93735
+
+step Riaani Nightwind
+  turnin 93735
+  accept 93737
+  talk 256083 quest 93737.1
+
+step Parts for the construct
+  collect 260881 quest 93737.2
+  collect 260880 quest 93737.4
+  collect 260883 quest 93737.3
+  tip Search below ground for the lightning and underwater for the gyrozephyr.
+
+step Riaani Nightwind
+  turnin 93737
+  accept 93738
+
+step Ayessa Dawnsinger
+  turnin 93738
+  accept 93746
+
+step Belathaan Brightwish on the ridge
+  kill 256247 quest 93746.1
+  tip Pull away from the other casters on the ridge.
+
+step Ayessa Dawnsinger
+  turnin 93746
+  accept 92871
+
+step Valennia Stormfist
+  turnin 92871
+  accept 93320
+
+step Yorana Windyreed
+  turnin 93320
+  accept 92642
+  accept 92645
+
+step The cult supply camp
+  kill 254596 x4 quest 92642.1
+  kill 270201 x8 quest 92642.2
+  kill 252666 quest 92645.1
+  tip Separate Belguilos from the healers before engaging him.
+
+step Yorana’s report
+  turnin 92642
+  turnin 92645
+  accept 92880
+
+step Valennia and Talaanis
+  turnin 92880
+  accept 92881
+  turnin 92881
+  accept 92643
+
+step The secluded house in the highlands
+  complete 92643 @56.0,58.8 live -- Search the body inside.
+  turnin 92643
+  accept 92644
+
+step Return from the highlands
+  when !cooldown item 6948
+  hearth "Valanaar"
+
+step Talaanis and the crystal
+  turnin 92644
+  accept 94568
+  talk 252476 quest 94568.1
+  turnin 94568
+  accept 92640
+  talk 252383 quest 92640.1
+  talk 251968 quest 92640.2
+  talk 252475 quest 92640.3
+
+step Valennia in the lowlands
+  turnin 92640
+  accept 93065
+  talk 253844 quest 93065.1
+  turnin 93065 npc 253844
+  accept 92947 npc 253844
+
+step Break the defenses and find Hyusaa
+  kill 252762 x7 quest 92947.1
+  kill 252763 x7 quest 92947.2
+  kill 252765 x7 quest 92947.3
+  talk 253576 quest 92947.4
+  turnin 92947
+  accept 93958
+
+step Valennia’s briefing below the spires
+  turnin 93958
+  accept 92646
+
+step Rohashi Spires
+  keep instance Take the portal inside the shrine to reach the upper ledge.
+  goto 65.6,50.3 "Portal to Rohashi Spires" live
+
+step The peacekeepers above the spires
+  task "Follow the ledge east and ride the wind current up to the terrace. Tell Elaadrin you are ready."
+  complete 92646 @74.8,53.4 live
+  tip Wait for Rohash to withdraw before using the portal back to Valanaar.
+
+step Ayessa and Talaanis
+  turnin 92646
+  accept 93836
+  talk 252476 quest 93836.1
+  turnin 93836
+  accept 93090
+  turnin 93090
+  accept 95349
+
+step Level 10 in the lowlands
+  level 10 grind 251707
+  train class optional
+
+step Seena Skybreaker
+  only Warrior
+  accept 94003
+  collect 263993 quest 94003.1
+  turnin 94003
+
+# Keep the first lesson with the report so a hunter resuming at the
+# lesson with the referral still in their log sees the hand-in too.
+step Elayaa's referral at the start of the taming lessons
+  only Hunter
+  when onquest 94007
+  turnin 94007
+  accept 94978
+
+step Windsong Crawler
+  only Hunter
+  accept 94978 -- Skip this pickup if you took the lesson with the referral.
+  use 267272 anywhere
+  kill 254588 quest 94978.1 "Tame Windsong Crawler" -- Use the rod on the living animal.
+  turnin 94978
+
+step Ornery Galestrider
+  only Hunter
+  accept 94979
+  use 267298 anywhere
+  kill 251707 quest 94979.1 "Tame Ornery Galestrider" -- Use the rod on the living animal.
+  turnin 94979
+
+step Vuldren Alpha
+  only Hunter
+  accept 94013
+  use 264163 anywhere
+  kill 250874 quest 94013.1 @60.54,70.21 live "Tame Vuldren Alpha" -- Use the rod on the living animal.
+  turnin 94013
+  accept 94050
+
+step Quel’dora Quickgale and permanent pets
+  only Hunter
+  turnin 94050
+
+step Lotheluum Starbreeze
+  only Druid
+  accept 94006
+
+step Urs’endris in the Nightfang woods
+  only Druid
+  turnin 94006
+  accept 94638
+  kill 258443 quest 94638.1
+  turnin 94638
+
+step Sessaria Skystride in Valanaar
+  only Shaman
+  accept 97243
+
+step Olariaan Swiftburn
+  only Shaman
+  turnin 97243
+  accept 97244
+
+step Skypriest Faladiel
+  only Shaman
+  collect 277267 quest 97244.1
+
+step Olariaan Swiftburn
+  only Shaman
+  turnin 97244
+  accept 97245
+
+step Kuramaa
+  only Shaman
+  collect 277269 quest 97245.1
+
+step The Brazier of Offering
+  only Shaman
+  turnin 97245
+  accept 97257
+  goto 51.2,85.9 "Brazier of Offering" live
+  task "Wait for Olariaan’s ritual at the Brazier of Offering and receive the Eternal Flame."
+
+step Carry the Eternal Flame to Valanaar
+  only Shaman
+  use 277329 @58.4,78.8 live
+  complete 97257 @58.4,78.8 live
+  tip The flame is timed. Go straight to Valanaar.
+
+step Sessaria Skystride
+  only Shaman
+  turnin 97257
+
+step Valanaar Skydocks
+  keep boarding Take the Windshapers’ skycutter for Mulgore at the west dock.
+  goto 58.06,80.41 "Windshapers’ skycutter to Mulgore" live r 25
+
+step Northern Mulgore
+  zone Mulgore
+  goto 34.30,25.65 "Mulgore skycutter landing" live
+  enter "Mulgore"
+  turnin 95349
+  accept 95350
+  accept 94911 only Druid
+
+step Thunder Bluff
+  zone Thunder Bluff
+  enter "Thunder Bluff"
+  getfp "Thunder Bluff"
+
+step Turak Runetotem on Elder Rise
+  only Druid
+  zone Thunder Bluff
+  turnin 94911
+  accept 94913
+  train class
+  tip Learn Teleport: Moonglade while you are here.
+
+step Dendrite Starblaze
+  only Druid
+  zone Moonglade
+  cast 18960 "Teleport: Moonglade"
+  enter "Moonglade"
+  turnin 94913
+
+step Free flight from Nighthaven
+  only Druid
+  zone Moonglade
+  talk 11798 -- Ask Bunthen for the free druid flight to Thunder Bluff.
+
+step Thunder Bluff landing
+  only Druid
+  zone Thunder Bluff
+  goto 47.0,49.83 "Thunder Bluff wind rider landing"
+
+step Out through Mulgore
+  zone Mulgore
+  enter "Mulgore"
+
+step Camp Taurajo
+  zone The Barrens
+  tip Follow the road south past Bloodhoof Village and east to the Barrens.
+  enter "The Barrens"
+  getfp "Camp Taurajo"

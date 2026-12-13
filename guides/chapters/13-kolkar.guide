@@ -1,0 +1,293 @@
+guide deathknell-rising/horde/undead-solo/kolkar
+title Thunder Axe Fortress, Brackenwall and the Booty Bay boat
+levels 32-34
+zone Desolace
+faction Horde
+folder Deathknell Rising 3.0 - Horde solo 1-60
+version 4
+next deathknell-rising/horde/undead-solo/hammerfall
+
+step Azore Aldamort's tower
+  accept 5741
+
+step Thunder Axe Fortress
+  use 6436 quest 1435.1 @52.08,28.86 era -- Use the Burning Gem when each Burning Blade cultist is near death.
+  collect 15750 quest 5741.1 npc 13019 -- The Burning Blade Seer carries the sceptre.
+
+step Back to Azore
+  turnin 5741
+
+step Slitherblade shore and reef crawlers
+  tip Loot reef crawlers for clam meat as you clear the Slitherblade shore.
+  kill 4714 x7 quest 6143.1
+  kill 4711 x7 quest 6143.2
+  kill 4712 x5 quest 6143.3
+  collect 15924 x10 quest 6142.1
+  tip Save your hearthstone for the last trip to Shadowprey.
+
+step The extinguished campfire
+  accept 79229
+
+step Felgur and Gurda on the way into Ghost Walker Post
+  turnin 1365
+  turnin 93225
+
+step Maurin and Takata at Ghost Walker Post
+  turnin 1435
+  turnin 1434
+  accept 1436
+
+step Smeed if you missed the roundup
+  when !onquest 5561
+  when !turnedin 5561
+  accept 5561 only Horde
+
+step Aged kodos near the graveyard
+  when level<33
+  level 33 grind 4700 -- Bibbly offers Bone Collector at level 33.
+
+step Bibbly's camp
+  turnin 79229
+  accept 79235
+  accept 5501
+
+step Bones on the way to Smeed
+  along until bones
+  collect 13703 x10 quest 5501.1
+
+step The first four kodos
+  use 13892 quest 5561.1 upto 4 @48.29,60.25 era -- Lead each kodo to Smeed and talk to it for credit.
+  tip Collect bones on each trip back to the graveyard.
+
+step The last bones
+  label bones
+  collect 13703 x10 quest 5501.1
+
+step The last kodo back to Smeed
+  use 13892 quest 5561.1 @48.29,60.25 era -- Lead the fifth kodo to Smeed and talk to it.
+  turnin 5561
+
+step Back to Bibbly
+  turnin 5501
+
+step Return from Bibbly's camp
+  when !cooldown item 6948
+  hearth "Shadowprey Village"
+
+step Shadowprey Village
+  tip If your Hearthstone is cooling, follow the road southwest to the village and go down to the docks.
+  turnin 97265
+  turnin 6142
+  turnin 6143
+  buy 3713 x3 npc 12028 -- Jarl in Dustwallow needs all three.
+
+step Flight to Zoram'gar
+  only Shaman
+  when onquest 1534
+  fly "Zoram'gar Outpost"
+
+step Ruins of Stardust
+  only Shaman
+  when onquest 1534
+  zone Ashenvale
+  use 7767 quest 1534.1 @33.55,67.47 era -- Fill the blue waterskin at the fountain.
+  tip Stay south of Astranaar and clear the shore before filling the skin.
+
+step Back to the western flight master
+  only Shaman
+  when onquest 1534
+  zone Ashenvale
+  goto 12.19,33.77 "Zoram'gar wind rider" era
+
+step Flight to the Crossroads
+  fly "Crossroads"
+
+step Korran at the Crossroads
+  zone The Barrens
+  turnin 1148
+  accept 1184
+  fly "Camp Taurajo"
+
+step Brine before Dustwallow
+  only Shaman
+  when onquest 1534
+  zone The Barrens
+  turnin 1534
+  accept 220
+
+step The southern Barrens road
+  zone The Barrens
+  goto 49.53,78.41 "Road into Dustwallow Marsh" era
+  enter "Dustwallow Marsh"
+
+step The Shady Rest Inn ruins
+  zone Dustwallow Marsh
+  accept 1251 @29.63,48.62 era
+  accept 1269 @29.83,48.24 era
+  accept 1268 @29.70,47.64 era
+
+step Mudcrush on the way to Brackenwall
+  accept 1177 @35.15,38.26 era
+
+step Brackenwall Village
+  getfp "Brackenwall Village"
+  turnin 1268 @36.42,31.88 era
+  turnin 1269 @36.42,31.88 era
+  turnin 1251 @36.42,31.88 era
+  accept 1321 @36.42,31.88 era
+  turnin 1321 @36.53,30.79 era
+  accept 1322 @36.53,30.79 era
+  accept 1201 @35.21,30.66 era
+  tip Hunt infiltrators on the way to Swamplight Manor and back. From level 34, loot lone Darkfang lurkers for venom sacs along the road.
+
+step Infiltrators on the way to Swamplight Manor
+  along until spies
+  kill 4834 x9 quest 1201.1 @37.56,27.02 era
+
+step Venom sacs on the way to the manor and back
+  when onquest 1322
+  when level>=34
+  along until eyes
+  collect 5959 x6 npc 4411 @52.80,23.80 era
+
+step Swamplight Manor
+  accept 1238
+  accept 1218
+  turnin 1218
+  accept 1206
+  tip Hunt murlocs just north of the manor before heading west. The next clue in the dirt unlocks after you report to Nazeer.
+
+step The Mirefin shore beside Swamplight Manor
+  collect 5847 x12 quest 1177.1 npc 4359 @56.40,23.00 era
+  tip Pull the level 35-36 murlocs back from the water. Puddlejumpers also drop heads.
+
+step Darkmist eyes on the return to Brackenwall
+  when onquest 1206
+  along until eyes
+  collect 5884 x40 npc 4376 @35.12,24.32 era
+
+step Last spies and both reports to Nazeer
+  label spies
+  kill 4834 x9 quest 1201.1 @37.56,27.02 era
+  turnin 1201 @35.21,30.66 era
+  turnin 1238
+
+step Darkmist spiders north of Brackenwall
+  label eyes
+  collect 5884 x40 quest 1206.1 npc 4376 @35.12,24.32 era
+  tip Hunt level 35-36 spiders on the way back to Jarl. Leave the higher-level silkspinners alone.
+
+step Venom sacs on both crossings to Jarl
+  when onquest 1322
+  when level>=34
+  along until mudcrush
+  collect 5959 x6 npc 4411 @52.80,23.80 era
+
+step Jarl and the loose dirt
+  tip From level 34, loot lone Darkfang lurkers for venom sacs on the way to Jarl and back. Finish south of Brackenwall.
+  turnin 1206
+  accept 1239
+
+step Nazeer at Brackenwall
+  turnin 1239
+  accept 1240 @35.21,30.66 era
+
+step Mudcrush
+  label mudcrush
+  turnin 1177 @35.15,38.26 era
+
+step Before the Darkfang lurkers
+  when level<34
+  level 34 grind 4834 -- Hunt infiltrators near Brackenwall before the level 36-37 lurkers.
+
+step Darkfang lurkers south of Brackenwall
+  collect 5959 x6 quest 1322.1 npc 4411 @34.70,41.80 era
+  tip Lurkers drop sacs more often than the higher-level creepers.
+
+step Brackenwall hand-ins
+  turnin 1322 @36.53,30.79 era
+  accept 1323 @36.53,30.79 era
+  turnin 1323 @36.42,31.88 era
+
+step Ratchet flight
+  when taxi "Ratchet"
+  fly "Ratchet"
+
+step Flight to the Crossroads
+  when !taxi "Ratchet"
+  fly "Crossroads"
+
+step Ratchet
+  zone The Barrens
+  tip From the Crossroads the east road leads straight to Ratchet.
+  getfp "Ratchet"
+  turnin 1178
+  accept 1180
+  sethome "Ratchet"
+
+step Islen Waterseer on the Merchant Coast
+  only Shaman
+  when onquest 220
+  turnin 220
+  accept 63
+  tip Save the Water Sapta and Remaining Drops for Silverpine Forest.
+
+step Wharfmaster Dizzywig at the docks
+  turnin 1111
+  accept 1112
+
+step The Booty Bay boat
+  keep boarding Board the ship for Booty Bay.
+  goto 63.80,38.75 "Booty Bay boat" era r 25
+
+step Blackwater docks
+  zone Stranglethorn Vale
+  goto 25.67,73.08 "Disembark at Booty Bay" era
+  enter "Booty Bay"
+  turnin 1180
+  accept 1181
+
+step The Salty Sailor Tavern
+  getfp "Booty Bay"
+  turnin 1181
+  accept 1182
+  accept 189
+  accept 213
+  accept 605
+  turnin 79235
+  accept 79236
+  buy 4600 npc 2832
+  turnin 79236
+
+step Drizzlik's shop
+  accept 575
+
+step Hearth from Drizzlik's shop to Ratchet
+  when bound "Ratchet"
+  when has 6948
+  when !cooldown item 6948
+  hearth "Ratchet"
+  enter "The Barrens"
+
+step The Ratchet boat
+  when zone "Stranglethorn Vale"
+  keep boarding Take the ship back if you are still in Booty Bay.
+  goto 25.67,73.08 "Boat to Ratchet" era r 25
+
+step Ratchet wharf
+  when zone "Stranglethorn Vale"
+  zone The Barrens
+  goto 63.80,38.75 "Ratchet wharf" era
+  enter "Ratchet"
+
+step Bragok at Ratchet
+  zone The Barrens
+  goto 63.12,37.11 "Ratchet flight master" era
+  fly "Orgrimmar"
+
+step Belgrom in Orgrimmar
+  zone Orgrimmar
+  turnin 1184
+
+step Keldran in the Cleft of Shadow
+  turnin 1436

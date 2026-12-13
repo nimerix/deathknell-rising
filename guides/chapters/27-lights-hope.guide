@@ -1,0 +1,452 @@
+guide deathknell-rising/horde/undead-solo/lights-hope
+title Tirion, Nathanos and Light's Hope
+levels 57-60
+zone Eastern Plaguelands
+faction Horde
+folder Deathknell Rising 3.0 - Horde solo 1-60
+version 5
+
+# Enters from the Western Plaguelands chapter at the Thondroril crossing, with
+# Little Pamela, the termite jar, the reports for Mulgris and Vandis
+# and the report for Duke Nicholas.
+
+step Taelan's hammer
+  way hammer "Fetch Taelan's hammer from Mercutio in the Undercroft" either
+  way skip "Skip Tirion's hammer and the Northdale symbol" either
+  note "Mercutio calls several bodyguards. Skip the hammer if you cannot handle the ambush."
+
+step The fallen Skyborne by the river
+  accept 7790 npc 270191 @8.00,55.47 live
+
+step Tirion Fordring's hut
+  accept 5542
+  accept 5543
+  accept 5544
+
+step Runts and bats along the Darrowshire road
+  along until southern
+  kill 8596 x20 quest 5542.1
+  kill 8600 x30 quest 5543.1
+
+step Carrion grubs on the southern road
+  along until southern
+  collect 13853 x15 npc 8603 @14.31,67.88 live
+
+step The rocks below the falls
+  turnin 7790 object 668183 @4.04,32.99 live
+  accept 8152 object 668183 @4.04,32.99 live
+  tip A plague eater may rise from the water. Hunt Tirion's runts, plaguebats and grubs on the way to the falls and back south.
+
+step Nathanos Blightcaller at the Marris Stead
+  accept 6022
+  accept 6042
+  accept 6133
+
+step Pamela at Darrowshire
+  turnin 5142
+  accept 5149
+
+step Pamela's doll
+  collect 12886
+  collect 12887
+  collect 12888
+  tip Darrowshire's ghosts rise as each piece is picked up: clear the house before the next one.
+
+step Put the doll together
+  use 12886 quest 5149.1 @32.8,79.4 live
+
+step Pamela's doll returned
+  turnin 5149
+  accept 5241
+
+step Auntie Marlene
+  accept 5152
+
+step The torn scroll at the Undercroft
+  accept 6024 either
+  task "Skip Hameya's graveyard patrol." either
+  tip Leave the crypt until you have the assignment for Zaeldarr.
+
+step Last plaguebats and runts on the way back to the river
+  label southern
+  when !turnedin 5152
+  kill 8600 x30 quest 5543.1 @13.48,67.43 live
+  kill 8596 x20 quest 5542.1 @13.19,67.12 live
+  tip Loot any grubs you pass. The devourers to the north also drop meat for Tirion.
+
+step The bridge back from Darrowshire
+  zone Western Plaguelands
+  goto 69.67,50.24 "The western bridgehead"
+
+step Mulgris on the way to Sorrow Hill
+  when onquest 4985
+  turnin 4985
+
+step Marlene at Sorrow Hill
+  turnin 5152
+  accept 5153
+  collect 12894 quest 5153.1
+
+step Chromie at the Andorhal inn
+  turnin 5153
+  accept 5154
+
+step Andorhal town hall
+  collect 12900 quest 5154.1
+  tip The decoy tomes summon enemies. Compare the markings before opening one.
+
+step Chromie
+  turnin 5154
+  accept 5210
+
+step The bridge back to the Eastern Plaguelands
+  zone Western Plaguelands
+  goto 69.67,50.24 "The Thondroril bridge"
+  enter "Eastern Plaguelands"
+
+step Carrion meat along the road to Plaguewood
+  zone Eastern Plaguelands
+  along until worms
+  collect 13853 x15 quest 5544.1
+
+step Plaguehounds and noxious bats on the way to the chapel
+  along until crossing
+  kill 8597 x20 quest 5542.2
+  kill 8601 x20 quest 6042.1
+
+step Orthas in Corin's Crossing
+  only Paladin
+  accept 84318
+  collect 227686 quest 84318.1
+  turnin 84318
+  accept 84319
+
+step Living Rot in Corin's Crossing
+  when !turnedin 5241
+  collect 227689 quest 84319.1 npc 8543 @54.26,58.33 live optional only Paladin -- Stitched Horrors drop both the armor and Living Rot.
+  kill 8531 @53.43,56.51 live optional -- Gibbering ghouls and dark casters both drop Living Rot.
+  use 15454 quest 6022.1 @53.43,56.51 live -- Grind seven Living Rot into Coagulated Rot.
+  tip Each piece lasts ten minutes. Use the mortar as soon as you have seven.
+
+step Light's Hope Chapel
+  getfp "Light's Hope Chapel"
+  sethome "Light's Hope Chapel"
+
+step Duke Nicholas Zverenhoff
+  when onquest 6030
+  turnin 6030
+
+step Carlin Redpath
+  turnin 5241
+  turnin 5210
+  accept 5181
+  accept 5211
+
+step The Argent Medic
+  turnin 8152 npc 16284 @70.88,48.21 live
+  accept 97986 npc 16284 @70.88,48.21 live
+
+step Caretaker Alen
+  accept 5281
+  accept 6021
+
+step Spirits in the Pestilent Scar and Plaguewood
+  along until spirits
+  talk 11064 quest 5211.1
+
+step The Pestilent Scar
+  collect 227689 quest 84319.1 npc 8543 @50.72,53.51 live optional only Paladin -- Loot any Stitched Horrors on the way. Finish in Plaguewood.
+  collect 12957 quest 5181.2
+
+step Last plaguehounds and noxious bats south of Blackwood Lake
+  label crossing
+  kill 8597 x20 quest 5542.2
+  kill 8601 x20 quest 6042.1
+
+step Frenzied hounds and monstrous bats on the northern circuit
+  along until northern
+  kill 8598 x5 quest 5542.3
+  kill 8602 x10 quest 6042.2
+
+step Blackwood Lake
+  collect 12956 quest 5181.1
+
+step The Argent camp by Blackwood Lake
+  turnin 97986 npc 2614 @40.60,35.40 live
+  accept 98109 npc 2614 @40.60,35.40 live
+
+step Infiltrator Hameya at Zul'Mashar
+  when !turnedin 5281
+  when onquest 6024
+  collect 15767 quest 6024.1
+  tip Stay along the outer edge of the graveyard. Crossing graves can raise more trolls. Clear one side, wait for Hameya to pass, then pull him back onto cleared ground. If you cannot separate him, abandon Hameya's Plea and continue along the road.
+
+step Adon on the road to Quel'Thalas
+  when !turnedin 5281
+  turnin 98109
+
+step Quel'Lithien Lodge
+  when !turnedin 5281
+  kill 8565 x8 quest 6133.1
+  kill 8564 x8 quest 6133.2
+  kill 8563 x8 quest 6133.3
+  collect 15847 quest 6133.4
+  tip The Rangers are level 59 and 60: pull them one at a time from the lodge's edge.
+
+step Armor from the horrors in Plaguewood
+  only Paladin
+  when onquest 84319
+  along until armor
+  collect 227689 quest 84319.1
+
+step The termite mounds along the western road
+  when onquest 5901
+  along until mounds
+  use 15042 quest 5901.1 @36.91,27.01 live -- Use the empty jar at large mounds.
+
+step Northern wildlife in Plaguewood
+  label northern
+  kill 8602 x10 quest 6042.2
+  kill 8598 x5 quest 5542.3
+  kill 8601 x20 quest 6042.1
+  tip Keep to the open ground between the ziggurats. Carrion devourers also drop meat for Tirion.
+
+step Living Rot from the Stitched Horrors if you still need it
+  when onquest 6022
+  when !complete 6022
+  kill 8543 @21.77,26.67 live optional -- Loot seven Living Rot in Plaguewood.
+  use 15454 quest 6022.1 @21.77,26.67 live -- Grind the seven pieces before they expire.
+  tip Each piece lasts ten minutes.
+
+step Orthas's armor
+  label armor
+  only Paladin
+  when onquest 84319
+  collect 227689 quest 84319.1
+
+step The Plaguewood mounds
+  label mounds
+  when onquest 5901
+  use 15042 quest 5901.1 @18.49,17.67 live -- Use the jar at each large mound.
+  collect 15043 x100 quest 5901.1
+
+step Last carrion meat on the way to Terrordale
+  label worms
+  collect 13853 x15 quest 5544.1 npc 8605
+
+step The Terrordale report
+  turnin 5281
+
+step Augustus the Touched in Terrordale
+  accept 6164
+
+step Augustus' receipt book
+  collect 15884 quest 6164.1
+
+step Terrordale errands
+  turnin 6164
+
+step Darrowshire's restless dead
+  label spirits
+  talk 11064 quest 5211.1 -- Speak to all 15 spirits as you free them.
+  tip The spirits rise from the ghouls and flayers you kill in Terrordale, Plaguewood and the Pestilent Scar.
+
+# Earlier guides finished all three hunts here. A saved character may have
+# reached the chapel before the southern and eastern hunts moved up.
+step Unfinished hunts on the way back to Tirion
+  kill 8597 x20 quest 5542.2
+  kill 8598 x5 quest 5542.3
+  kill 8596 x20 quest 5542.1
+  kill 8600 x30 quest 5543.1
+  collect 13853 x15 quest 5544.1
+
+step Tirion Fordring
+  turnin 5542
+  turnin 5543
+  turnin 5544
+  accept 5742
+
+step Tirion's story
+  talk 1855 quest 5742.1
+
+step Tirion's story told
+  turnin 5742
+
+step Tirion's request
+  when way hammer
+  accept 5781
+
+step Nathanos Blightcaller
+  turnin 6042
+  turnin 6022
+
+step The lodge report for Nathanos
+  when onquest 6133
+  skipto crypt when !complete 6133
+  turnin 6133
+
+step Into the Undercroft
+  label crypt
+  collect 15785 quest 6021.1
+  tip Zaeldarr the Outcast is not elite, but the crypt is narrow: pull one room at a time.
+
+step Mercutio Filthgorger
+  when onquest 5781
+  collect 14613 quest 5781.1
+  tip Clear the room first: Mercutio's bodyguards join him when he is attacked.
+
+step Hameya's grave behind the Undercroft
+  when onquest 6024
+  skipto hammerreport when !complete 6024
+  turnin 6024
+
+step Taelan's hammer to Tirion
+  label hammerreport
+  when onquest 5781
+  turnin 5781
+  accept 5845
+
+step Back across the Thondroril
+  zone Western Plaguelands
+  goto 69.67,50.24 "Western bridgehead"
+  enter "Western Plaguelands"
+
+step Mickey Levine at the Bulwark
+  when onquest 5901
+  turnin 5901
+  accept 5902
+
+step The last cauldron report at the Bulwark
+  when onquest 5236
+  turnin 5236
+
+step The commander's reward
+  when turnedin 5236
+  when !turnedin 5238
+  accept 5238 only Horde
+  turnin 5238 only Horde
+
+step Northridge Lumber Mill
+  when onquest 5902
+  interact 177490 -- Place the barrel on the crate in the middle of the mill.
+  turnin 5902 object 177491
+  accept 6390 object 177491 -- Release the termites and take the barrel back to Mickey.
+
+step Kirsta near the northern ridge
+  accept 6004
+
+step The Scarlet camps below Hearthglen
+  tip Work the scattered camps below the gate. Stay outside Hearthglen and pull the knights away from patrols.
+  kill 1833 x2 quest 6004.4
+  kill 1826 x2 quest 6004.3
+  kill 1831 x2 quest 6004.2
+  kill 10605 x2 quest 6004.1
+
+step Kirsta's second request
+  turnin 6004
+  accept 6023
+
+step The huntsman and the cavalier
+  kill 11613 quest 6023.1 @57.83,36.10
+  kill 11611 quest 6023.2 @55.15,23.62
+  tip Wait until each officer is clear of the patrols.
+
+step Kirsta Deepshadow
+  turnin 6023
+  accept 6025 either
+  task "Skip the Hearthglen overlook." either
+
+step Hearthglen overlook
+  when onquest 6025
+  complete 6025 @45.81,18.25 era -- Approach the overlook from the hill outside town.
+  tip If the elite patrols block the hill, abandon Unfinished Business and head back to the Bulwark.
+
+step Kirsta at the ridge
+  when complete 6025
+  turnin 6025
+
+step Mickey's barrel
+  when onquest 6390
+  turnin 6390
+
+step Hearth to the chapel
+  when bound "Light's Hope Chapel"
+  when !cooldown item 6948
+  hearth "Light's Hope Chapel"
+
+step The Undercity flight from the Bulwark
+  when turnedin 6390
+  when !zone "Eastern Plaguelands"
+  when taxi "Undercity"
+  when taxi "Light's Hope Chapel"
+  zone Undercity
+  goto 63.09,48.32 "Undercity flight master" era
+  fly "Light's Hope Chapel"
+
+step The eastern road
+  zone Western Plaguelands
+  when !zone "Eastern Plaguelands"
+  goto 69.67,50.24 "The Thondroril bridge"
+  enter "Eastern Plaguelands"
+
+step Carlin and Alen at Light's Hope
+  zone Eastern Plaguelands
+  turnin 5181
+  turnin 5211
+  turnin 6021
+
+step Return to Orthas in Corin's Crossing
+  only Paladin
+  turnin 84319
+
+# Older saves can reach the chapel with the northeast errands still open.
+# Sweep west from Northdale, then deliver the remaining reports together.
+step Northdale
+  when onquest 5845
+  collect 14625 quest 5845.1
+
+step Hameya if the scroll is still in your log
+  when onquest 6024
+  collect 15767 quest 6024.1 only Horde
+  tip Pull him back onto cleared ground. Leave the quest if you cannot separate him from the patrol.
+
+step Adon on the way west
+  when onquest 98109
+  turnin 98109 only Horde
+
+step Quel'Lithien Lodge if you still need the rangers
+  when onquest 6133
+  when !complete 6133
+  kill 8565 x8 quest 6133.1 only Horde
+  kill 8564 x8 quest 6133.2 only Horde
+  kill 8563 x8 quest 6133.3 only Horde
+  collect 15847 quest 6133.4 only Horde
+  tip Pull one ranger at a time from the edge of the lodge.
+
+step The symbol to Tirion
+  when onquest 5845
+  turnin 5845 npc 1855 @5.16,35.57 live
+  accept 5846
+
+step Remaining reports at the Marris Stead and the Undercroft
+  when onquest 6133,6024
+  turnin 6133 only Horde
+  turnin 6024 only Horde
+
+step Artist Renfray on Caer Darrow
+  when onquest 5846
+  zone Western Plaguelands
+  goto 69.67,50.24 "Western bridgehead"
+  turnin 5846
+  tip The artist is on the western side of the island, outside the dungeon.
+
+step Finish in the Eastern Plaguelands
+  zone Eastern Plaguelands
+  when zone "Eastern Plaguelands"
+  level 60 grind 8532
+  tip Pull single diseased flayers near the chapel if you still need XP.
+
+step Level 60 on the western farms
+  zone Western Plaguelands
+  level 60 grind 4472
+  tip Hunt haunting visions at Gahrron's Withering only for the XP you still need.

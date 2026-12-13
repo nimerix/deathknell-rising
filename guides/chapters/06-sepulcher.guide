@@ -1,0 +1,261 @@
+guide deathknell-rising/horde/undead-solo/sepulcher
+title The Sepulcher and northern Silverpine
+folder Deathknell Rising 3.0 - Horde solo 1-60
+version 4
+faction Horde
+race Undead
+levels 12-17
+zone Silverpine Forest
+next deathknell-rising/horde/undead-solo/ambermill
+
+step Down the road into Silverpine
+  zone Silverpine Forest
+  enter "Silverpine Forest"
+
+step Astor on the road to the Sepulcher
+  only Rogue
+  when onquest 1886
+  along until whitescalps
+  collect 7231 quest 1886.1 npc 6497 @49.71,32.22 era
+
+step Apothecary Renferrel
+  tip Take the road south into Silverpine. If you finished Redemption at Bandarion Keep, go straight to the Sepulcher.
+  note "Look for Astor on the way south. If you miss him, try again on the way to the beach." only Rogue
+  turnin 445
+  accept 447
+
+step Dalar Dawnweaver
+  accept 421
+
+step High Executor Hadrec
+  accept 428
+  accept 437
+
+step Shadow Priest Allister
+  accept 477
+
+step Innkeeper Bates
+  sethome "The Sepulcher"
+
+step Karos Razok
+  getfp "The Sepulcher"
+
+step Moonrage whitescalps and grizzled bears
+  label whitescalps
+  kill 1769 x5 quest 421.1
+  collect 3253 x6 quest 447.1 npc 1778
+  collect 7231 quest 1886.1 npc 6497 only Rogue -- Astor Hadren waits at the North Tide's Hollow road
+
+step Rane Yorick at the northern beach
+  turnin 428
+  accept 429
+
+step Deathstalker Erland
+  accept 435
+
+step Escort Erland to Rane
+  complete 435
+
+step Rane Yorick
+  turnin 435
+  accept 449
+
+step Worgs along the north coast
+  collect 3164 x6 quest 429.1
+
+step Nightlash at the Dead Fields
+  collect 3622 quest 437.1 -- Nightlash appears as you clear the Rot Hide gnolls.
+  complete 437 @45.9,21.3
+
+step Moss stalkers and mist creepers
+  collect 3254 x6 quest 447.2
+  tip Stay south of Krethis Shadowspinner's nest.
+
+step Return from the northern woods
+  when !cooldown item 6948
+  hearth "The Sepulcher"
+
+step High Executor Hadrec at the Sepulcher
+  turnin 449
+  accept 3221
+  turnin 437
+  accept 438
+
+step Apothecary Renferrel
+  turnin 429
+  accept 430
+  turnin 3221
+  accept 1359
+
+step Dalar Dawnweaver on the way out
+  turnin 421
+  accept 422
+
+step Dusty spellbooks in the old house
+  collect 3155 quest 422.1
+
+step Quinn Yorick
+  turnin 430
+  accept 91920
+
+step Vile Fin on the way to the ferry
+  collect 730 x3 quest 91920.1 npc 1767
+
+step The decrepit ferry
+  turnin 438
+  accept 439
+
+step The Sepulcher once more
+  turnin 422
+  accept 423
+  turnin 439
+  accept 443
+
+step Apothecary Renferrel
+  turnin 91920
+  accept 91921
+
+step Moonrage gluttons and darksouls
+  collect 3156 x6 quest 423.1
+  collect 3157 x3 quest 423.2
+
+step Dalar Dawnweaver
+  turnin 423
+  accept 424
+
+step Level 14 before the lake shore
+  when level<14
+  level 14 grind 1782
+
+step Quinn and Rane at the Ivar Patch
+  turnin 91921
+  accept 425
+
+step Ivar the Foul
+  collect 3621 quest 425.1
+  turnin 425
+
+step Rot Hide gnolls at Fenris Isle shore
+  collect 3236 x8 quest 443.1 npc 1939
+  collect 3317 x1 optional
+  tip Stick to isolated brutes and plague weavers. Continue if the head does not drop.
+
+step A talking head
+  when has 3317
+  accept 460 item 3317
+
+step The shallow grave
+  when onquest 460
+  turnin 460
+  accept 461
+
+step The dusty shelf
+  when onquest 461
+  turnin 461
+  accept 491
+
+step Grimson the Pale on the lake shore
+  collect 3634 quest 424.1
+
+step Return from the lake
+  when !cooldown item 6948
+  hearth "The Sepulcher"
+
+step Dalar Dawnweaver
+  turnin 424
+
+step Apothecary Renferrel
+  turnin 443
+  accept 444
+
+step Deathguard Podrig
+  accept 6321
+
+step Karos Razok's supplies
+  turnin 6321
+  accept 6323
+
+step Fly to the Undercity
+  fly "Undercity"
+
+step Gordon Wendham
+  zone Undercity
+  turnin 6323
+  accept 6322
+
+step Michael Garrett
+  zone Undercity
+  turnin 6322
+  accept 6324
+
+step Bethor Iceshard
+  zone Undercity
+  turnin 444
+  accept 446
+
+step Bethor's wand
+  zone Undercity
+  when onquest 491
+  turnin 491
+
+step Mennet Carkad
+  only Rogue
+  zone Undercity
+  turnin 1886
+  accept 1898
+
+step Alessandro Luca to Doctor Martin Felben
+  zone Undercity
+  accept 97891
+  talk 11044 quest 97891
+  turnin 97891
+  tip The potion is timed. Go straight to Doctor Martin Felben, then turn in the samples.
+
+step Apothecary Zinge and Master Apothecary Faranell
+  zone Undercity
+  turnin 1359
+  turnin 447
+
+step Andron Gant
+  only Rogue
+  zone Undercity
+  turnin 1898
+  accept 1899
+
+step Andron's ledger
+  only Rogue
+  zone Undercity
+  collect 7294 quest 1899.1
+
+step Mennet Carkad
+  only Rogue
+  zone Undercity
+  turnin 1899
+  accept 1978
+
+step Varimathras
+  only Rogue
+  zone Undercity
+  turnin 1978
+
+step Undercity trainers
+  zone Undercity
+  train class optional
+
+step Michael Garrett
+  zone Undercity
+  goto 63.1,48.3 "Michael Garrett, the bat handler"
+
+step Back to the Sepulcher
+  fly "The Sepulcher"
+
+step Deathguard Podrig
+  zone Silverpine Forest
+  turnin 6324
+
+step Apothecary Renferrel
+  turnin 446
+  accept 448
+
+step High Executor Hadrec
+  turnin 448

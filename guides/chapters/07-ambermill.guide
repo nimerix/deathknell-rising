@@ -1,0 +1,91 @@
+guide deathknell-rising/horde/undead-solo/ambermill
+title Ambermill and southern Silverpine
+folder Deathknell Rising 3.0 - Horde solo 1-60
+version 4
+faction Horde
+race Undead
+levels 14-21
+zone Silverpine Forest
+next deathknell-rising/horde/undead-solo/barrens
+
+step The Dalaran crate on the south road
+  turnin 477
+  accept 478
+
+step Dalaran apprentices near the crate
+  when level<16
+  level 16 grind 1867
+
+step Back at the Sepulcher
+  turnin 478
+  accept 481
+
+step Dalar Dawnweaver
+  turnin 481
+  accept 482
+
+step Shadow Priest Allister
+  turnin 482
+  accept 479
+  accept 95981
+  accept 516
+  tip On the way to Ambermill, loot the protectors along the road and the mages in the camps for pendants.
+
+step Dalaran pendants on the approach to Ambermill
+  along until pendants
+  collect 3354 x8 quest 479.1 npc 1912 @54.85,54.40 era
+
+step Dalaran mages below Ambermill
+  when level<17
+  level 17 grind 1914
+
+step The last pendants before the south road
+  label pendants
+  collect 3354 x8 quest 479.1 npc 1914 @58.95,62.40 era
+
+step Watchers south of Ambermill
+  kill 1888 x8 quest 95981.1 @60.44,74.81 era
+  tip Follow the road south toward Beren's Peril. Save the tower for Allister's next assignment.
+
+step Watchers along the southern road
+  when level<17.5
+  level 17.5 grind 1888
+
+step Wizards on the way to Beren's Peril
+  kill 1889 x8 quest 95981.2 @63.00,72.74 era
+
+step Dalaran wizards on the southern road
+  when level<19
+  level 19 grind 1889
+
+step Ravenclaw gnolls at Beren’s Peril
+  kill 1974 x6 quest 516.1
+  kill 1973 x6 quest 516.2
+
+step Return from Beren’s Peril
+  when bound "The Sepulcher"
+  when !cooldown item 6948
+  hearth "The Sepulcher"
+
+step Shadow Priest Allister
+  turnin 479
+  turnin 95981
+  turnin 516
+  accept 480
+
+step Archmage Ataeric in Ambermill
+  collect 3515 quest 480.1
+  tip Ataeric is level 22. Clear the wizards around his tower before pulling him.
+
+step Return from the tower
+  when bound "The Sepulcher"
+  when !cooldown item 6948
+  hearth "The Sepulcher"
+
+step Shadow Priest Allister
+  turnin 480
+
+step Renferrel before leaving the Sepulcher
+  when level>=19
+  accept 493
+  tip Keep this for Apothecary Lydon after the Barrens and Ashenvale.

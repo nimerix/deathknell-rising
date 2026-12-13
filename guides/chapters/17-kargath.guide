@@ -1,0 +1,196 @@
+guide deathknell-rising/horde/undead-solo/kargath
+title Kargath, the Badlands and the level 40 mount choice
+levels 38-40
+zone Badlands
+faction Horde
+folder Deathknell Rising 3.0 - Horde solo 1-60
+version 7
+next deathknell-rising/horde/undead-solo/booty-bay
+
+step Kargath
+  zone Badlands
+  tip Follow the canyon road west to the Horde outpost on the cliffs.
+  getfp "Kargath"
+  sethome "Kargath"
+  turnin 1418
+  accept 1419
+  accept 2258
+  accept 97663
+
+step Coyotes and buzzards on the road
+  along until coyotes
+  collect 7847 x5 quest 2258.1
+  collect 6166 x30 quest 1419.1
+  collect 7846 x10 quest 2258.2
+
+step Jarkal's shards on the way to Lotwil
+  along until shards
+  collect 7848 x5 quest 2258.3 npc 2735
+
+step Lotwil Veriatus
+  accept 710
+  tip Keep shards from any elementals you pass. Take Lotwil's test before clearing the ridge.
+
+step Lesser rock elementals
+  tip The lesser elementals drop shards for both Lotwil and Jarkal.
+  collect 4626 x10 quest 710.1
+
+step Lotwil's camp
+  turnin 710
+  accept 711
+
+step Rock elementals further north
+  collect 4627 x3 quest 711.1
+
+step Remaining shards
+  label shards
+  collect 7848 x5 quest 2258.3 npc 2735
+
+step Lotwil's camp again
+  turnin 711
+
+step Martek and Rigglefuzz
+  turnin 1106
+  accept 1108
+  accept 703
+
+step Wings on the way to the troggs
+  along until wings
+  collect 3404 x4 quest 703.1 npc 2830
+
+step Indurium south of the camp
+  collect 5797 x10 quest 1108.1 npc 2893 @49.66,64.31 era
+
+step The remaining wings on the way back
+  label wings
+  collect 3404 x4 quest 703.1 npc 2830 @48.63,55.45 era
+
+step Martek's camp
+  turnin 703
+  turnin 1108
+  accept 1137
+
+step Dustbelcher ogres and the etched stones
+  collect 278515 quest 97663.1
+  interact 668003 quest 97663.2
+  interact 668004 quest 97663.3
+
+step Coyotes and buzzards
+  label coyotes
+  tip Coyotes and buzzards share the open ground across the middle of the Badlands.
+  collect 6166 x30 quest 1419.1
+  collect 7846 x10 quest 2258.2
+  collect 7847 x5 quest 2258.1
+
+step Back to Kargath
+  hearth "Kargath"
+  turnin 1419
+  turnin 2258
+  turnin 97663
+
+step Coyotes south of Kargath
+  tip Gorn's Broken Alliances opens at level 40.
+  level 40 grind 2729
+
+step Gorn
+  accept 782
+
+step Boss Tho'grun
+  tip Tho'grun stands in the ogre camp in the southwest.
+  collect 4640 quest 782.1
+
+step Gorn in Kargath
+  turnin 782
+
+step Level 40 travel
+  only Warrior,Paladin,Rogue,Priest,Mage,Warlock
+  way mount "Visit the Undercity for training or a mount" either
+  way stay "Fly straight to Grom'gol" either
+  note "Brill has your riding trainer and skeletal horses." only Undead,Warrior,Rogue,Priest,Mage
+  note "Start your class mount with Garen Largo in the Undercity." only Paladin
+  note "Take Kaal's quest now to learn Summon Felsteed at the next Ratchet stop." only Warlock
+  note "Fly straight to Grom'gol for the shorter route. Your riding trip starts in Ratchet after Booty Bay." only Orc,Troll,Tauren,Skyborne,!Warlock
+
+step The flight north
+  only Warrior,Paladin,Rogue,Priest,Mage,Warlock
+  when way mount
+  fly "Undercity"
+
+step Level 40 training
+  when way mount
+  zone Undercity
+  train class optional only Undead,Warrior,Paladin,Rogue,Priest,Mage
+  train class optional only Warlock
+
+step Undercity class trainer
+  only Orc,Troll,Tauren,Skyborne,Warrior,Rogue,Priest,Mage
+  when way mount
+  enter "Undercity"
+  train class
+
+step Kaal Soulreaper in the Magic Quarter
+  only Warlock
+  when way mount
+  zone Undercity
+  accept 4489
+
+step Garen Largo
+  when way mount
+  only Paladin
+  zone Undercity
+  accept 97022
+
+step Danitha Morr
+  when way mount
+  only Paladin
+  zone Tirisfal Glades
+  enter "Tirisfal Glades"
+  turnin 97022
+  accept 94971
+  turnin 94971
+
+step Velma Warnam at the Brill stables
+  when way mount
+  only Undead,Warrior,Rogue,Priest,Mage
+  zone Tirisfal Glades
+  enter "Tirisfal Glades"
+  accept 97203
+  talk 4773 quest 97203.1
+  train 4773 -- Learn Apprentice Riding.
+
+step Zachariah Post
+  when way mount
+  only Undead,Warrior,Rogue,Priest,Mage
+  turnin 97203
+  accept 96997
+  talk 267357 quest 96997.1
+  talk 267364 quest 96997.2
+  talk 267358 quest 96997.3
+  talk 267354 quest 96997.4
+  turnin 96997
+  task "Use the bridle you chose."
+
+step The Grom'gol zeppelin
+  only Warrior,Paladin,Rogue,Priest,Mage,Warlock
+  when way mount
+  zone Tirisfal Glades
+  keep boarding Take the zeppelin bound for Grom'gol.
+  goto 61.78,59.18 "Grom'gol zeppelin" r 25
+
+step Grom'gol Base Camp
+  only Warrior,Paladin,Rogue,Priest,Mage,Warlock
+  when way mount
+  zone Stranglethorn Vale
+  goto 31.54,29.36 "Disembark at Grom'gol"
+  enter "Stranglethorn Vale"
+
+step The flight south
+  only Warrior,Paladin,Rogue,Priest,Mage,Warlock
+  when way stay
+  zone Badlands
+  fly "Grom'gol"
+
+step Direct flight from Kargath to Grom'gol
+  only Hunter,Shaman,Druid
+  zone Badlands
+  fly "Grom'gol" -- Your riding trip starts in Ratchet after Booty Bay.

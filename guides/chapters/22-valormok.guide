@@ -1,0 +1,173 @@
+guide deathknell-rising/horde/undead-solo/valormok
+title Valormok and the Azshara coast
+levels 50-51
+zone Ashenvale
+faction Horde
+folder Deathknell Rising 3.0 - Horde solo 1-60
+version 4
+next deathknell-rising/horde/undead-solo/ungoro-crater
+
+step Loh'atu at the Azshara border
+  accept 5535
+  accept 5536
+
+step The road into Azshara
+  zone Azshara
+  goto 10.72,75.27 "Road into Azshara"
+
+step Highborne ghosts on the way to the satyrs
+  along until ghosts
+  kill 6116 x6 quest 5535.1 @13.96,71.82 era
+  kill 6117 x6 quest 5535.2 @14.58,72.62 era
+
+step The Haldarr satyrs
+  kill 6125 x6 quest 5536.1
+  kill 6126 x2 quest 5536.2
+  kill 6127 x2 quest 5536.3
+
+step Finish the ghosts on the way back to Loh'atu
+  label ghosts
+  kill 6116 x6 quest 5535.1
+  kill 6117 x6 quest 5535.2
+  turnin 5535
+  turnin 5536
+
+step Valormok
+  zone Azshara
+  getfp "Valormok"
+  turnin 3504
+  accept 3505
+  turnin 91735
+  accept 3517
+  accept 91568
+  accept 91569
+  accept 91488
+
+step Mosshoof hides just south of Valormok
+  collect 238463 x5 quest 91488.1 npc 8759
+
+step Kurll at Valormok
+  turnin 91488
+  accept 91608
+
+step Wasp nests west of Valormok
+  use 238501 quest 91608.1 @17.12,48.65 era -- Shoot a nest, then loot the honey from the wasps.
+  collect 238503 x5 quest 91608.1 npc 236028
+
+step Kurll
+  turnin 91608
+
+step Hunt Spitelash naga to level 50
+  level 50 grind 6194
+  tip Hunt serpent guards in the western ruins and take any tablets you see. Leave at 50. You'll pass through again on the way back to Valormok.
+
+step Ekkal beside the road
+  accept 86746
+  tip Ekkal speaks to Horde travellers. The Blackmaw camp north of him only deals with you at Neutral standing with Timbermaw Hold.
+
+step Legashi on the way to Kim'jael and the officers
+  along until ridge
+  kill 6200 x5 quest 86746.1 @51.42,18.25 era
+  kill 6201 x5 quest 86746.2 @50.79,17.63 era
+  kill 6202 x5 quest 86746.3 @50.07,19.56 era
+
+step Kim'jael's camp
+  accept 3601
+  tip Take the Legashi you pass. Finish the hunt on the way back from the eastern officers.
+
+step Arcanists among the survey tents
+  along until wand
+  collect 246680 quest 91569.1
+
+step The blood elf survey camps
+  kill 6199 x10 quest 3505.1
+  kill 6198 x10 quest 3505.2
+  collect 10717 quest 3601.1
+  collect 10715 quest 3601.2
+  collect 10722 quest 3601.3
+  collect 10718 quest 3601.4
+  tip Search the crates and loot arcanists as you go. If you still need the wand, keep going to the officer camps.
+
+step Magus Rimtori's camp
+  complete 3505 @59.5,31.3
+
+step The Kaldorei Tome of Summoning
+  turnin 3505
+  accept 91497
+
+step Magister Hawkhelm at the western camp
+  collect 246721 quest 91497.2
+
+step Lieutenant Suncrest and Ranger Lydrea
+  collect 246725 quest 91497.1
+  collect 246722 quest 91497.3
+  tip Loot any arcanists for the wand before leaving the eastern camps.
+
+step The last arcanists
+  label wand
+  collect 246680 quest 91569.1
+
+step Legashi on the way back to the tome
+  label ridge
+  kill 6202 x5 quest 86746.3 @62.36,26.31 era
+  kill 6200 x5 quest 86746.1 @61.87,26.80 era
+  kill 6201 x5 quest 86746.2 @61.13,26.45 era
+  turnin 91497
+  accept 91538
+  tip This delivery skips the fight with Magus Rimtori and her guards.
+
+step Kim'jael's equipment
+  turnin 3601
+  accept 5534
+
+step Kim'jael's rune and the Highborne treasure
+  collect 13815 quest 5534.1 @46.40,39.75 era
+  collect 246684 x10 quest 91568.1 @46.68,42.37 era
+  tip Work south along the beach. Kill sirens and myrmidons for the rune and use the Treasure Trowel 3000 on loose sand between pulls. Makrinni burrowers drop fragments too.
+
+step Kim'jael's rune
+  turnin 5534
+
+step Ekkal's report
+  turnin 86746
+
+step The ruined city tablets on the way back to Valormok
+  label tablets
+  collect 10538 quest 3517.1 @39.60,48.14 era
+  collect 10539 quest 3517.2 @38.00,51.30 era
+  collect 10541 quest 3517.4 @35.90,53.50 era
+  collect 10540 quest 3517.3 @36.20,52.60 era
+  tip Look for the four tablets as you cross the ruins from east to west.
+
+step Izvi Gildfizz
+  turnin 91568
+  turnin 91569
+
+step Jediga at Valormok
+  turnin 3517
+  accept 3541
+  accept 3561
+  turnin 91538
+  accept 91547
+
+step Sanath Lim-yo
+  when onquest 3561
+  talk 8395
+  tip Dismount and ask Sanath for a teleport. Follow the trail to the tower.
+
+step Archmage Xylem's tower
+  turnin 3561
+  accept 3565
+  tip Use Sanath’s teleport to reach the cliff top. Nyrill can send you back down.
+
+step Nyrill below the tower
+  when onquest 3565
+  talk 8399
+  tip Ask Xylem's apprentice for the return trip.
+
+step Jediga's payment before the flight
+  turnin 3565
+
+step Flight to Orgrimmar
+  goto 21.9,49.7 "Valormok flight master"
+  fly "Orgrimmar"

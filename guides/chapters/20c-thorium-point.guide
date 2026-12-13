@@ -1,0 +1,261 @@
+guide deathknell-rising/horde/undead-solo/thorium-point
+title The bloodmages, Thorium Point and Flame Crest
+levels 48-51
+zone Undercity
+faction Horde
+folder Deathknell Rising 3.0 - Horde solo 1-60
+version 5
+next deathknell-rising/horde/undead-solo/emerald-sanctuary
+
+step The wyvern to Stonard
+  sethome "Undercity"
+  goto 63.09,48.32 "Undercity flight master"
+  fly "Stonard"
+
+step Fel'zerul in Stonard
+  zone Swamp of Sorrows
+  turnin 1444
+
+step The Fallen Hero at the border
+  accept 2784
+  talk 7572 quest 2784.1
+  turnin 2784
+  accept 2621
+
+step The road into the Blasted Lands
+  goto 33.83,66.07 "South from Stonard"
+  enter "Blasted Lands"
+
+step The bloodmages
+  zone Blasted Lands
+  accept 2581
+  accept 2583
+  accept 2585
+  accept 2601
+  accept 2603
+
+step The northern hunting grounds
+  tip These counts cover all five hand-ins. Kill slayers and snickerfangs as you move between boars, basilisks and scorpids.
+  collect 8391 x5 npc 5984
+  collect 8392 x6 npc 5992
+  collect 8393 x6 npc 5988
+  collect 8394 x11 npc 5990
+  collect 8396 x14 npc 5982
+
+step An imperfect draenethyst fragment
+  when has 10593
+  accept 3501
+  collect 10593 quest 3501.1
+  turnin 3501
+
+step Bloodmage Drazial and Bloodmage Lynnore
+  turnin 2581
+  turnin 2583
+  turnin 2585
+  turnin 2601
+  turnin 2603
+
+step Return to the swamp
+  goto 52.03,5.60 "Follow the road north to Stonard"
+  enter "Swamp of Sorrows"
+
+step The dispatch commander in Stonard
+  turnin 2621
+  accept 2622
+
+step Bengor in Stonard
+  turnin 2622
+  tip Leave the Swamp Talker for your next visit to Stonard.
+
+step A return to Kargath
+  zone Swamp of Sorrows
+  goto 46.05,54.68 "Breyk at Stonard"
+  fly "Kargath"
+
+step Thal'trak Proudtusk
+  zone Badlands
+  accept 3821
+
+step The pass south of Kargath
+  goto 1.09,62.92 "Cross west into Searing Gorge"
+  enter "Searing Gorge"
+
+step Thorium Point
+  zone Searing Gorge
+  getfp "Thorium Point"
+  accept 7729
+  accept 7723
+  accept 7724
+  accept 7727
+
+step The stolen tools
+  way search "Hunt the steamsmiths and lookouts for both tools" either
+  way leave "Skip the stolen tools" either
+  tip Each tool drops from about one in ten of the right dwarves. Skip the search if other players are waiting for the same spawns.
+
+step Scrange's notice
+  when way search
+  accept 7728
+
+step Golems and lava spiders on the rim
+  along until spiders
+  kill 5854 x20 quest 7723.1
+  kill 5858 x20 quest 7724.1
+
+step Dark Iron patrols on the descent
+  along until pit
+  kill 5846 x15 quest 7729.1
+  kill 5844 x15 quest 7729.2
+
+step Velarok's camp
+  accept 3441
+  talk 8479 quest 3441.1
+  turnin 3441
+  accept 3442
+
+step Oil and hearts around Windblade's camp
+  collect 10509 x4 quest 3442.1
+  collect 10511 x4 quest 3442.2
+  tip Magma elementals drop both. Heavy war golems also drop oil and count toward Hansel's hunt.
+  turnin 3442
+  accept 3443
+
+step Daggers from the Dark Iron camps
+  along until pit
+  collect 10551 x8 quest 3443.1
+
+step Stolen tools on the way to the towers
+  when onquest 7728
+  along until lookout
+  collect 18960 quest 7728.2
+  collect 18959 quest 7728.1
+
+step Searing lava spiders on the west slopes
+  label spiders
+  kill 5858 x20 quest 7724.1
+  kill 5854 x20 quest 7723.1 optional
+  tip Follow the spiders west, then south toward the towers. The golems patrol just east of them.
+
+step The lookout's spyglass
+  label lookout
+  when onquest 7728
+  collect 18960 quest 7728.2
+
+step Heavy war golems on the way back to the pit
+  kill 5854 x20 quest 7723.1
+
+step Dark Iron steamsmiths
+  when onquest 7728
+  collect 18959 quest 7728.1
+  tip Steamsmiths can drop both the tuyere and plated daggers.
+
+step Slavers and taskmasters in the Cauldron
+  label pit
+  kill 5846 x15 quest 7729.1
+  kill 5844 x15 quest 7729.2
+  collect 10551 x8 quest 3443.1
+  tip Both carry daggers. Follow the ledges down and keep fights away from the sentries.
+
+step The incendosaur caverns
+  kill 9318 x20 quest 7727.1
+  tip Before climbing out, take the lower opening on the east wall's metal walkway. Turn right inside for the lava pools.
+
+step Velarok Windblade
+  turnin 3443
+
+step Hansel Heavyhands and Taskmaster Scrange
+  turnin 7723
+  turnin 7724
+  turnin 7727
+  turnin 7729
+
+step The stolen tools
+  when onquest 7728
+  turnin 7728
+
+step A key from the Dark Iron dwarves
+  when has 11818
+  accept 4451
+
+step Grimesilt's key
+  when onquest 4451
+  turnin 4451
+
+step The Grimesilt outhouse
+  when has 4306 x15
+  zone Searing Gorge
+  accept 4449
+  tip The dwarf needs fifteen pieces of Silk Cloth and eight geologists slain.
+
+step Grimesilt Dig Site
+  when onquest 4449
+  collect 4306 x15 quest 4449.2 @65.59,62.17 -- Keep the silk you brought for the hand-in.
+  kill 5839 x8 quest 4449.1
+
+step The outhouse
+  when onquest 4449
+  turnin 4449
+
+step The southern rim
+  when level<50
+  keep safety Stay above the Slag Pit on the road to Blackrock Mountain.
+  goto 36.55,61.46 "Heavy war golems on the southern rim"
+
+step The level 50 hunt
+  when level<50
+  level 50 grind 5854
+
+step Through Blackrock Mountain
+  zone Searing Gorge
+  goto 34.81,83.74 "Southern road into Blackrock Mountain"
+  enter "Burning Steppes"
+
+step Flame Crest
+  zone Burning Steppes
+  tip Stay on the upper ring inside Blackrock Mountain and leave through the far gate.
+  goto 31.83,50.44 "Leave Blackrock Mountain on the Burning Steppes road"
+  getfp "Flame Crest"
+
+step Tinkee Steamboil
+  accept 4726
+  accept 4296
+
+step Broodlings on the way to the tablet
+  along until broodlings
+  use 12284 quest 4726.1 @57.59,31.63 -- Mark a living broodling.
+  collect 12283 x8 quest 4726.1 @57.59,31.63 -- Loot the crystal after the kill.
+
+step Ruins of Thaurissan
+  collect 11470 quest 4296.1 -- Copy the inscription from the Tablet of the Seven.
+  tip The scalding broodlings here are level 53-54. Leave tough pulls for the easier black broodlings north of Dreadmaul Rock.
+
+step The four pillars on Dreadmaul Rock
+  tip Follow the slope to the summit. Pull one ogre at a time on the way up, then look for the skeleton between the pillars.
+  interact 160445 -- Summon Sha'ni's spirit from her remains.
+  turnin 3821
+
+step Black broodlings on the way back to Flame Crest
+  label broodlings
+  tip Stay clear of patrolling elite dragonkin. Each broodling leaves a crystal when killed after tagging it.
+  use 12284 quest 4726.1 @81.01,28.20 -- Use the device before killing each black broodling.
+  collect 12283 x8 quest 4726.1 @81.01,28.20 -- Loot the crystals beside the bodies.
+  turnin 4296
+  turnin 4726
+  accept 4808
+
+step Return to the Undercity
+  hearth "Undercity"
+
+step The zeppelin tower
+  zone Tirisfal Glades
+  keep boarding Take the Orgrimmar zeppelin.
+  goto 60.74,58.87 "Orgrimmar zeppelin" r 25
+
+step Durotar
+  zone Durotar
+  goto 50.82,13.54 "Disembark below Orgrimmar"
+  enter "Durotar"
+
+step Dran Droffers in Orgrimmar
+  zone Orgrimmar
+  turnin 81

@@ -1,0 +1,505 @@
+guide deathknell-rising/horde/undead-solo/ungoro-crater
+title Silithid reports and Un'Goro Crater
+levels 50-53
+zone Orgrimmar
+faction Horde
+folder Deathknell Rising 3.0 - Horde solo 1-60
+version 5
+next deathknell-rising/horde/undead-solo/timbermaw-road
+
+step Zilzibin Drumlore
+  accept 4494
+
+step Zevrost in the Cleft of Shadow
+  when onquest 91547
+  turnin 91547
+
+step Jediga's tablet
+  when onquest 3541
+  turnin 3541
+  tip Leave Jes'rimon's payment for the return with the claws. Keep the quest slot open for Marshal's Refuge.
+
+step Jes'rimon in the Cleft of Shadow
+  accept 4300
+
+step Class training in Orgrimmar
+  train class optional
+
+step South to Ratchet
+  goto 45.3,63.8 "Orgrimmar flight master"
+  fly "Ratchet"
+
+step Liv Rizzlefix by the inn
+  zone The Barrens
+  sethome "Ratchet"
+  accept 4502
+
+step Islen Waterseer on the coast
+  when onquest 5158
+  turnin 5158
+  accept 5159
+
+step Flight to Gadgetzan
+  goto 63.12,37.11 "Ratchet flight master"
+  fly "Gadgetzan"
+
+step Tran'rek on the way into Gadgetzan
+  zone Tanaris
+  accept 4504
+
+step Sprinkle
+  when onquest 2641
+  turnin 2641
+
+step Sprinkle's delivery for Marin
+  when turnedin 2641
+  when !turnedin 2661
+  accept 2661
+
+step Alchemist Pestlezugg beside Sprinkle
+  turnin 4494
+  accept 4496
+
+step Marin Noggenfogger on the way out
+  when turnedin 2641
+  when !turnedin 2662
+  turnin 2661
+  accept 2662
+  turnin 2662
+
+step The western Tanaris ramp
+  goto 27.08,57.20 "Ramp into Un'Goro Crater"
+
+step Torwa Pathfinder at the crater ramp
+  zone Un'Goro Crater
+  enter "Un'Goro Crater"
+  accept 4290
+  accept 87492
+  note "Pick up loose power crystals as you go. J.D. Collie needs seven of each color."
+
+step Soil between the ramp and the refuge
+  when onquest 4496
+  along until pickups
+  collect 11018 x5 -- Loot dirt piles near the raft and nests. Finish on the crater circuit.
+
+step Ravasaur claws on the southeastern trail
+  along until claws
+  collect 11477 x8 quest 4300.1
+
+step The wrecked raft
+  zone Un'Goro Crater
+  accept 3844
+  turnin 3844
+  accept 3845
+  use 11107 quest 3845.1 @63.11,69.06 -- Open the pack.
+  collect 11105 quest 3845.2 @63.11,69.06
+  collect 11106 quest 3845.3 @63.11,69.06
+
+step The fresh threshadon kill
+  collect 11504 quest 4290.1
+
+step Torwa Pathfinder
+  turnin 4290
+
+step A scale with the carcass
+  when !onquest 4291
+  when !turnedin 4291
+  when !turnedin 87494
+  when has 280459
+  accept 87494 item 280459
+  turnin 87494
+
+step Torwa's next hunt
+  accept 4291
+  accept 4289
+
+step Ravasaur nests
+  collect 11509 x2 quest 4291.1
+  tip Lar'korwi's mates are regular level 49-50 raptors that come out at the nests.
+
+step Ravasaurs in the southeast
+  when onquest 4291
+  label claws
+  collect 11477 x8 quest 4300.1
+  tip Keep a Crystal Infused Scale or A Mangled Journal if either drops.
+
+step The crystal islet beside the nests
+  collect 280417 quest 87492.1
+
+step Torwa's report
+  turnin 4291
+  turnin 87492
+
+step A scale from the nests
+  when onquest 3845
+  when !turnedin 87494
+  when has 280459
+  accept 87494 item 280459
+  turnin 87494
+
+step Tar on the way north
+  when onquest 4504
+  along until pickups
+  collect 11834 x12 npc 6517 -- Loot tar beasts and creepers on the way north. Finish at the eastern pits.
+
+step Flight path at Marshal's Refuge
+  when !turnedin 3845
+  tip This circuit can use 19 of your 20 quest slots. Leave Linken's follow-up for the return with Ringo.
+  getfp "Marshal's Refuge"
+
+step Linken at the refuge
+  turnin 3845
+  accept 4145
+  accept 3883
+
+step A journal on the first visit
+  when !onquest 3881
+  when !turnedin 3881
+  when !turnedin 3884
+  when has 11116
+  accept 3884 item 11116
+
+step Williden Marshal
+  when !onquest 3881
+  when !turnedin 3881
+  when onquest 3884
+  turnin 3884
+
+step Williden and the refuge pickups
+  label pickups
+  accept 3881
+  accept 3882
+  accept 4284
+  accept 4501
+
+step Spraggle's search on the first visit
+  when !onquest 4243
+  when !turnedin 4243
+  when level>=50
+  accept 4492
+
+step The last pickups at the refuge
+  accept 4503
+  accept 4243
+
+step Power crystals along the circuit
+  along until westcrystals
+  complete 4284 @39.30,14.50 era -- Seven each of red, yellow, green and blue.
+
+step Soil from the dirt piles
+  along until hive
+  collect 11018 x5 quest 4496.2
+
+step Scales and flayers on the way east
+  along until bonebeds
+  collect 11830 x8 quest 4503.1
+  kill 6510 x5 quest 4145.3
+
+step Pterrordax on the north and south rims
+  along until southrim
+  kill 9166 x10 quest 4501.1
+
+step Wing scales from both kinds of Pterrordax
+  along until cliffs
+  collect 11831 x8 quest 4503.2
+
+step A-Me 01 in the northeast
+  turnin 4243
+  tip Karna's robot sits in the northeastern hills. Leave its follow-ups that need parts from Searing Gorge.
+  note "Pick up seven crystals of each color and soil from dirt piles. Avoid the elite dinosaurs."
+
+step Gorillas of the northeast
+  collect 11478 x2 quest 4289.1
+  collect 11479 x2 quest 4289.2
+  collect 11480 x2 quest 4289.3
+
+step The eastern tar pits
+  collect 11834 x12 quest 4504.1
+  kill 6509 x5 quest 4145.1
+  kill 6511 x5 quest 4145.4
+
+step The eastern supply crate
+  collect 11114 x8 npc 9162 @69.03,26.37 era optional -- Loot young diemetradons for both bones and scales on the way to the crate.
+  collect 11113 quest 3881.1
+
+step Ravasaur claws on the way back to Torwa
+  when onquest 4300
+  when !complete 4300
+  collect 11477 x8 quest 4300.1
+
+step Torwa's pelts
+  turnin 4289
+
+step A scale with the pelts
+  when !turnedin 87494
+  when has 280459
+  accept 87494 item 280459
+  collect 280459 quest 87494.1
+
+step Torwa's crystal scale
+  when onquest 87494
+  turnin 87494
+
+step Soil before entering the hive
+  label hive
+  collect 11018 x5 quest 4496.2
+
+step Dinosaur bones on the way west
+  along until bonebeds
+  collect 11114 x8 quest 3882.1
+
+step The Slithering Scar
+  collect 11837 quest 4496.1
+  use 11132 quest 3883.1 @48.69,85.32 -- Scrape the hatchery wall inside the hive.
+  tip The hive queen is level 56. Leave Pawn Captures Queen for later characters.
+
+step Last regular Pterrordax beside the hive
+  label southrim
+  kill 9166 x10 quest 4501.1
+
+step Last bloodpetal flayers north of the hive
+  kill 6510 x5 quest 4145.3 @45.52,66.91 era
+
+step Trappers and frenzied Pterrordax on the west side
+  along until cliffs
+  kill 9167 x15 quest 4501.2
+  kill 6512 x5 quest 4145.2
+
+step The southern camp
+  collect 11112 quest 3881.2
+
+step The western bone beds
+  label bonebeds
+  collect 11114 x8 quest 3882.1
+  collect 11830 x8 quest 4503.1
+  tip Search the ground and loot diemetradons. Give the elite stegodons room.
+
+step The western cliffs
+  label cliffs
+  kill 9166 x10 quest 4501.1
+  kill 9167 x15 quest 4501.2
+  collect 11831 x8 quest 4503.2
+  kill 6512 x5 quest 4145.2
+  kill 6510 x5 quest 4145.3
+
+step West and north crystal fields
+  label westcrystals
+  collect 11186 x7 quest 4284.1
+  collect 11188 x7 quest 4284.2
+  collect 11185 x7 quest 4284.3
+  collect 11184 x7 quest 4284.4
+
+step Krakle on the way to Fire Plume Ridge
+  when !turnedin 4284
+  when onquest 4492
+  when level>=51
+  accept 974
+
+step Ash on the way up Fire Plume Ridge
+  when !turnedin 4503
+  when !turnedin 4284
+  when onquest 4492
+  when onquest 4502
+  along until ash
+  collect 11829 x9 npc 6520
+
+step Fire Plume Ridge
+  when !turnedin 4284
+  when onquest 974
+  when onquest 4492
+  use 12472 quest 974.1 @49.69,45.64 -- Take a reading at the hot spot.
+
+step Ash for Liv
+  label ash
+  when !turnedin 4284
+  when onquest 4492
+  when onquest 4502
+  when level>=51
+  collect 11829 x9 quest 4502.1 npc 6520 @52.73,45.72 era
+  tip Work east toward Ringo’s cave. Stay clear of the elite at the summit.
+
+step Ringo on the first circuit
+  when !turnedin 4284
+  when onquest 4492
+  collect 11829 x9 quest 4502.1 npc 6520 optional -- At 50, loot lone scorching elementals on the way to Ringo. Finish any missing ash on the climb for Krakle at 51.
+  turnin 4492
+  accept 4491
+
+step Ringo's walk to the refuge
+  when onquest 4491
+  use 11804 anywhere optional -- Revive Ringo when he collapses.
+  complete 4491
+  turnin 4491
+
+step The Pterrordax report with Ringo
+  when turnedin 4491
+  turnin 4501
+
+step Marshal's Refuge hand-ins
+  turnin 4503
+  turnin 4145
+  accept 4147
+
+step Spraggle without Ringo
+  when onquest 4501
+  turnin 4501
+
+step Spraggle's search on the return to the refuge
+  when !onquest 4492
+  when !turnedin 4492
+  accept 4492
+
+step Linken and the Marshals
+  accept 3908
+  turnin 3883
+  turnin 3881
+
+step A journal from the crater circuit
+  when !turnedin 3884
+  when has 11116
+  accept 3884 item 11116
+
+step Williden Marshal
+  when onquest 3884
+  turnin 3884
+
+step Spark and the pylons
+  turnin 3882
+  turnin 4284
+  accept 4285
+  accept 4287
+  accept 4288
+
+step The northern pylon
+  interact 164955 quest 4285.1
+
+step The eastern pylon
+  interact 164957 quest 4287.1
+
+step Diemetradons below Fire Plume Ridge
+  when level<51
+  level 51 grind 9163
+  tip Krakle's first quest requires level 51.
+
+step The western pylon
+  interact 164956 quest 4288.1
+
+step Krakle after the western pylon
+  when !onquest 974
+  when !turnedin 974
+  accept 974
+
+step Ash on the return to Fire Plume Ridge
+  when onquest 4502
+  when !complete 4502
+  along until lastash
+  collect 11829 x9 quest 4502.1 npc 6520
+
+step Take a reading on the way up
+  when onquest 974
+  skipto lastash when complete 974
+  use 12472 quest 974.1 @49.69,45.64 -- Take a reading at the hot spot.
+
+step Last ash on the way back to Krakle
+  label lastash
+  when onquest 4502
+  when onquest 974
+  collect 11829 x9 quest 4502.1 npc 6520
+  turnin 974
+
+step Krakle's reading
+  when onquest 974
+  turnin 974
+
+step The New Springs from Krakle
+  when turnedin 974
+  accept 980
+
+step Ringo's cave
+  when onquest 4492
+  turnin 4492
+
+step Start the return to Marshal's Refuge
+  when turnedin 4492
+  when !turnedin 4491
+  accept 4491
+
+step Return with Ringo
+  when onquest 4491
+  use 11804 anywhere optional -- Revive Ringo when he collapses.
+  complete 4491
+
+step Spraggle with Ringo
+  when onquest 4491
+  turnin 4491
+
+step A journal from the pylon circuit
+  when onquest 4285
+  when !turnedin 3884
+  when has 11116
+  accept 3884 item 11116
+
+step Williden Marshal
+  when onquest 4285
+  when onquest 3884
+  turnin 3884
+
+step J.D. Collie's readings
+  turnin 4285
+  turnin 4287
+  turnin 4288
+  accept 4321
+  turnin 4321
+
+step Flight to Gadgetzan
+  fly "Gadgetzan"
+
+step Gadgetzan hand-ins
+  zone Tanaris
+  turnin 4496
+  turnin 4504
+
+step Return to the Ratchet inn
+  when !cooldown item 6948
+  when bound "Ratchet"
+  hearth "Ratchet"
+
+step Flight if your hearthstone is unavailable
+  when zone "Tanaris"
+  goto 51.6,25.5 "Gadgetzan flight master"
+  fly "Ratchet"
+
+step Marvon's workshop
+  zone The Barrens
+  turnin 4147
+
+step Liv's ash
+  when onquest 4502
+  turnin 4502
+
+step Flight to Orgrimmar
+  goto 63.12,37.11 "Ratchet flight master"
+  fly "Orgrimmar"
+
+step Jes'rimon's claws
+  zone Orgrimmar
+  turnin 4300
+
+step Jes'rimon's payment to Jediga
+  when turnedin 3541
+  accept 3563
+
+step Class training
+  train class optional
+
+step Flight to Camp Mojache
+  goto 45.3,63.8 "Orgrimmar flight master"
+  fly "Camp Mojache"
+
+step Talo Thornhoof
+  zone Feralas
+  accept 4120
+
+step Flight to Bloodvenom Post
+  goto 75.43,44.31 "Camp Mojache flight master"
+  fly "Bloodvenom Post"

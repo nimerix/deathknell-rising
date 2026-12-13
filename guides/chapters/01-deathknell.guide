@@ -1,0 +1,147 @@
+guide deathknell-rising/horde/undead-solo/deathknell
+title Deathknell Rising 3.0 - Deathknell
+folder Deathknell Rising 3.0 - Horde solo 1-60
+version 4
+faction Horde
+race Undead
+levels 1-6
+zone Tirisfal Glades
+next deathknell-rising/horde/undead-solo/brill
+
+step Undertaker Mordo at the crypt
+  accept 363
+
+step Shadow Priest Sarvis
+  turnin 363
+  accept 364
+
+step Zombies around the graves
+  kill 1501 x8 quest 364.1
+  kill 1502 x8 quest 364.2
+
+step Sarvis's next tasks
+  turnin 364
+  accept 3901
+  accept 3095 only Warrior
+  accept 3096 only Rogue
+  accept 3097 only Priest
+  accept 3098 only Mage
+  accept 3099 only Warlock
+  accept 98601 only Paladin
+
+step Novice Elreth
+  accept 376
+
+step Class trainers in Deathknell
+  turnin 3095 only Warrior
+  turnin 3096 only Rogue
+  turnin 3097 only Priest
+  turnin 3098 only Mage
+  turnin 3099 only Warlock
+  turnin 98601 only Paladin
+  accept 90902 only Paladin
+  accept 1470 only Warlock
+  train class optional
+
+step Skeletons, scavengers and bats north of town
+  kill 1890 x12 quest 3901.1
+  collect 6281 x3 quest 1470.1 only Warlock
+  kill 259377 x5 quest 90902 only Paladin "Heal 5 Injured Deathguard with Holy Light"
+  collect 3265 x6 quest 376.1
+  collect 3264 x6 quest 376.2
+
+step Venya Marthand
+  only Warlock
+  turnin 1470
+
+step Aramis Hammerhand
+  only Paladin
+  turnin 90902
+
+step Sarvis and Elreth
+  turnin 3901
+  turnin 376
+  accept 6395
+
+step Aramis Hammerhand's search
+  accept 98389
+
+step Deathguard Saltain
+  accept 3902
+
+step Executor Arren on the way to the equipment boxes
+  accept 380
+
+step Equipment boxes in town
+  collect 11127 x6 quest 3902.1
+
+step Night Web's Hollow
+  kill 1504 x10 quest 380.1
+  kill 1505 x8 quest 380.2
+  kill 271961 x6 quest 98389.1
+  tip Free the webbed Forsaken inside the hollow while clearing the spiders.
+
+step Saltain's goods
+  turnin 3902
+
+step Executor Arren
+  turnin 380
+  accept 381
+
+step Aramis Hammerhand
+  turnin 98389
+  accept 91208 only Paladin
+  accept 91209 only Paladin
+
+step The frightened paladin
+  only Paladin
+  talk 246143 quest 91208
+
+step Aramis Hammerhand
+  only Paladin
+  turnin 91208
+
+step Samuel Fipps on the northeast road
+  collect 16333 x1 npc 1919
+
+step The Scarlet camp south of town
+  collect 3266 x12 quest 381.1
+  tip Meven Korgal stands in the middle of the camp.
+
+step Marla's grave
+  interact 178090 quest 6395.1
+
+step Novice Elreth
+  turnin 6395
+
+step Executor Arren
+  turnin 381
+  accept 382
+
+step Meven Korgal's documents
+  collect 2885 quest 382.1
+
+step Finish level 5 at the Scarlet camp
+  when level<5
+  level 5 grind 1506
+
+step Arren's last orders
+  turnin 382
+  accept 383
+  accept 96656
+
+step Dark Cleric Duesten
+  only Priest
+  accept 5651
+
+step Calvin Montague on the Brill road
+  accept 8
+
+step Deathguard Simmer
+  accept 365
+
+step Gordo by the road
+  accept 5481
+
+step Gloom Weed along the road
+  collect 12737 x3 quest 5481.1

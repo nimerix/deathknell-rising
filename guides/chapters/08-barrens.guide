@@ -1,0 +1,451 @@
+guide deathknell-rising/horde/undead-solo/barrens
+title The Barrens and Sun Rock Retreat
+folder Deathknell Rising 3.0 - Horde solo 1-60
+version 5
+faction Horde
+levels 18-24
+zone Silverpine Forest
+next deathknell-rising/horde/undead-solo/ashenvale
+
+step Fly to the Undercity
+  only Undead
+  fly "Undercity"
+
+step The zeppelin tower
+  only Undead
+  zone Tirisfal Glades
+  keep boarding Take the zeppelin bound for Orgrimmar.
+  goto 60.74,58.87 "Orgrimmar zeppelin" r 25
+
+step Across the sea to Durotar
+  only Undead
+  zone Durotar
+  goto 50.82,13.54 "Disembark below Orgrimmar"
+  enter "Durotar"
+
+step Doras on the Orgrimmar tower
+  only Undead
+  zone Orgrimmar
+  getfp "Orgrimmar"
+  tip Leave Orgrimmar by the main gate and follow the road south and west over the river to the Crossroads.
+
+step South through Durotar
+  only Undead
+  zone The Barrens
+  enter "The Barrens"
+
+step The Crossroads
+  zone The Barrens
+  getfp "Crossroads"
+
+step Innkeeper Boorand Plainswind
+  sethome "The Crossroads"
+
+step Korran at the Crossroads
+  accept 868
+
+step Apothecary Helbrim
+  when !turnedin 848
+  accept 848 only Horde
+
+step Thork
+  when !turnedin 5041
+  accept 5041 only Horde
+
+step Lost in Battle
+  when !turnedin 4921
+  accept 4921 only Horde
+
+step Mankrik
+  accept 899
+
+step Olgra’s memorial
+  when turnedin 4921
+  accept 95774
+
+step Flight to Ratchet
+  when turnedin 5041
+  when taxi "Ratchet"
+  fly "Ratchet"
+
+step Supply crates east of the Crossroads
+  when onquest 5041
+  collect 12708 quest 5041.1 only Horde
+
+step Gazlowe in Ratchet
+  when !turnedin 887
+  accept 887 only Horde
+
+step Ratchet
+  getfp "Ratchet"
+
+step Southsea pirates on the coast
+  when onquest 887
+  kill 3381 x12 quest 887.1 only Horde
+  kill 3382 x6 quest 887.2 only Horde
+  tip Stay in the north camp. Gazlowe sends you back for the stashes farther south.
+
+step Gazlowe
+  when !turnedin 890
+  turnin 887 only Horde
+  accept 890 only Horde
+
+step Wharfmaster Dizzywig
+  when !turnedin 892
+  turnin 890 only Horde
+  accept 892 only Horde
+
+step Gazlowe’s shipment
+  turnin 892 only Horde
+  accept 888
+
+step The wanted poster
+  accept 895
+
+step Raptor horns from the stolen silver hunt
+  when onquest 865
+  skipto mebok when !complete 865
+  turnin 865 only Horde
+
+step Mebok Mizzyrix
+  label mebok
+  when !turnedin 865
+  accept 865 only Horde
+
+step Captain Thalo’thas Brightsun
+  accept 891
+
+step Baron Longshore at the beached ships
+  along until baron
+  collect 5084 quest 895.1
+
+step The pirate stashes on the way to Northwatch
+  collect 5077 quest 888.2
+  collect 5076 quest 888.1
+  tip Watch for Baron Longshore patrolling between the stashes.
+
+step Baron Longshore
+  label baron
+  collect 5084 quest 895.1
+
+step Theramore medals on the way into the hold
+  along until medals
+  collect 5078 x10 quest 891.4
+
+step Scytheclaws on the way to Northwatch
+  when onquest 865
+  collect 5055 x5 quest 865.1 npc 3256 @60.89,50.02 era only Horde
+  tip Hunt west from the stashes toward the raptor grounds.
+
+step Northwatch Hold
+  kill 3393 quest 891.1
+  kill 3455 quest 891.2
+  kill 3454 quest 891.3
+
+step Last medals before the escort
+  label medals
+  collect 5078 x10 quest 891.4
+
+step Gilthares Firebough in the hold
+  accept 898
+
+step Escort Gilthares to Ratchet
+  complete 898
+
+step Captain Thalo’thas Brightsun
+  turnin 891
+  turnin 898
+
+step Mebok on the way to Gazlowe
+  when onquest 865
+  collect 5055 x5 quest 865.1 npc 3256 @60.89,50.02 era only Horde
+  turnin 865 only Horde
+
+step Gazlowe’s stolen goods and bounty
+  turnin 888
+  turnin 895
+
+step Level 20 on the coast toward Islen
+  only Shaman
+  when level<20
+  level 20 grind 6020
+  tip Pull the makrura toward shore. Islen offers Call of Water at level 20.
+
+step Islen Waterseer south of Ratchet
+  only Shaman
+  accept 1530 either -- Fill each waterskin on the way to later stops.
+  task "Skip the Water Totem trip." either
+  tip The chain uses one quest slot until you return from Silverpine.
+
+step Laden mushrooms southwest of Ratchet
+  when onquest 848
+  collect 5012 x4 quest 848.1 @55.12,41.76 era only Horde
+
+step The beaten corpse
+  when onquest 4921
+  talk 10668 quest 4921.1 only Horde
+
+step Back to the Crossroads
+  when onquest 848,5041,4921
+  when !cooldown item 6948
+  hearth "The Crossroads"
+
+step Apothecary Helbrim
+  when onquest 848
+  turnin 848 only Horde
+
+step Thork
+  when onquest 5041
+  turnin 5041 only Horde
+
+step Lost in Battle
+  when onquest 4921
+  turnin 4921 only Horde
+
+step Mankrik
+  accept 95774
+
+step Razormane raiders south of the Crossroads
+  collect 277277 x4 quest 95774.1
+
+step Camp Taurajo
+  getfp "Camp Taurajo"
+
+step Mangletooth
+  accept 878
+
+step Tatternack Steelforge
+  accept 893
+
+step Tusks for Mankrik
+  along until bristlebacks
+  collect 5085 x60 quest 899.1
+
+step Bristleback quilboar west of the road
+  note "Keep one Blood Shard for Mangletooth’s next quest. Check all three kinds of bristlebacks."
+  kill 3260 x6 quest 878.1
+  kill 3261 x12 quest 878.2
+  kill 3263 x12 quest 878.3
+
+step Finish the tusks before leaving the camps
+  label bristlebacks
+  collect 5085 x60 quest 899.1 npc 3263
+
+step Mangletooth
+  turnin 878
+  accept 5052
+
+step A Blood Shard from the bristlebacks
+  collect 5075 quest 5052.1
+
+step Mangletooth
+  turnin 5052
+  accept 879
+
+step Silithid mounds on the way south
+  collect 5058 x12 quest 868.1
+
+step Sulhasa at the Bael Modan road
+  accept 98093
+
+step Stalkers on the way to Gann
+  along until sulhasa
+  kill 4128 x7 quest 98093.1
+
+step Stormhides by the road
+  along until sulhasa
+  kill 3238 x7 quest 98093.2
+
+step Gann Stonespire
+  accept 843
+
+step Brine above the watering hole
+  only Shaman
+  when onquest 1530
+  turnin 1530
+  accept 1535
+
+step The brown waterskin
+  only Shaman
+  when onquest 1535
+  use 7766 quest 1535.1 @44.28,76.75 era -- Fill the skin at the watering hole below Brine.
+  turnin 1535
+  accept 1536
+  tip Keep the red skin for Tarren Mill.
+
+step Finish Sulhasa’s hunt on the way back
+  label sulhasa
+  kill 4128 x7 quest 98093.1
+  kill 3238 x7 quest 98093.2
+
+step Sulhasa
+  turnin 98093
+
+step Pathfinders and Kuz at Blackthorn Ridge
+  along until kuz
+  collect 5093 quest 893.1 npc 3456
+  collect 5074 quest 879.1
+
+step Pathfinders at the edge of the camp
+  when level<21
+  level 21 grind 3456
+
+step Kuz and the pathfinders on the way to Nak
+  label kuz
+  collect 5074 quest 879.1
+  collect 5093 quest 893.1 npc 3456
+  level 22 grind 3457
+  tip Loot the pathfinders while clearing a path to Kuz, then hunt stalkers toward Nak.
+
+step Seers on the way through the camps
+  along until razormane
+  collect 5092 quest 893.2 npc 3458
+
+step Nak in the southern camp
+  collect 5073 quest 879.2
+
+step Seers and warfrenzies on the way to Lok Orcbane
+  label razormane
+  collect 5092 quest 893.2 npc 3458
+  collect 5094 quest 893.3 npc 3459
+
+step Lok Orcbane at the western camp
+  collect 5072 quest 879.3
+  tip Lok is level 25. Clear the nearby quilboar before pulling him.
+
+step The Bael Modan dig
+  kill 3374 x15 quest 843.1
+  kill 3375 x5 quest 843.2
+
+step Excavators on the rim of the dig
+  when level<23
+  level 23 grind 3374
+
+step Prospector Khazgorm
+  collect 5006 quest 843.3
+  tip Khazgorm is level 26. Clear the excavators around him first.
+
+step Gann Stonespire
+  turnin 843
+  accept 846
+
+step Level 23 before entering the fort
+  when level<23
+  level 23 grind 3376
+
+step Supplies from the Bael'dun soldiers
+  collect 5017 x6 quest 846.1 npc 3376
+  collect 5018 x6 quest 846.2 npc 3376
+  collect 5019 x6 quest 846.3 npc 3376
+  tip Soldiers and riflemen at the edge of the fort drop all three supplies.
+
+step Gann's explosives
+  turnin 846
+  accept 849
+
+step The flying machine at the dig
+  interact 3644 quest 849.1 -- Destroy the machine with Gann's explosive stick.
+
+step Gann Stonespire
+  turnin 849
+
+step Camp Taurajo
+  turnin 879
+  accept 906
+  turnin 893
+
+step Fly to the Crossroads
+  fly "Crossroads"
+
+step Crossroads hand-ins
+  turnin 868
+  turnin 906
+  turnin 899
+  turnin 95774
+
+step The succubus quest
+  only Warlock
+  tip Start in Orgrimmar now for the Malaka'jin stop. The binding follows the Camp Taurajo visit after Ashenvale.
+  way succubus "Bind the succubus on this trip" either
+  way skip "Keep the voidwalker for now" either
+
+step Fly to Orgrimmar for Gan'rul
+  only Warlock
+  when way succubus
+  fly "Orgrimmar"
+
+step Gan'rul Bloodeye and Cazul
+  only Warlock
+  when way succubus
+  zone Orgrimmar
+  tip Both stand in the Cleft of Shadow under the Valley of Strength.
+  accept 1507
+  turnin 1507
+  accept 1508
+
+step Zankaja
+  only Warlock
+  when onquest 1508
+  zone Orgrimmar
+  tip Her hut is on the cliffs west of the Valley of Strength: climb the wind rider tower and cross the bridge at its top.
+  turnin 1508
+  accept 1509
+
+step Back to the Crossroads for Gazrog
+  only Warlock
+  when onquest 1509
+  fly "Crossroads"
+
+step Gazrog
+  only Warlock
+  when onquest 1509
+  zone The Barrens
+  turnin 1509
+  accept 1510
+
+step The pass to Stonetalon
+  zone Stonetalon Mountains
+  enter "Stonetalon Mountains"
+
+step Witch Doctor Jin'Zil in Malaka'jin
+  tip Follow the road west from the Crossroads. Just past the border, take the faint trail south to Malaka'jin.
+  accept 1058
+
+step Ken'zigla at Malaka'jin
+  only Warlock
+  when onquest 1510
+  zone Stonetalon Mountains
+  turnin 1510
+  accept 1511
+
+step The south side of Sun Rock Retreat
+  accept 6393
+  accept 6282
+  accept 86576
+
+step The flight master and Tammra Windfield
+  getfp "Sun Rock Retreat"
+  accept 6301
+
+step Gaea seeds north of Sun Rock
+  collect 16205 x10 quest 6301.1
+
+step Tammra Windfield
+  turnin 6301
+  accept 6381
+
+step Bloodfury harpies and fire elementals
+  kill 4022 x7 quest 6282.1
+  kill 4025 x7 quest 6282.2
+  kill 4024 x7 quest 6282.3
+  kill 4023 x7 quest 6282.4
+  collect 277936 x15 quest 86576.1
+  interact 177929 quest 6381.1
+  collect 16312 x10 quest 6393.1
+  tip The dirt mounds lie among the harpy roosts; the elementals burn along the same ridges.
+
+step Sun Rock hand-ins
+  turnin 6381
+  turnin 6282
+  turnin 86576
+  turnin 6393

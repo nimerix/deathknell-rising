@@ -1,0 +1,87 @@
+guide deathknell-rising/horde/undead-solo/everlook-winterfall
+title Everlook, Starfall and the Winterfall
+levels 55-57
+zone Winterspring
+faction Horde
+folder Deathknell Rising 3.0 - Horde solo 1-60
+version 4
+next deathknell-rising/horde/undead-solo/silithus
+
+step The Everlook reports
+  accept 6029
+  accept 6030
+
+step Umi Rumplesnicker
+  when turnedin 977
+  accept 5163
+
+step Legacki outside the inn
+  when onquest 5163
+  use 12928 quest 5163.1 @61.54,38.61 -- Frighten Legacki in Everlook.
+
+step The mouth of Darkwhisper Gorge
+  when onquest 4842
+  complete 4842 @59.82,74.25
+  tip The entrance gives the exploration credit without crossing the gorge.
+
+step Hunt Ice Thistle yetis to level 56
+  level 56 grind 7458
+  tip Starfall's ravagers, shardtooth bears and the two-headed bears Kuroma and Kamuro are level 57-59. Ice Thistle yetis (55-56) east of Everlook are the safe hunt until then.
+
+step The road north to Rilan Howard and Sar Browneye
+  kill 7454 x10 quest 4721.1 @63.56,19.04 era optional -- Pick off lone owlbeasts on the way to Starfall. Finish with the bears and ravagers.
+  accept 97403
+  accept 97264
+
+step Ravagers and bears on the way to the owlbeasts
+  along until hills
+  kill 7445 x12 quest 97264.1 @59.19,16.48 era
+  kill 7449 x15 quest 97403.1 @59.89,17.36 era
+
+step Berserk owlbeasts southeast of Starfall
+  when onquest 4721
+  kill 7454 x10 quest 4721.1 @63.56,19.04 era
+
+step The hills around Starfall
+  label hills
+  kill 7449 x15 quest 97403.1 @59.89,17.36 era
+  kill 7445 x12 quest 97264.1 @60.36,18.12 era
+  tip Hunt both as you circle back toward the village.
+
+step Starfall hand-ins
+  turnin 97403
+  turnin 97264
+  accept 97404
+
+step Kuroma and Kamuro
+  collect 278097 quest 97404.1
+  collect 278098 quest 97404.2
+  tip Kuroma and Kamuro are the two-headed bears north of Starfall Village.
+
+step Sar Browneye
+  turnin 97404
+
+step Donova at the springs
+  when onquest 4842
+  turnin 4842
+
+step Salfa at Timbermaw Hold
+  turnin 8464
+
+step Hearth from the tunnel to Everlook
+  when bound "Everlook"
+  when !cooldown item 6948
+  hearth "Everlook"
+
+step Return to Bloodvenom Post
+  when onquest 4721
+  goto 60.47,36.30 "Everlook flight master"
+  fly "Bloodvenom Post"
+
+step Trull's last report
+  zone Felwood
+  when onquest 4721
+  turnin 4721 @34.73,52.79 era
+
+step South to Gadgetzan
+  fly "Gadgetzan"

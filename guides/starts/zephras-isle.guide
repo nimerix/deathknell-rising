@@ -1,0 +1,236 @@
+guide deathknell-rising/horde/solo-starts/zephras-isle
+title Thendal and the Shen’dar Highlands
+folder Deathknell Rising 3.0 - Horde solo 1-60
+version 5
+faction Horde
+race Skyborne
+levels 1-8
+zone Zephras Isle
+next deathknell-rising/horde/solo-starts/windshapers
+
+step Ailee Farheart at Thendal
+  accept 92460
+
+step Rorian and Elatrell
+  turnin 92460
+  accept 92461
+  accept 92462
+
+step Vuldren and cirrusflies by the road
+  kill 250873 x8 quest 92461.1
+  kill 251169 x8 quest 92462.1
+
+step Cirrusflies before the tower
+  only Shaman
+  level 2.55 grind 251169
+  tip Stay with the cirrusflies until 55% through level 2. The reports and tower quests should get you to level 3 for Boro.
+
+step Back to Thendal
+  turnin 92462
+  level 2 grind 251169
+  accept 92463
+  turnin 92461
+  accept 92464
+  accept 92484 only Shaman
+
+step Thendal watchtower
+  accept 94414
+  talk 257554 quest 94414.1
+  turnin 94414
+  accept 92474
+
+step Glide back down to Thendal
+  cast 1259416 "Walk on Air" -- Jump from the tower and cast in midair.
+  complete 92474 @42.1,23.5 live
+  turnin 92474
+  turnin 92484 only Shaman -- Examine the Humming Recall Crystal and speak to Boro.
+  train class optional
+
+step Last cirrusflies if you still need level 3
+  only Shaman
+  when level<3
+  level 3 grind 251169
+
+step Windshaper Boro
+  only Shaman
+  accept 92466
+  tip Loot the Al'Aketh Converts for the signet while clearing Yala's grove.
+
+step Dalia the Collector
+  accept 93552
+
+step Ventaari Brightwish
+  accept 92598
+
+step Windstones on the way to Yala and back
+  along until windstones
+  collect 258772 x15 quest 93552.1
+
+step The Cirrusfly Queen
+  kill 251404 quest 92463.1
+
+step Yala Windwatcher
+  turnin 92464
+  accept 92465
+
+step Roiling Winds on the way to the convergence
+  along until grove
+  kill 251143 x6 quest 92465.2
+
+step Converts on the way through the grove
+  along until grove
+  kill 251160 x7 quest 92465.1
+
+step The signet from the same converts
+  when onquest 92466
+  along until grove
+  collect 251924 quest 92466.1 npc 251160
+
+step The Elemental Convergence
+  interact 460001 quest 92598.1 -- Use Skysight here.
+
+step Boro's assignment if you missed him on the first visit
+  only Shaman
+  when onquest 92484
+  turnin 92484 -- Examine the Humming Recall Crystal and speak to Boro.
+
+step The earth trial if you still need it
+  only Shaman
+  when !onquest 92466
+  when !turnedin 92466
+  accept 92466
+
+step Elementals and converts in the grove
+  label grove
+  collect 251924 quest 92466.1 npc 251160 only Shaman
+  kill 251160 x7 quest 92465.1
+  kill 251143 x6 quest 92465.2
+
+step Yala and the road back to Thendal
+  turnin 92465
+  accept 92469
+
+step Last windstones on the road to Thendal
+  label windstones
+  collect 258772 x15 quest 93552.1
+
+step Ventaari, Dalia and Elatrell
+  turnin 93552
+  turnin 92463
+  turnin 92598
+
+step Rorian the Dayseeker
+  turnin 92469
+  level 4 grind 251160
+  accept 92471
+
+step Earth Sapta
+  only Shaman
+  turnin 92466
+  accept 92467
+
+step Aetheen at Ursera Den
+  turnin 92471
+  accept 92470
+  accept 92473
+
+step Ursera Den
+  kill 250937 x8 quest 92470.1
+  collect 252665 quest 92470.2
+  collect 251918 x6 quest 92473.1
+  tip Clear the scavengers on the way to Urs’anah.
+
+step Back to Aetheen
+  turnin 92473
+  turnin 92470
+  accept 92472
+
+step The shrine at the Rise of Spirits
+  only Shaman
+  use 6635 @49.7,23.8 live
+  turnin 92467
+  accept 92468
+  turnin 92468
+
+step Constable Aonda in Shen’dar
+  turnin 92472
+  accept 92514
+  talk 251902 quest 92514.1
+  talk 254089 quest 92514.2
+  sethome "Shen'dar Village"
+  turnin 92514
+  accept 92517
+  accept 92515
+  accept 92516
+  accept 93319
+
+step South and west of Shen’dar
+  collect 252670 x10 quest 92515.1
+  kill 251291 x8 quest 92516.1
+  kill 251284 x6 quest 92516.2
+  kill 251261 quest 92516.3
+
+step Back through Shen’dar
+  turnin 92516
+  turnin 92515
+
+step Northeast of Shen’dar
+  kill 251918 x10 quest 92517.1
+  kill 255534 quest 92517.2
+  collect 257945 x10 quest 93319.1
+
+step Back to the village
+  turnin 93319
+  turnin 92517
+  accept 93036
+  train class optional
+
+step Cultists at Falaath Village
+  turnin 93036
+  accept 92529
+  turnin 92529
+  accept 92528
+
+step The wardrobe at Falaath Village
+  complete 92528 @48.84,53.93 live -- Hide in the wardrobe until the conversation credits.
+
+step Constable Aonda
+  turnin 92528
+  accept 92550
+  accept 93926
+
+step The cult camp at Falaath
+  kill 252068 x6 quest 92550.1
+  kill 251662 x4 quest 92550.2
+  collect 252661 quest 92550.3
+  tip Separate Cyclas from the attendants.
+
+step Peacekeeper Vaaniel
+  talk 252155 quest 93926.1
+  turnin 93926
+  accept 93927
+
+step The Western Watch
+  collect 254871 quest 93927.1
+  kill 256966 quest 93927.2
+  collect 263415 quest 93927.3
+  collect 263418 quest 93927.4
+  tip Clear the attendants before fighting Aanders.
+
+step Falaath if you came straight to the Western Watch
+  when onquest 92550
+  when !complete 92550
+  collect 252661 quest 92550.3
+  kill 252068 x6 quest 92550.1
+  kill 251662 x4 quest 92550.2
+  tip Head east to Cyclas and clear the attendants on your way north.
+
+step Return from the Western Watch
+  when !cooldown item 6948
+  hearth "Shen'dar Village"
+
+step Aonda’s report
+  turnin 92550
+  turnin 93927
+  accept 92579
+  accept 93948

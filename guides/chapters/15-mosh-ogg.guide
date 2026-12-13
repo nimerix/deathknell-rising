@@ -1,0 +1,95 @@
+guide deathknell-rising/horde/undead-solo/mosh-ogg
+title Mosh'Ogg and the Bloodscalp shrines
+levels 35-36
+zone Stranglethorn Vale
+faction Horde
+folder Deathknell Rising 3.0 - Horde solo 1-60
+version 5
+next deathknell-rising/horde/undead-solo/rogmar
+
+step Crystal Spine basilisks by the ruins
+  collect 3918 x10 quest 605.1 npc 689 @23.71,16.98 era
+
+step Zimmix in the cage
+  accept 97329
+
+step Ears, shipments and the key in Zul'Kunda
+  along until shipments
+  collect 1519 x15 quest 189.1
+  collect 277953 x8 quest 97328.1
+  collect 277957 quest 97329.1
+
+step Bloodscalp headhunters
+  collect 1532 x20 quest 582.1
+  tip The headhunters also drop ears and Zimmix's key. Search for shipments as you clear the ruins.
+
+step The last shipments and ears
+  label shipments
+  collect 277953 x8 quest 97328.1
+  collect 277957 quest 97329.1
+  collect 1519 x15 quest 189.1 npc 588 @23.43,12.37 era
+
+step Zimmix
+  turnin 97329
+  accept 97331
+
+step Out of Zul'Kunda
+  complete 97331 @26.80,11.40 era -- Keep the path clear for Zimmix.
+
+step Ajeck and Hemet on the way to Kurzen's compound
+  turnin 188
+  turnin 195
+  accept 196
+
+step Wendel in the Kurzen compound
+  accept 97047
+
+step Kurzen's cave
+  collect 216616 quest 97047.1 npc 978
+  collect 216617 quest 97047.2
+  tip Subchiefs carry the key. The disguise is in a supply crate.
+
+step Back to Wendel
+  turnin 97047
+  accept 97048
+
+step Geologists on the way through the lumber camp
+  along until crystals
+  collect 4106 x8 quest 213.1 npc 1096 @44.44,16.42 era
+
+step The Venture Company lumber camp
+  collect 5851 x1 -- Foreman Cozzle carries the key to his footlocker.
+  collect 5852 quest 1182.1
+
+step Last crystals at the south end of the camp
+  label crystals
+  collect 4106 x8 quest 213.1 npc 1096 @42.35,22.22 era
+
+step Cats on the way to the mound
+  along until panthers
+  kill 684 x10 quest 192.1
+  collect 3838 x8 quest 570.1 npc 684
+  collect 3839 quest 570.2 npc 772
+
+step The Mosh'Ogg mound
+  kill 1142 x10 quest 569.1
+  kill 1144 x5 quest 569.2
+
+step Shadowmaw panthers and tigresses
+  label panthers
+  kill 684 x10 quest 192.1
+  collect 3838 x8 quest 570.1 npc 684
+  collect 3839 quest 570.2
+  tip The same panthers count for Erlgadin and drop claws for Mok'thardin.
+
+step Nesingwary's Expedition
+  turnin 192
+
+step Return from the expedition
+  when !cooldown item 6948
+  hearth "Grom'gol Base Camp"
+
+step Grom'gol hand-ins
+  turnin 582
+  turnin 570
+  turnin 569

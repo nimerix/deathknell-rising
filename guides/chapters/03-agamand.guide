@@ -1,0 +1,190 @@
+guide deathknell-rising/horde/undead-solo/agamand
+title Agamand Mills and the northern fields
+folder Deathknell Rising 3.0 - Horde solo 1-60
+version 5
+faction Horde
+race Undead
+levels 8-11
+zone Tirisfal Glades
+next deathknell-rising/horde/undead-solo/eastern-tirisfal
+
+step Pelts on the way to the northern shore
+  when onquest 375
+  along until mills
+  collect 2876 x5 npc 1553 @59.98,41.84 era
+
+step Hides and membranes on the road to the northern shore
+  along until mills
+  when onquest 97558
+  collect 278242 x8 npc 1553 @59.98,41.84 era
+  collect 278243 x6 npc 1547 @60.52,40.44 era
+
+step Gnoll graverobbers and doom weed
+  tip Loot darkhounds for hides and duskbats for membranes and pelts as you head north. Finish missing drops on the eastern road.
+  kill 1941 x8 quest 358.1
+  kill 1675 x5 quest 358.2
+  collect 2834 x8 quest 358.3
+  collect 13702 x10 quest 5482.1
+  collect 3635 quest 398.1
+  note "Save ten Linen Cloth for Redemption as you clear the camps and mills." only Paladin
+  tip The doom weed grows among the gnoll camps; Maggot Eye holds the northern one.
+
+step Vile Fin murlocs on the northern shore
+  collect 2859 x5 quest 368.1 npc 1544 @59.75,28.88 era
+  collect 278244 x3 quest 97558.3 npc 1544 @59.75,28.88 era
+  tip The minor oracles and muckdwellers drop both scales and skins.
+
+step Ribs and skulls as you cross the mills
+  label mills
+  along until gregor
+  collect 3162 x5 quest 426.1
+  collect 3163 x3 quest 426.2
+
+step Nissa and Devlin on the east side of the mills
+  collect 2828 quest 354.2
+  collect 2831 quest 362.1
+  tip Loot the soldiers for ribs and the bonecasters for skulls as you go.
+
+step Thurman in the west and Gregor to the north
+  collect 2830 quest 354.3
+  collect 2829 quest 354.1
+
+step The last skeletons near Gregor
+  label gregor
+  collect 3162 x5 quest 426.1 npc 1523 @45.43,28.48 era
+  collect 3163 x3 quest 426.2 npc 1522 @46.17,29.41 era
+
+step Hearth from the mills
+  when onquest 362
+  when bound "Gallows' End Tavern"
+  when has 6948
+  when !cooldown item 6948
+  use 6948 anywhere optional
+  enter "Gallows' End Tavern"
+  tip Hearth to Coleman at the inn or skip this step to walk back past Holland.
+
+step Hides and membranes on the walk back to Brill
+  when onquest 97558
+  when !subzone "Gallows' End Tavern"
+  along until tavern
+  collect 278243 x6 npc 1548 @47.97,48.40 era
+  collect 278242 x8 npc 1553 @59.98,41.84 era
+
+step Gretchen's pelts on the way back to the inn
+  when onquest 375
+  when !subzone "Gallows' End Tavern"
+  along until tavern
+  collect 2876 x5 npc 1553 @59.98,41.84 era
+
+step Holland on the walk back from the mills
+  skipto coleman when subzone "Gallows' End Tavern"
+  turnin 5482
+  accept 99142
+
+step Dillinger and Johaan on the way to the inn
+  label northgate
+  turnin 426
+  turnin 368
+  accept 369
+
+step Coleman Farthing
+  label coleman
+  turnin 362
+  turnin 354
+  accept 355
+
+step Gretchen’s pelts at the tavern
+  label tavern
+  when onquest 375
+  skipto executor when !has 2876 x5
+  buy 2320 npc 2118
+  turnin 375
+
+step Back to Brill
+  label executor
+  turnin 398
+  turnin 358
+  accept 359
+
+step Magistrate Sevren
+  turnin 355
+  accept 408
+
+step Class quests before leaving the tavern district
+  when level>=10
+  when onquest 368
+  accept 1818 only Warrior
+  accept 1881 only Mage
+  accept 1885 only Rogue
+  accept 1478 only Warlock
+  train class optional
+
+step Apothecary Johaan
+  when !done northgate
+  turnin 368
+  accept 369
+
+step Junior Apothecary Holland
+  when onquest 5482
+  turnin 5482
+
+step Tomb Weed from Holland
+  when turnedin 5482
+  accept 99142
+
+step Deathguard Dillinger
+  when !done northgate
+  turnin 426
+
+step Brill's class trainers
+  when level<10
+  level 10 grind 1941
+
+step Class trainers at the inn
+  train class optional
+  accept 1818 only Warrior
+  accept 1881 only Mage
+  accept 1885 only Rogue
+  accept 1478 only Warlock
+
+step Deathguard Dillinger
+  only Warrior
+  turnin 1818
+  accept 1819
+
+step Ulag the Cleaver behind the crypt
+  only Warrior
+  kill 6390 quest 1819.1
+
+step Deathguard Dillinger
+  only Warrior
+  turnin 1819
+  accept 1820
+
+step Coleman Farthing
+  only Warrior
+  turnin 1820
+  accept 1821
+
+step The Agamand family crypt
+  kill 1534 x8 quest 408.1
+  kill 1530 x8 quest 408.2
+  collect 3082 quest 408.3
+  collect 7567 quest 1821.1 only Warrior
+  collect 7568 quest 1821.2 only Warrior
+  collect 7569 quest 1821.3 only Warrior
+  collect 7566 quest 1821.4 only Warrior
+  tip Captain Dargol waits at the bottom of the crypt.
+
+step Return from the crypt
+  when !cooldown item 6948
+  hearth "Gallows' End Tavern"
+
+step Magistrate Sevren
+  turnin 408
+
+step Coleman Farthing
+  only Warrior
+  turnin 1821
+  accept 1822
+  turnin 1822

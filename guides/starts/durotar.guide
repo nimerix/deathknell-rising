@@ -1,0 +1,343 @@
+guide deathknell-rising/horde/solo-starts/durotar
+title Valley of Trials, Sen’jin and Razor Hill
+folder Deathknell Rising 3.0 - Horde solo 1-60
+version 5
+faction Horde
+race Orc,Troll
+levels 1-12
+zone Durotar
+next deathknell-rising/horde/solo-starts/northern-barrens
+
+step Kaltunk and Gornek
+  accept 4641
+  turnin 4641
+  accept 788
+  accept 97279
+
+step Boars near the den
+  kill 3098 x10 quest 788.1
+  collect 277653 x6 quest 97279.1
+
+step Gornek on the way to the den
+  turnin 788
+  accept 789
+
+step Kzan Thornslash in the den
+  turnin 97279
+
+step The den before the northern hunt
+  accept 792 only !Warlock
+  accept 1485 only Warlock
+  accept 4402
+
+step Apples and scorpid tails on the way to Hana’zua
+  along until sarkoth
+  collect 4862 x10 quest 789.1
+  collect 11583 x10 quest 4402.1
+
+step Hana’zua below the hill
+  accept 790
+
+step Cactus apples and scorpid tails
+  label sarkoth
+  collect 11583 x10 quest 4402.1
+  collect 4862 x10 quest 789.1
+
+step Sarkoth above the camp
+  collect 4905 quest 790.1
+  tip Clear the scorpid workers below the ridge before fighting Sarkoth.
+
+step Hana’zua below Sarkoth’s hill
+  turnin 790
+  accept 804
+
+step Vile Familiars on the open slope
+  kill 3101 x12 quest 792.1 @43.82,58.29 era only !Warlock
+  collect 6487 x6 quest 1485.1 npc 3101 @43.82,58.29 era only Warlock
+  tip Head northeast from Hana’zua and work east across the slope. Stay outside the cave until you have the medallion and pick quests.
+
+step Galgar and Gornek on the way back
+  turnin 4402
+  turnin 804
+  turnin 789
+
+step Ruzan and Zureetha
+  only Warlock
+  turnin 1485
+  accept 1499
+  turnin 1499
+
+step Zureetha’s next assignment
+  turnin 792 only !Warlock
+  accept 794
+
+step Level 4 before the class trainers
+  when level<4
+  level 4 grind 3124
+
+step Class training in the den
+  train class optional
+
+step Canaga Earthcaller
+  only Shaman
+  accept 1516
+
+step Foreman Thazz’ril
+  accept 5441
+
+step Sleeping peons around the valley
+  use 16114 quest 5441.1 @44.98,69.13 era
+  kill 10556 x5 quest 5441.1 "Wake sleeping peons"
+  tip Use the blackjack on sleeping peons, then return to the foreman for the pick quest before going into the cave.
+
+step Thazz’ril’s pick
+  turnin 5441
+  accept 6394
+
+step Felstalkers on the way through the cave
+  only Shaman
+  when onquest 1516
+  along until hooves
+  collect 6640 x2 quest 1516.1 npc 3102 @43.83,54.86 era
+
+step The pick and medallion in the Burning Blade cave
+  collect 16332 quest 6394.1
+  collect 4859 quest 794.1
+  tip Take the pick on the way to Yarrog Baneshadow. Leave room to retreat.
+
+step Any missing hooves on the way out
+  label hooves
+  only Shaman
+  when onquest 1516
+  collect 6640 x2 quest 1516.1 npc 3102 @43.83,54.86 era
+
+step Zureetha Fargaze
+  turnin 794
+  accept 805
+  accept 96652
+
+step Earth Sapta
+  only Shaman
+  turnin 1516
+  accept 1517
+
+step The spirit by Spirit Rock
+  only Shaman
+  use 6635 @44.1,76.4
+  turnin 1517
+  accept 1518
+
+step Earth Totem
+  only Shaman
+  turnin 1518
+
+step Ken’jai in the Valley of Trials
+  only Troll,Priest
+  level 5 grind 3124
+  accept 5649
+
+step Foreman Thazz’ril
+  turnin 6394
+
+step Ukor by the road
+  accept 2161
+
+step Sen’jin Village
+  turnin 805
+  level 5 grind 3106
+  accept 823
+  accept 818
+  accept 817
+
+step The coast outside Sen’jin
+  collect 4887 x4 quest 818.1
+  collect 4888 x8 quest 818.2
+  collect 4892 x4 quest 817.1
+
+step Back to Sen’jin
+  turnin 818
+  accept 97225
+  turnin 817
+  accept 96821
+  accept 808
+  accept 826
+
+step Ridgeshade spiders on the way to Razor Hill
+  kill 266850 x6 quest 96821.1
+  kill 266849 x6 quest 96821.2
+
+step Brakk south of Razor Hill
+  turnin 96652
+
+step Razor Hill
+  turnin 96821
+  accept 784
+  level 6 grind 3128
+  accept 837
+  turnin 823
+  turnin 2161
+  sethome "Razor Hill"
+  accept 815
+  accept 96825
+  accept 96822
+  train class optional
+
+step Tai’jin at Razor Hill
+  only Troll,Priest
+  turnin 5649
+  accept 5648
+
+step Grunt Kor’ja
+  only Troll,Priest
+  train class optional
+  task "Heal Grunt Kor’ja with Lesser Heal (Rank 2), then cast Power Word: Fortitude on her."
+  kill 12430 quest 5648.1 "Heal and fortify Grunt Kor’ja"
+  turnin 5648
+
+step The outskirts of Tiragarde Keep
+  kill 3128 x10 quest 784.1
+  kill 3129 x8 quest 784.2
+  collect 275717 quest 96822.3
+  collect 275716 quest 96822.2
+  collect 275713 quest 96822.1
+
+step Tiragarde Keep
+  kill 3192 quest 784.3
+  tip Clear the stairs before going up to Lieutenant Benedict.
+
+step Turroc and Gar’Thok
+  turnin 96822
+  turnin 784
+  accept 825
+
+step Wrecks offshore
+  collect 4863 x3 quest 825.1 @62.25,56.33 era
+
+step Tigers on the smaller islands
+  when level<8
+  level 8 grind 3121
+
+step Echo Isles
+  collect 4890 x3 quest 815.1
+  collect 277135 x8 quest 97225.1
+  kill 3207 x8 quest 826.1
+  kill 3206 x8 quest 826.2
+  collect 4864 quest 808.1
+  collect 4866 quest 826.3
+  tip Clear the smaller islands first. Leave room to retreat before approaching Zalazane.
+
+step Master Gadrin
+  turnin 808
+  turnin 826
+  turnin 97225
+
+step Back to Razor Hill
+  when !cooldown item 6948
+  hearth "Razor Hill"
+
+step Cook Torka and Gar’Thok
+  turnin 815
+  turnin 825
+
+step The quilboar camps by Razor Hill
+  kill 3111 x4 quest 837.1
+  kill 3112 x4 quest 837.2
+  collect 275718 x8 quest 96825.1
+  kill 3113 x4 quest 837.3
+  kill 3114 x4 quest 837.4
+
+step Cook Torka and Gar’Thok
+  turnin 96825
+  turnin 837
+  level 10 grind 3114
+
+step Tarshaw Jaggedscar at Razor Hill
+  accept 1505 npc 3169 only Warrior
+  accept 2983 only Shaman
+  accept 1506 only Warlock
+
+step Dire Mottled Boar
+  only Hunter
+  accept 6062
+  use 15917 anywhere
+  kill 3099 quest 6062.1 "Tame Dire Mottled Boar" -- Use the rod on the living animal.
+  turnin 6062
+
+step Surf Crawler
+  only Hunter
+  accept 6083
+  use 15919 anywhere
+  kill 3107 quest 6083.1 "Tame Surf Crawler" -- Use the rod on the living animal.
+  turnin 6083
+
+step Armored Scorpid
+  only Hunter
+  accept 6082
+  use 15920 anywhere
+  kill 3126 quest 6082.1 "Tame Armored Scorpid" -- Use the rod on the living animal.
+  turnin 6082
+  accept 6081
+
+step The road north to the capital
+  zone Orgrimmar
+  enter "Orgrimmar"
+  getfp "Orgrimmar"
+  train class optional
+
+step Ormak Grimshot
+  only Hunter
+  zone Orgrimmar
+  turnin 6081
+  task "Tame a permanent pet and keep food it will eat." optional
+
+step Ur’kyo in the Valley of Spirits
+  only Troll,Priest
+  zone Orgrimmar
+  accept 5652
+  turnin 5652
+
+step Gan’rul Bloodeye
+  only Warlock
+  zone Orgrimmar
+  turnin 1506
+  accept 1501
+
+step The Burning Blade stash east of Orgrimmar
+  only Warlock
+  collect 6535 quest 1501.1
+
+step Gan’rul’s binding
+  only Warlock
+  zone Orgrimmar
+  turnin 1501
+  accept 1504
+
+step Summoning circle in Neeru’s tent
+  only Warlock
+  zone Orgrimmar
+  use 7464 @49.4,50.0
+  kill 5676 quest 1504.1
+
+step Gan’rul Bloodeye
+  only Warlock
+  zone Orgrimmar
+  turnin 1504
+
+step Return from Orgrimmar
+  when !cooldown item 6948
+  hearth "Razor Hill"
+
+step The pass west from Razor Hill
+  zone Durotar
+  enter "Durotar"
+  tip From Razor Hill the road leads west to the bridge into the Barrens.
+  accept 840
+
+step Cross the Southfury bridge
+  zone The Barrens
+  goto 60.80,19.80 "Far Watch bridge into the Barrens"
+
+step Far Watch Post
+  zone The Barrens
+  turnin 840
+  accept 842

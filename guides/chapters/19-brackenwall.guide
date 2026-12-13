@@ -1,0 +1,344 @@
+guide deathknell-rising/horde/undead-solo/brackenwall
+title Ratchet, Brackenwall Village and the flight to Freewind Post
+levels 41-43
+zone Stranglethorn Vale
+faction Horde
+folder Deathknell Rising 3.0 - Horde solo 1-60
+version 5
+next deathknell-rising/horde/undead-solo/eastwind-shore
+
+step Krazek if you missed him at the inn
+  when !turnedin 2864
+  when !onquest 2864
+  accept 2864 only Horde
+
+step Stoley's debt if you missed Sea Wolf MacKinley
+  when !turnedin 2872
+  when !onquest 2872
+  accept 2872 only Horde
+
+step The Ratchet boat
+  keep boarding This ship crosses to Ratchet in the Barrens.
+  goto 25.67,73.08 "Boat to Ratchet" r 25
+
+step Ratchet wharf
+  zone The Barrens
+  goto 63.80,38.75 "Arrive from Booty Bay"
+  enter "Ratchet"
+
+step Ratchet
+  getfp "Ratchet"
+
+step Strahad Farsan's Felsteed
+  only Warlock
+  when onquest 4489
+  zone The Barrens
+  tip Strahad stands by his small tower on the hill above Ratchet, not at the docks. Hand in Kaal's errand, then take his own Summon Felsteed and hand it straight back: that teaches the mount, with no riding training needed.
+  turnin 4489
+  accept 4490
+  turnin 4490 -- Strahad Farsan: Summon Felsteed
+
+step Riding in Kalimdor
+  only Orc,Troll,Tauren,Skyborne,!Warlock
+  way mount "Learn riding and choose a mount" either
+  way stay "Continue to Brackenwall" either
+  note "Bind at Ratchet for the return. Skip this trip if you already ride or cannot afford training."
+
+step Innkeeper Wiley
+  only Orc,Troll,Tauren,Skyborne,!Warlock
+  when way mount
+  sethome "Ratchet"
+
+step Flight to Orgrimmar
+  only Orc,!Warlock
+  when way mount
+  fly "Orgrimmar"
+
+step Kildar at the Valley of Honor stables
+  only Orc,!Warlock
+  when way mount
+  zone Orgrimmar
+  accept 97194
+  talk 4752 quest 97194.1
+  train 4752 -- Learn Apprentice Riding.
+  train class optional
+
+step Ogunaro Wolfrunner
+  only Orc,!Warlock
+  when way mount
+  turnin 97194
+  accept 96994
+  talk 267299 quest 96994.1
+  talk 267300 quest 96994.2
+  talk 267301 quest 96994.3
+  talk 267302 quest 96994.4
+  turnin 96994
+  task "Use the bridle you chose."
+
+step Xar'Ti in Sen'jin Village
+  only Troll,!Warlock
+  when way mount
+  zone Durotar
+  enter "Durotar"
+  accept 97200
+  talk 7953 quest 97200.1
+  train 7953 -- Learn Apprentice Riding.
+
+step Zjolnir and the riding raptors
+  only Troll,!Warlock
+  when way mount
+  zone Durotar
+  turnin 97200
+  accept 96989
+  talk 267291 quest 96989.1
+  talk 267297 quest 96989.2
+  talk 267298 quest 96989.3
+  turnin 96989
+  task "Use the mount you chose."
+
+step The Thunder Bluff flight
+  only Tauren,Skyborne
+  when way mount
+  fly "Thunder Bluff"
+
+step The Thunder Bluff lifts
+  only Tauren,Skyborne
+  when way mount
+  zone Thunder Bluff
+  train class optional only Tauren
+  goto 35.69,63.08 "Thunder Bluff lift landing"
+
+step Kar Stormsinger in Bloodhoof Village
+  only Tauren
+  when way mount
+  zone Mulgore
+  enter "Mulgore"
+  accept 97204
+  talk 3690 quest 97204.1
+  train 3690 -- Learn Apprentice Riding.
+
+step Harb Clawhoof and the riding kodos
+  only Tauren
+  when way mount
+  zone Mulgore
+  turnin 97204
+  accept 96982
+  talk 267226 quest 96982.1
+  talk 267227 quest 96982.2
+  talk 267216 quest 96982.3
+  turnin 96982
+  task "Use the mount you chose."
+
+step The northern Mulgore dock
+  only Skyborne
+  when way mount
+  zone Mulgore
+  keep boarding Take the Windshapers' skycutter back to Valanaar.
+  goto 34.30,25.65 "Mulgore skycutter landing" live
+  enter "Zephras Isle"
+
+step Fairweather Stables west of Valanaar
+  only Skyborne
+  when way mount
+  zone Zephras Isle
+  accept 97205
+  talk 265756 quest 97205.1
+  train 265756 -- Learn Apprentice Riding.
+
+step Genn and the riding galestriders
+  only Skyborne
+  when way mount
+  zone Zephras Isle
+  turnin 97205
+  accept 96996
+  talk 267304 quest 96996.1
+  talk 267305 quest 96996.2
+  talk 267306 quest 96996.3
+  turnin 96996
+  task "Use the mount you chose."
+
+step Back to Innkeeper Wiley
+  only Orc,Troll,Tauren,Skyborne,!Warlock
+  when way mount
+  when bound "Ratchet"
+  when has 6948
+  when !cooldown item 6948
+  hearth "Ratchet"
+  enter "The Barrens"
+
+step Skycutter if your hearthstone is unavailable
+  only Skyborne
+  when way mount
+  when zone "Zephras Isle"
+  zone Zephras Isle
+  keep boarding Return to Mulgore on the Windshapers' skycutter.
+  goto 58.06,80.41 "West dock" live
+  enter "Mulgore"
+
+step Return from Mulgore
+  only Tauren,Skyborne
+  when way mount
+  when zone "Mulgore"
+  zone Thunder Bluff
+  enter "Thunder Bluff"
+  goto 46.65,49.90 "Thunder Bluff flight master" era
+  fly "Ratchet"
+
+step Return from Orgrimmar
+  only Orc,!Warlock
+  when way mount
+  when zone "Orgrimmar"
+  zone Orgrimmar
+  goto 45.28,63.75 "Orgrimmar flight master" era
+  fly "Ratchet"
+
+step Return from Sen'jin Village
+  only Troll,!Warlock
+  when way mount
+  when zone "Durotar"
+  zone The Barrens
+  enter "Ratchet"
+
+step Flight from Ratchet
+  zone The Barrens
+  goto 63.12,37.11 "Ratchet flight master" era
+  when taxi "Brackenwall Village"
+  fly "Brackenwall Village"
+
+step The southern Barrens road
+  zone The Barrens
+  when !taxi "Brackenwall Village"
+  goto 49.53,78.41 "Road into Dustwallow Marsh"
+  enter "Dustwallow Marsh"
+
+step Brackenwall Village
+  zone Dustwallow Marsh
+  getfp "Brackenwall Village"
+  accept 1166
+  accept 1168
+  accept 1169
+  accept 98192
+
+step Ogron southeast of Brackenwall
+  when turnedin 1269
+  accept 1273
+  complete 1273 @42.65,38.07 -- Stay with Ogron through the meeting with Reethe and the ambush.
+
+step Muckshells near the wreck
+  when onquest 1261
+  collect 5942 quest 1261.1 npc 4402 @57.02,50.54 era
+  tip Clackers, pincers and snapclaws can all drop the pendant.
+
+step The zeppelin wreck
+  when onquest 1187
+  collect 5862 quest 1187.1 @54.07,56.49 era -- Open the Gizmorium Shipping Crate.
+
+step Firemane patrols on the way south
+  along until firemane
+  kill 4329 x10 quest 1168.1 @43.80,66.20 era
+  kill 4331 x10 quest 1168.2 @44.80,67.60 era
+  kill 4328 x5 quest 1168.3
+
+step Hearts and tongues on the way to Drazzit
+  when onquest 1169
+  along until nests
+  collect 5840 x15 npc 4323 @41.20,74.60 era
+  collect 5841 x15 npc 4324 @41.00,74.60 era
+
+step Mok'Morokk's snuff on the way to Drazzit
+  collect 5834 quest 1166.1
+  tip Take scouts and ash tails as you pass. Loot any hatchlings and whelps you fight. Get Drazzit's hunt before clearing the nests.
+
+step Drazzit's camp
+  accept 98205
+  accept 98215
+  accept 98231
+
+step Wyrmtail and scales among the nests
+  label nests
+  along until drazzit
+  collect 280092 x10 quest 98231.1
+  collect 279934 x20 quest 98215.1
+
+step Searing hatchlings and whelps east of camp
+  kill 4323 x8 quest 98205.1 @45.40,73.60 era
+  kill 4324 x8 quest 98205.2 @45.40,73.60 era
+  collect 5840 x15 quest 1169.1 npc 4323 @45.40,73.60 era
+  collect 5841 x15 quest 1169.2 npc 4324 @45.40,73.60 era
+  tip Both kinds drop hearts, tongues and scales. Gather Wyrmtail and loose scales between pulls.
+
+step Last plants and scales on the return
+  label drazzit
+  collect 280092 x10 quest 98231.1
+  collect 279934 x20 quest 98215.1
+
+step Drazzit and Gizzix
+  turnin 98205
+  turnin 98215
+  turnin 98231
+
+step Bloodfen raptors around the cave
+  along until hides
+  collect 279601 x8 quest 98192.1
+
+step Mok'Morokk's supplies around the cave
+  collect 5834 quest 1166.1
+  collect 5835 quest 1166.2
+  collect 5836 quest 1166.3
+  tip Take the Firemane guards as you go. You can finish the hunt at the egg nests.
+
+step The last hides west of the cave
+  label hides
+  collect 279601 x8 quest 98192.1 npc 4357 @36.31,66.10 era
+  tip Both Bloodfen razormaws and lashtails drop hides.
+
+step Nazeer Bloodpike
+  when onquest 1261
+  turnin 1261 @35.21,30.66 era
+  accept 1262 @35.21,30.66 era
+
+step Krog's report
+  when onquest 1273
+  turnin 1273
+
+step Krak and Mok'Morokk
+  turnin 98192
+  turnin 1166
+
+step Tharg if the Firemane hunt is complete
+  when onquest 1168
+  skipto brood when !complete 1168
+  turnin 1168
+
+step Draz'Zilb and the overlord
+  label brood
+  turnin 1169
+  accept 1170
+  turnin 1170
+  accept 1171
+  turnin 1171
+  accept 1172
+
+step The eggs of Onyxia
+  interact 20359 quest 1172.1 -- Destroy five eggs in the nests.
+
+step The last Firemane guards around the nests
+  label firemane
+  when onquest 1168
+  kill 4328 x5 quest 1168.3 @48.69,73.93 era
+  kill 4329 x10 quest 1168.1 @48.80,69.80 era
+  kill 4331 x10 quest 1168.2 @49.20,69.00 era
+
+step Draz'Zilb
+  turnin 1172
+
+step Tharg before the flight
+  when onquest 1168
+  turnin 1168
+
+step Flight to Freewind Post
+  fly "Freewind Post"
+
+step Freewind Post
+  zone Thousand Needles
+  sethome "Freewind Post"

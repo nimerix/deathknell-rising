@@ -1,0 +1,81 @@
+guide deathknell-rising/horde/undead-solo/stonard
+title South to Stonard and the Swamp of Sorrows
+levels 39-40
+zone Riverglades
+faction Horde
+folder Deathknell Rising 3.0 - Horde solo 1-60
+version 5
+next deathknell-rising/horde/undead-solo/kargath
+
+step The southern pass into the swamp
+  goto 54.17,90.27 "Road to the Swamp of Sorrows" live
+  enter "Swamp of Sorrows"
+
+step Stonard
+  zone Swamp of Sorrows
+  tip Leave Cinderscale Quarry and take the road southeast to the pass.
+  tip Follow the road southwest to the Horde fortress.
+  getfp "Stonard"
+  accept 93663
+  accept 698
+  accept 1418
+
+step The courier's corpse
+  collect 260452 quest 93663.1
+
+step Magtoor's camp
+  turnin 93663
+  accept 1389
+  accept 93429
+  accept 93430
+
+step The lure on the way into Fallow Sanctuary
+  along until lure
+  collect 258530 quest 93430.1 npc 757 @48.66,30.44 era
+
+step Crystals among the huts
+  along until crystals
+  collect 6071 x6 quest 1389.1 @55.09,30.08 era
+
+step Clear a path to Galen
+  kill 759 x10 quest 93429.1 @64.75,23.02 era
+  tip Work northeast through the huts. Hunters, muckdwellers, seers and riftseekers all count. Check the fishermen for Pelluk's lure.
+
+step Last crystals by the cage
+  label crystals
+  collect 6071 x6 quest 1389.1 @65.37,20.35 era
+
+step Galen at Fallow Sanctuary
+  accept 1393
+
+step Escape through the swamp
+  complete 1393 @53.08,29.55 era -- Escort Galen away from the huts.
+
+step Noboru and Galen's strongbox
+  collect 6169 x8 quest 698.1 npc 1082 @48.41,39.12 era optional
+  tip Loot any Sawtooth Crocolisks you pass after the escort. Keep the flanks for Tok'Kar and finish the hunt on the next trip to Stonard.
+  collect 6196 x1
+  accept 1392 item 6196
+  turnin 1393
+
+step Fishermen on the way back to Magtoor
+  label lure
+  collect 258530 quest 93430.1 npc 757 @43.36,38.54 era
+  turnin 1392
+  turnin 1389
+  turnin 93429
+  turnin 93430
+
+step Back to Rog'mar
+  when !cooldown item 6948
+  hearth "Rog'mar"
+
+step Stonard flight
+  when zone "Swamp of Sorrows"
+  goto 46.05,54.68 "Stonard flight master" era
+  fly "Rog'mar"
+
+step The Badlands road
+  zone Riverglades
+  goto 30.46,35.50 "Road into the Badlands"
+  enter "Badlands"

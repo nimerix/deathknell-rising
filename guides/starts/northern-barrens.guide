@@ -1,0 +1,546 @@
+guide deathknell-rising/horde/solo-starts/northern-barrens
+title Far Watch Post and the northern Barrens
+folder Deathknell Rising 3.0 - Horde solo 1-60
+version 5
+faction Horde
+race Orc,Troll,Tauren,Skyborne
+levels 10-19
+zone The Barrens
+next deathknell-rising/horde/undead-solo/barrens
+
+step The Crossroads from Camp Taurajo
+  label taurajo
+  only Tauren
+  getfp "Crossroads"
+  accept 1492
+  sethome "The Crossroads"
+  turnin 854
+  accept 871
+  accept 844
+  accept 870
+  accept 869
+  train class optional
+  tip Take plainstriders and raptors on the road north. Finish any missing drops on the way back.
+
+step Beaks and heads on the road north
+  only Tauren
+  when zone "The Barrens"
+  along until quilboar
+  collect 5087 x7 quest 844.1 npc 3244 @54.72,23.44 era
+  collect 5062 x12 quest 869.1 npc 3254 @54.60,23.16 era
+
+step Kranal Fiss at the Grol’dom road
+  only Orc,Troll,Tauren,Shaman
+  turnin 2983 only Orc,Troll
+  turnin 2984 only Tauren
+  accept 1524
+
+step Far Watch Post
+  only Orc,Troll,Tauren,Warrior
+  kill 3267 x8 quest 871.1 @55.54,25.75 era optional only Tauren
+  kill 3268 x8 quest 871.2 @55.02,25.34 era optional only Tauren
+  kill 3265 x3 quest 871.3 @55.10,25.59 era optional only Tauren
+  note "Take lone Razormane on the way to Uzzek. Finish the camp when you have Forged Steel." only Tauren
+  turnin 1505
+  accept 1498
+
+step Thunder Ridge
+  only Orc,Troll,Tauren,Warrior
+  zone Durotar
+  goto 39.5,40.1 "Thunder Ridge from the river road"
+  collect 6486 x5 quest 1498.1
+
+step Defensive Stance from Uzzek
+  only Orc,Troll,Tauren,Warrior
+  enter "The Barrens"
+  turnin 1498
+  accept 1502
+
+step Thun’grim Firegaze
+  only Orc,Troll,Tauren,Warrior
+  turnin 1502
+  accept 1503
+
+# Earlier Tauren routes went to Far Watch before the Crossroads.
+step The Crossroads if you came straight to Far Watch
+  only Tauren
+  when !done taurajo
+  zone The Barrens
+  getfp "Crossroads"
+  sethome "The Crossroads"
+  turnin 854
+  accept 1492
+  accept 871
+  accept 844
+  accept 870
+  accept 869
+  train class optional
+
+step The road to the Crossroads
+  only Orc,Troll,Skyborne
+  zone The Barrens
+  getfp "Crossroads"
+  accept 1492
+  sethome "The Crossroads"
+  accept 871
+  turnin 842 only Orc,Troll
+  accept 844
+  accept 870
+  accept 869
+  train class optional
+
+step Telf Joolam on the ridge
+  only Orc,Troll,Tauren,Shaman
+  zone Durotar
+  enter "Durotar"
+  tip The trail starts near the southern end of the Southfury. Follow it up to the shrine.
+  turnin 1524
+  accept 1525
+
+step Burning Blade reagent pouch
+  only Orc,Troll,Tauren,Shaman
+  zone Durotar
+  collect 6652 quest 1525.2
+
+step Back from the Burning Blade cave
+  only Orc,Troll,Tauren,Shaman
+  when !cooldown item 6948
+  hearth "The Crossroads"
+
+step The bridge back to the Barrens
+  only Orc,Troll,Tauren,Shaman
+  when !zone "The Barrens"
+  enter "The Barrens"
+
+step Plainstriders and raptors on the way to the quilboar
+  only Orc,Troll,Skyborne
+  zone The Barrens
+  when zone "The Barrens"
+  along until quilboar
+  collect 5087 x7 quest 844.1 npc 3244
+  collect 5062 x12 quest 869.1
+
+step Fire Tar during Thork's hunt
+  only Orc,Troll,Tauren,Shaman
+  along until tar
+  collect 5026 quest 1525.1 npc 3267
+
+step The stolen iron chest
+  only Orc,Troll,Tauren,Warrior
+  along until chest
+  collect 6534 quest 1503.1
+
+step Quilboar east of town
+  zone The Barrens
+  kill 3267 x8 quest 871.1
+  kill 3268 x8 quest 871.2
+  kill 3265 x3 quest 871.3
+  note "Water Seekers and Thornweavers both drop Fire Tar." only Orc,Troll,Tauren,Shaman
+
+step Forged Steel in the Razormane camp
+  label chest
+  only Orc,Troll,Tauren,Warrior
+  collect 6534 quest 1503.1
+
+step Fire Tar from the Razormane
+  label tar
+  only Orc,Troll,Tauren,Shaman
+  collect 5026 quest 1525.1 npc 3267
+
+step Telf Joolam and the Fire Sapta
+  only Orc,Troll,Tauren,Shaman
+  zone Durotar
+  enter "Durotar"
+  turnin 1525
+  accept 1526
+
+step Minor Manifestation of Fire
+  only Orc,Troll,Tauren,Shaman
+  zone Durotar
+  task "Drink Telf’s Fire Sapta to see the manifestation." @38.1,58.5
+  collect 6655 quest 1526.1
+  turnin 1526
+  accept 1527
+
+step Return the torch to Kranal
+  only Orc,Troll,Tauren,Shaman
+  enter "The Barrens"
+  turnin 1527
+
+step Plainstriders and raptors outside town
+  zone The Barrens
+  label quilboar
+  collect 5062 x12 quest 869.1
+  collect 5087 x7 quest 844.1 npc 3244 @55.89,23.99 era
+
+step Forged Steel on the way back to the Crossroads
+  only Orc,Troll,Tauren,Warrior
+  turnin 1503
+
+step Thork, Sergra and Gazrog
+  turnin 871
+  accept 872
+  accept 5041
+  turnin 844
+  accept 845
+  turnin 869
+  accept 3281
+  accept 848
+
+step The west road
+  level 11 grind 3244
+  collect 5086 x4 quest 845.1 npc 3242 @47.09,28.58 era
+
+step Regthar Deathgate
+  accept 855
+  accept 850
+
+step Spores on the shore of the Forgotten Pools
+  along until pools
+  collect 5012 x4 quest 848.1 @44.67,22.53 era
+
+step Kolkar around the Forgotten Pools
+  collect 5030 x15 quest 855.1 npc 3272 @44.68,24.3 era
+  complete 870 @45.06,22.53 era -- Swim down to the fissure.
+  tip Leave Barak for the next pass with the harpies.
+
+step Laden mushrooms by the fissure
+  label pools
+  collect 5012 x4 quest 848.1 @44.67,22.53 era
+
+step Regthar Deathgate
+  turnin 855
+
+step Helbrim, Sergra and Tonga at the Crossroads
+  turnin 848
+  turnin 845
+  accept 903
+  turnin 870
+  accept 877
+
+step Supplies in the Razormane camp
+  along until supplies
+  collect 12708 quest 5041.1
+
+step The Thorn Hill quilboar camp
+  kill 3269 x8 quest 872.1
+  kill 3266 x8 quest 872.2
+
+step Razormane geomancers at Thorn Hill
+  level 12 grind 3269
+
+step Kreenig Snarlsnout
+  collect 5063 quest 872.3
+  tip Pull the defenders away from Kreenig before engaging him.
+
+step Supply crates by Kreenig
+  label supplies
+  collect 12708 quest 5041.1
+
+step Savannah prowlers on the Ratchet road
+  collect 5096 x7 quest 903.1 npc 3425 @59.68,34.41 era
+
+step Ratchet
+  getfp "Ratchet"
+  turnin 1492
+  accept 894
+  accept 97253
+  accept 887
+
+step Back to the Crossroads
+  fly "Crossroads"
+
+step Thork and Sergra
+  turnin 872
+  turnin 5041
+  turnin 903
+  accept 881
+
+step Darsok Swiftdagger
+  accept 867
+
+step Harpy nests to the northwest
+  collect 5064 x8 quest 867.1 npc 3276
+
+step Clear the centaur by the pools
+  level 13 grind 3272
+
+step Barak Kodobane by the pools
+  collect 5022 quest 850.1
+  tip Wait for a gap between Barak and the other centaur.
+
+step Regthar Deathgate
+  turnin 850
+  accept 851
+
+step Darsok Swiftdagger
+  turnin 867
+  accept 875
+
+step Echeyakee’s lair
+  use 10327 quest 881.1 @55.84,17.06 era -- Blow the horn at the lair, then loot Echeyakee’s hide.
+
+step The Venture Co. control console
+  turnin 894
+  accept 900
+
+step Three valves at the pumping station
+  interact 4072 quest 900.1
+  interact 61936 quest 900.2
+  interact 61935 quest 900.3
+
+step The console key
+  turnin 900
+  accept 901
+  collect 5089 quest 901.1
+  turnin 901
+  accept 902
+
+step South to the Crossroads
+  when !cooldown item 6948
+  hearth "The Crossroads"
+
+step Sergra Darkthorn
+  turnin 881
+  accept 905
+
+step Flight to Ratchet
+  fly "Ratchet"
+
+step Sputtervalve and Wharfmaster Dizzywig
+  turnin 902
+  accept 3921
+  accept 896
+
+step Parts while clearing the upper pirate camp
+  along until parts
+  collect 277331 x5 quest 97253.1
+
+step Southsea pirates south of Ratchet
+  kill 3381 x12 quest 887.1
+  kill 3382 x6 quest 887.2
+  tip Check the piles on the inland side of the camp as you clear the beach.
+
+step Wrenix’s parts
+  label parts
+  collect 277331 x5 quest 97253.1
+
+step Wrenix and Gazlowe in Ratchet
+  turnin 97253
+  turnin 887
+  accept 890
+
+step Zhevra on the north road
+  when level<14
+  level 14 grind 3242
+
+step The mine east of the Sludge Fen
+  collect 5097 quest 896.1 npc 3283
+  level 15 grind 3283
+  tip Start with isolated enforcers outside. Overseers also drop the emerald.
+
+step Wenikee near the Mor’shan Rampart
+  turnin 3921
+  accept 3922
+
+step Wizzlecrank at the Sludge Fen
+  accept 858
+
+step The shredder key while gathering parts
+  along until shredder
+  collect 5050 quest 858.1
+
+step Parts from the Sludge Fen
+  collect 11143 x15 quest 3922.1
+
+step Wizzlecrank’s shredder
+  label shredder
+  collect 5050 quest 858.1
+  turnin 858
+
+step Wenikee Boltbucket
+  turnin 3922
+  accept 3923
+
+step Harpy lieutenants west of the rampart
+  collect 5065 x6 quest 875.1
+
+step Back to the Crossroads
+  when !cooldown item 6948
+  hearth "The Crossroads"
+
+step Darsok and Mankrik
+  turnin 875
+  accept 876
+  accept 4921
+
+step Flight to Ratchet
+  fly "Ratchet"
+
+step Wharfmaster Dizzywig and Mebok Mizzyrix
+  turnin 896
+  turnin 890
+  accept 892
+  accept 865
+
+step Sunscale raptors on the way to the silver
+  along until nests
+  collect 5055 x5 quest 865.1 npc 3256 @58.31,50.03 era
+  collect 5165 x3 npc 3256 @58.31,50.03 era
+
+step The raptor grounds south of Ratchet
+  tip Scytheclaws drop both horns and feathers. Pull them one at a time and keep moving west.
+  collect 5061 quest 3281.1
+  tip The silver is in a chest among the raptors.
+
+step Mankrik’s wife on the way west
+  talk 10668 quest 4921.1
+
+step Horns and feathers by the nests
+  label nests
+  collect 5055 x5 quest 865.1 npc 3256 @52.58,45.99 era
+  collect 5165 x3 npc 3256 @52.58,45.99 era -- The other Sunscale raptors also drop feathers.
+
+step The three raptor nests
+  interact 6907 quest 905.1
+  interact 6906 quest 905.3
+  interact 6908 quest 905.2
+
+step The Stagnant Oasis
+  interact 3737 quest 877.1 -- Test the dried seeds at the underwater fissure.
+
+step Verog’s camp
+  collect 5023 quest 851.1
+  tip Clear centaur near the tents. Verog appears after enough Kolkar fall.
+
+step Mankrik, Tonga, Sergra and Gazrog
+  turnin 4921
+  turnin 877
+  turnin 905
+  turnin 3281
+
+step Regthar Deathgate
+  turnin 851
+
+step Harpies outside Serena’s camp
+  level 17 grind 3278
+
+step Serena Bloodfeather’s camp
+  collect 5067 quest 876.1
+  tip Hearth to the Crossroads after looting Serena if you can. Otherwise keep a path clear through the harpies.
+
+step Hearth from Serena’s camp
+  when bound "The Crossroads"
+  when !cooldown item 6948
+  hearth "The Crossroads"
+
+step Darsok Swiftdagger
+  turnin 876
+  accept 1060
+  note "Walk east from Far Watch Post to Razor Hill, then take the road north to Orgrimmar." only Tauren,Skyborne
+
+step The road to Orgrimmar
+  only Tauren,Skyborne
+  zone Durotar
+  enter "Durotar"
+
+step The gates of Orgrimmar
+  only Tauren,Skyborne
+  zone Orgrimmar
+  enter "Orgrimmar"
+
+step Zargh’s delivery
+  only Orc,Troll
+  zone The Barrens
+  accept 6365
+  turnin 6365
+  accept 6384
+
+step Flight to the capital
+  only Orc,Troll
+  zone The Barrens
+  fly "Orgrimmar"
+
+step Innkeeper Gryshka
+  only Orc,Troll
+  zone Orgrimmar
+  turnin 6384
+  accept 6385
+
+step Rilli Greasygob and the trainers
+  zone Orgrimmar
+  turnin 3923
+  turnin 95350 only Skyborne
+  accept 1061
+  train class optional
+
+step Doras before flying to the Crossroads
+  only Tauren,Skyborne
+  zone Orgrimmar
+  getfp "Orgrimmar"
+
+step Doras on the tower
+  only Orc,Troll
+  turnin 6385
+  accept 6386
+
+step Make the Crossroads your next stop
+  zone Orgrimmar
+  goto 45.12,63.89 "Orgrimmar wind rider"
+  fly "Crossroads"
+
+step Zargh at the Crossroads
+  only Orc,Troll
+  zone The Barrens
+  turnin 6386
+
+step Seereth Stonebreak at the Stonetalon border
+  zone The Barrens
+  turnin 1061
+  accept 1062
+  accept 6548
+
+step Camp Aparaje
+  zone Stonetalon Mountains
+  enter "Stonetalon Mountains"
+  kill 11910 x8 quest 6548.1
+  kill 11911 x6 quest 6548.2
+  turnin 6548
+  accept 6629
+
+step The trail to Malaka’jin
+  turnin 1060
+  accept 6461
+  tip The trail climbs south from the road just inside Stonetalon.
+
+step Grundig and the Grimtotem brutes
+  kill 11858 quest 6629.1
+  kill 11912 x6 quest 6629.2
+
+step Deepmoss spiders on the way to Windshear Crag
+  kill 4005 x10 quest 6461.1
+  kill 4007 x7 quest 6461.2 @60.99,66.39 era
+
+step Windshear Crag logging camp
+  kill 3989 x15 quest 1062.1
+  level 19 grind 3989
+  tip The three reports on the way back count toward level 19.
+
+step Xen’Zilla in Malaka’jin
+  turnin 6461
+
+step Makaba and Seereth at the border
+  turnin 6629
+  turnin 1062
+
+step The last stretch to level 19
+  when level<19
+  level 19 grind 11912
+
+step Return to the Crossroads
+  when !cooldown item 6948
+  hearth "The Crossroads"
+
+step The Barrens
+  zone The Barrens
+  enter "The Barrens"

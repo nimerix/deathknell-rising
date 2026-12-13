@@ -1,0 +1,150 @@
+guide deathknell-rising/horde/undead-solo/eastern-tirisfal
+title The Undercity and eastern Tirisfal
+folder Deathknell Rising 3.0 - Horde solo 1-60
+version 5
+faction Horde
+race Undead
+levels 10-12
+zone Tirisfal Glades
+next deathknell-rising/horde/undead-solo/bandarion
+
+step Deathguard Terrence in Brill
+  accept 96895
+
+step Shari Stilwell
+  only Paladin
+  accept 91282
+
+step Into the Undercity
+  zone Undercity
+  enter "Undercity"
+  keep door The elevators below the Ruins of Lordaeron lead down to the city.
+
+step Michael Garrett
+  zone Undercity
+  getfp "Undercity"
+
+step Undercity class trainers
+  zone Undercity
+  train class
+  turnin 1881 only Mage
+  accept 1882 only Mage
+  turnin 1885 only Rogue
+  accept 1886 only Rogue
+  turnin 1478 only Warlock
+  accept 1473 only Warlock
+  accept 5658 only Priest
+
+step Aelthalyste
+  only Priest
+  zone Undercity
+  turnin 5658
+
+step Out of the Undercity
+  zone Tirisfal Glades
+  enter "Tirisfal Glades"
+
+step Scarlet Zealots around Perrine's camp
+  along until easternroad
+  kill 1537 x3 quest 370.2
+
+step Captain Perrine's camp
+  zone Tirisfal Glades
+  tip From the Undercity, take an elevator up to the Ruins of Lordaeron.
+  kill 1662 quest 370.1
+  kill 1536 x3 quest 370.3
+  note "Keep up to ten Linen Cloth for Redemption from these camps and Balnir Farmstead." only Paladin
+  collect 6285 quest 1473.1 only Warlock
+  collect 2875 x10 quest 374.1 optional
+  note "Egalin's Grimoire lies in Perrine's chest." only Warlock
+  tip Loot the missionaries and zealots for rings on the way to Perrine. Finish any missing rings on the eastern road.
+
+step Duskbat pelts on the eastern road
+  when onquest 375
+  along until easternroad
+  collect 2876 x5 quest 375.1
+
+step Scarlet insignias and wildlife on the eastern road
+  along until easternroad
+  collect 2875 x10 quest 374.1
+  collect 278242 x8 quest 97558.1
+  collect 278243 x6 quest 97558.2
+
+step Deathguard Linnea at the Rear Guard
+  turnin 359
+  accept 360
+  accept 356
+
+step Hadric Harlson
+  turnin 96895
+  accept 96897
+  accept 96898
+
+step Shelene's hides on the first pass
+  when onquest 97558
+  skipto cult when !complete 97558
+  turnin 97558
+
+step The Cult of the Damned camp
+  label cult
+  kill 267006 x8 quest 96897.1
+  kill 275437 x8 quest 96897.2
+  collect 275851 x12 quest 96898.1
+
+step Zealots and bats along the eastern road
+  label easternroad
+  kill 1537 x3 quest 370.2
+  collect 2875 x10 quest 374.1
+
+step Pelts from the duskbats
+  when onquest 375
+  collect 2876 x5 quest 375.1
+
+step Finish the hides and membranes
+  when onquest 97558
+  collect 278242 x8 quest 97558.1
+  collect 278243 x6 quest 97558.2
+  tip Cursed darkhounds hunt the same hills for their hides.
+
+step Balnir Farmstead
+  kill 1529 x8 quest 356.1
+  kill 1532 x8 quest 356.2
+  collect 286204 x5 quest 99142.1
+  collect 7227 quest 1882.1 only Mage
+
+step Night web spiders in the east
+  collect 2872 x4 quest 369.1
+
+step Back to the Rear Guard
+  turnin 356
+  turnin 96897
+  turnin 96898
+  accept 96899
+
+step Shelene Rhobart on the way back to Brill
+  when onquest 97558
+  collect 278242 x8 quest 97558.1
+  collect 278243 x6 quest 97558.2
+  turnin 97558
+
+step Brill hand-ins
+  turnin 374
+  turnin 370
+
+step Apothecary Johaan and Carolai Anise
+  turnin 369
+  accept 492
+  accept 445
+  accept 95314
+
+step Gretchen Dedmar
+  when onquest 375
+  buy 2320 npc 2118
+  turnin 375
+
+step The captured mountaineer and Magistrate Sevren
+  turnin 492
+  turnin 360
+
+step Junior Apothecary Holland
+  turnin 99142

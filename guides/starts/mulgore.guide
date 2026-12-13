@@ -1,0 +1,343 @@
+guide deathknell-rising/horde/solo-starts/mulgore
+title Camp Narache, Bloodhoof Village and Thunder Bluff
+folder Deathknell Rising 3.0 - Horde solo 1-60
+version 5
+faction Horde
+race Tauren
+levels 1-12
+zone Mulgore
+next deathknell-rising/horde/solo-starts/northern-barrens
+
+step Grull and Chief Hawkwind
+  accept 747
+  accept 752
+
+step Plainstriders on the way to the well
+  along until plainstriders
+  collect 4739 x7 quest 747.1
+
+step Plainstrider feathers on the path to Greatmother
+  along until plainstriders
+  collect 4740 x7 quest 747.2
+
+step Greatmother by the well
+  turnin 752
+  accept 753
+  collect 4755 quest 753.1
+
+step Last plainstriders on the way back to camp
+  label plainstriders
+  collect 4739 x7 quest 747.1 @47.58,79.62 era
+  collect 4740 x7 quest 747.2 @47.58,79.62 era
+
+step Camp Narache
+  turnin 747
+  accept 750
+  turnin 753
+  accept 755
+  train class optional
+
+step The cougar slope
+  collect 4742 x10 quest 750.1
+
+step Seer Graytongue
+  turnin 755
+  accept 757
+
+step Plainstriders on the way back to camp
+  level 4 grind 2955
+
+step The camp before Brambleblade Ravine
+  turnin 750
+  accept 780
+  accept 3376
+  accept 1519 only Shaman
+
+step Battleboars and Bristlebacks
+  collect 4848 x8 quest 780.1
+  collect 4849 x8 quest 780.2
+  collect 4770 x12 quest 757.1
+  collect 6634 quest 1519.1 only Shaman
+
+step Chief Sharptusk in the Bristleback camp
+  collect 10459 quest 3376.1
+  tip Clear the approach before pulling the chief.
+
+step Camp Narache after the ravine
+  turnin 3376
+  turnin 780
+  turnin 757
+  accept 763
+  accept 96659
+  turnin 1519 only Shaman
+  accept 1520 only Shaman
+
+step Kodo Rock
+  only Shaman
+  use 6635 @51.9,80.3 live
+
+step The earth spirit
+  only Shaman
+  turnin 1520
+  accept 1521
+
+step Earth Totem
+  only Shaman
+  turnin 1521
+
+step The road north
+  accept 1656
+  tip Follow the road out of Narache to Bloodhoof Village.
+
+step Kaga Wildhoof on the road
+  turnin 96659
+
+step Bloodhoof Village
+  turnin 1656
+  sethome "Bloodhoof Village"
+  turnin 763
+  accept 767
+  accept 745
+  accept 761
+  accept 748
+
+step Zarlman Two-Moons
+  turnin 767
+  accept 771
+
+step Zarlman's errand on the village road
+  along until wells
+  collect 4809 x2 quest 771.2
+
+step Windfury and the caravan road
+  accept 743
+  accept 749
+
+step Swoops and the village wells
+  label wells
+  collect 4769 x8 quest 761.1
+  collect 4808 x2 quest 771.1
+  collect 4809 x2 quest 771.2
+  collect 4758 x6 quest 748.1
+  collect 4759 x4 quest 748.2
+
+step Zarlman, Harken and Mull
+  turnin 771
+  accept 772
+  turnin 761
+  turnin 748
+  accept 754
+
+step Winterhoof Water Well
+  use 5411 @51.76,68.43 live
+  complete 754 @51.76,68.43 live
+
+step Palemane camps south of the well
+  kill 2951 x5 quest 745.3 @52.12,73.08 live
+  kill 2949 x10 quest 745.1 @47.65,72.60 live
+  kill 2950 x8 quest 745.2 @47.55,73.11 live
+  tip Start with the poachers, then work west through the tanners and skinners before heading north to Baine.
+
+step Baine and Mull in Bloodhoof
+  turnin 745
+  turnin 754
+  accept 756
+
+step Claws northwest of Bloodhoof
+  collect 4801 x6 quest 756.1 @42.77,57.36 live
+  collect 4802 x6 quest 756.2 @43.66,56.74 live
+  tip Hunt Prairie Stalkers and Flatland Cougars together.
+
+step Mull Thunderhorn
+  turnin 756
+  accept 758
+
+step Thunderhorn Water Well
+  use 5415 @44.17,51.11 live
+  complete 758 @44.17,51.11 live
+
+step Mull Thunderhorn
+  turnin 758
+  accept 759
+
+step The vision at the tribal fire
+  use 4823 anywhere
+  tip Follow the ghost wolf west and north from Bloodhoof to Seer Wiserunner.
+
+step Seer Wiserunner
+  turnin 772
+  accept 773
+
+step Prairie wolf alphas on the way to Red Rocks
+  when onquest 759
+  along until teeth
+  collect 4803 x8
+
+step The Windfury hills
+  collect 4751 x8 quest 743.1 @35.09,47.45 live
+  tip Hunt prairie wolf alphas as you head east from the harpies to Lorekeeper Raintotem. Finish any missing teeth on the way south.
+
+step Lorekeeper Raintotem below Red Rocks
+  accept 833
+
+step The Ancestral Spirit at Red Rocks
+  kill 3232 x8 quest 833.1
+  turnin 773
+  accept 775
+
+step Lorekeeper Raintotem
+  turnin 833
+
+step Last wolf teeth on the way to the caravan
+  label teeth
+  collect 4803 x8 quest 759.1 @54.96,39.29 live
+
+step The wrecked caravan on the east road
+  turnin 749
+  accept 751
+  turnin 751
+  accept 764
+  accept 765
+
+step Venture Co. mine
+  kill 2978 x14 quest 764.1
+  kill 2979 x6 quest 764.2
+  collect 4819 quest 765.1
+  tip The outer workers count. Work toward Fizsprocket in short pulls.
+
+step Morin Cloudstalker
+  turnin 764
+  turnin 765
+
+step Mull and Ruul
+  turnin 759
+  accept 760
+  turnin 743
+
+step Wildmane Water Well
+  use 5416 @42.70,24.98 live
+  complete 760 @42.70,24.98 live
+
+step Return from Wildmane Water Well
+  when !cooldown item 6948
+  hearth "Bloodhoof Village"
+
+step Back in Bloodhoof Village
+  turnin 760
+  level 10 grind 2959
+  train class optional
+
+step Racial class trainers in Bloodhoof
+  accept 5928 only Druid
+  accept 2984 only Shaman
+  accept 1505 npc 3063 only Warrior
+
+step Adult Plainstrider
+  only Hunter
+  accept 6061
+  use 15914 anywhere
+  kill 2956 quest 6061.1 "Tame Adult Plainstrider" -- Use the rod on the living animal.
+  turnin 6061
+
+step Prairie Stalker
+  only Hunter
+  accept 6087
+  use 15915 anywhere
+  kill 2959 quest 6087.1 @46.54,54.88 live "Tame Prairie Stalker" -- Use the rod on the living animal.
+  turnin 6087
+
+step Swoop
+  only Hunter
+  accept 6088
+  use 15916 anywhere
+  kill 2970 quest 6088.1 "Tame Swoop" -- Use the rod on the living animal.
+  turnin 6088
+  accept 6089
+
+step Thunder Bluff
+  zone Thunder Bluff
+  enter "Thunder Bluff"
+  getfp "Thunder Bluff"
+  turnin 775
+  accept 776
+  train class optional
+
+step Holt Thunderhorn on Hunter Rise
+  only Hunter
+  zone Thunder Bluff
+  turnin 6089
+  task "Tame a permanent pet and keep food it will eat." optional
+
+step Turak Runetotem on Elder Rise
+  only Druid
+  zone Thunder Bluff
+  turnin 5928
+  accept 5922
+  train class
+  tip Learn Teleport: Moonglade before leaving Turak.
+
+step Dendrite Starblaze in Nighthaven
+  only Druid
+  zone Moonglade
+  cast 18960 "Teleport: Moonglade"
+  enter "Moonglade"
+  turnin 5922
+  accept 5930
+
+step The Great Bear Spirit
+  only Druid
+  zone Moonglade
+  complete 5930 @39.1,27.5 -- Speak with the spirit northwest of Nighthaven.
+
+step Dendrite and the free flight home
+  only Druid
+  zone Moonglade
+  turnin 5930
+  accept 5932
+  talk 11798 -- Ask Bunthen for the free druid flight to Thunder Bluff.
+
+step Turak Runetotem
+  only Druid
+  zone Thunder Bluff
+  goto 47.0,49.83 "Thunder Bluff wind rider landing"
+  turnin 5932
+  accept 6002
+
+step Lunaclaw in the eastern foothills
+  only Druid
+  zone The Barrens
+  enter "The Barrens"
+  use 15710 @42.0,60.9 map 1413
+  talk 12144 quest 6002.1 -- Defeat Lunaclaw, then speak with the spirit.
+
+step Bear Form from Turak
+  only Druid
+  zone Thunder Bluff
+  goto 35.69,63.08 "Thunder Bluff lift landing"
+  turnin 6002
+
+step Arra’chea at Red Rocks
+  zone Mulgore
+  goto 37.59,33.03 "Below the Thunder Bluff lifts"
+  collect 4841 quest 776.1 npc 3058 @51.25,24.82 live
+  tip Arra’chea roams Red Rocks. Wait for it to move away from the harpies.
+
+step Cairne Bloodhoof
+  zone Thunder Bluff
+  goto 35.69,63.08 "Thunder Bluff lift landing"
+  turnin 776
+
+step Return from Thunder Bluff
+  when !cooldown item 6948
+  hearth "Bloodhoof Village"
+
+step The exit past Bloodhoof Village
+  zone Mulgore
+  enter "Mulgore"
+  tip Take the road south past Bloodhoof, then east into the Barrens.
+  accept 854
+
+step Camp Taurajo
+  zone The Barrens
+  enter "The Barrens"
+  getfp "Camp Taurajo"

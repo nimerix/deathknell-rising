@@ -1,0 +1,423 @@
+guide deathknell-rising/horde/undead-solo/rogmar
+title Rog'mar, Sunnyglade and Powderfuse Port
+levels 35-41
+zone Stranglethorn Vale
+faction Horde
+folder Deathknell Rising 3.0 - Horde solo 1-60
+version 5
+next deathknell-rising/horde/undead-solo/stonard
+
+step Raptors north of Grom'gol
+  when level<36
+  goto 32.40,23.17 "Raptor hills north of Grom'gol"
+  level 36 grind 686
+
+step Commander Aggro'gosh
+  accept 95141
+
+step Thysta in Grom'gol
+  fly "Booty Bay"
+
+step The wharf and Drizzlik's shop
+  turnin 97328
+  turnin 97331
+  accept 97332
+  turnin 97048
+  turnin 575
+
+step Baron Revilgaz and Kebok upstairs
+  turnin 1182
+  accept 1183
+  turnin 189
+  turnin 213
+
+step Kebok before going downstairs
+  when onquest 605
+  when level>=37
+  accept 209
+  tip Collect the tusks with the three trophies when you return to Stranglethorn.
+
+step Crank Fizzlebub
+  turnin 605
+  accept 600
+
+step Kebok if the shards brought you to level 37
+  when onquest 1183
+  when level>=37
+  when !onquest 209
+  when !turnedin 209
+  accept 209 only Horde
+
+step The Ratchet boat
+  keep boarding Board the ship for Ratchet.
+  goto 25.67,73.08 "Boat to Ratchet" era r 25
+
+step Ratchet
+  zone The Barrens
+  goto 63.80,38.75 "Disembark at Ratchet" era
+  enter "Ratchet"
+
+step Islen Waterseer and the Water Totem
+  only Shaman
+  when onquest 96
+  turnin 96
+
+step The flight to Freewind Post
+  goto 63.12,37.11 "Ratchet flight master" era
+  fly "Freewind Post"
+
+step Deliveries at Mirage Raceway
+  zone Thousand Needles
+  turnin 1112
+  accept 1114
+  turnin 1114
+  turnin 1183
+  accept 1186
+  turnin 1186
+  accept 1187
+
+step The Shimmering Flats
+  zone Thousand Needles
+  goto 74.24,93.62 "Follow the road over the pass"
+  enter "Tanaris"
+
+step Gadgetzan
+  zone Tanaris
+  getfp "Gadgetzan"
+  accept 95144
+
+step Steamwheedle Port
+  keep boarding Board the boat for Powderfuse Port.
+  goto 68.58,22.99 "Powderfuse Port boat" r 25
+
+step Powderfuse Port
+  zone Riverglades
+  goto 80.60,54.61 "Disembark at Powderfuse Port"
+  enter "Riverglades"
+
+step Whizzbuzz and Friz on the docks
+  turnin 97332
+  turnin 95144
+  accept 95062
+
+step Sleebo on the road west
+  accept 96063
+
+step Rog'mar
+  getfp "Rog'mar"
+  sethome "Rog'mar"
+  turnin 95141
+  turnin 95062
+  accept 93786
+  accept 93787
+  accept 93788
+  accept 95951
+  accept 96107
+
+step The southern plains
+  collect 271793 x6 quest 96107.1
+  collect 272004 x8 quest 96063.1
+  accept 96103
+
+step Turner's Logging Camp
+  collect 263972 x10 quest 93788.1
+  interact 645516 -- Loot the small woodpiles among the trees.
+  use 271629 quest 95951.1 @37.45,65.76 live -- Fletch bundles until you have 20 spears.
+
+step Meadowsbrook farm
+  kill 256383 x12 quest 93786.1
+  collect 262640 x6 quest 93787.1
+  tip Finish both jobs here, then hearth to Rog'mar if you can.
+
+step Hearth from Meadowsbrook
+  when bound "Rog'mar"
+  when !cooldown item 6948
+  hearth "Rog'mar"
+
+step Krom'rosh and Kreza
+  turnin 93786
+  turnin 93787
+  accept 94480
+  accept 94483
+  turnin 93788
+  accept 93976
+
+step Both hunts from Neza
+  turnin 96107
+  turnin 96103
+  accept 96108
+  accept 96104
+
+step Tallstriders outside Rog'mar
+  along until vipers
+  collect 271778 quest 96104.1 npc 263348 @60.38,48.72 live
+
+step Tan'jani on the way to Gorg
+  turnin 95951
+  accept 95955
+
+step Gorg's stew
+  turnin 94480
+  accept 94481
+
+step The trainees north of Rog'mar
+  use 265066 quest 94481.1 @55.26,35.55 live -- Feed eight trainees.
+
+step Gorg at the cooking fire
+  turnin 94481
+
+step Vipers and tallstriders on the way south
+  label vipers
+  collect 271778 quest 96104.1 npc 263348 @58.98,55.99 live
+  collect 271776 x4 quest 96108.1 npc 263307 @58.49,56.06 live
+
+step Crocolisks on the way to the field camps
+  along until river
+  use 271639 quest 95955.1 @48.92,66.47 live
+
+step Farholde's field camps
+  tip Pull scouts away from the priests so the priests cannot heal them.
+  kill 270667 x8 quest 94483.1 @49.26,64.81 live
+  kill 257926 x12 quest 94483.2 @49.20,64.90 live
+
+step Crocolisks beside the scouts
+  label river
+  use 271639 quest 95955.1 @48.92,66.47 live -- Throw a spear at each of ten freshwater crocolisks.
+
+step Hearth from the river
+  when bound "Rog'mar"
+  when !cooldown item 6948
+  hearth "Rog'mar"
+
+step Back at Rog'mar
+  turnin 95955
+  turnin 96104
+  turnin 96108
+  accept 96109
+  turnin 94483
+  accept 94672
+  accept 94680
+
+step Lions beside the river
+  collect 266888 x6 quest 96109.1
+
+step Neza and Kreza
+  turnin 96109
+  accept 94532
+  accept 94535
+
+step Fuzzle in Sunnyglade
+  accept 94961 @47.2,51.2 live -- Look inside the tower cage.
+
+step Twilight's Hammer camps
+  tip Collect the finger bones from the same cultists as the missives.
+  kill 256952 x8 quest 94672.1 @45.90,47.66 live
+  kill 254560 x8 quest 94672.2
+  kill 256798 x8 quest 94672.3
+  collect 265745 x3 quest 94680.1
+  collect 267073 x20 quest 94961.1
+
+step Fuzzle
+  turnin 94961
+  accept 94963
+
+step The western bridge
+  complete 94963 @41.60,47.70 live -- Escort Fuzzle to the treasure.
+  turnin 94963
+
+step The Bristle Hills
+  tip Add scouts if you still need ore after the other gnolls.
+  kill 255770 x8 quest 94532.1
+  kill 255772 x8 quest 94532.2
+  kill 255769 x6 quest 94532.3
+  collect 265358 x40 quest 94535.1
+
+step West of Sunnyglade
+  when level<37
+  goto 16.18,73.18 "Redridge trappers in the Bristle Hills" live
+  level 37 grind 255772
+
+step Return from the Bristle Hills
+  when bound "Rog'mar"
+  when !cooldown item 6948
+  hearth "Rog'mar"
+
+step Neza and Kreza at Rog'mar
+  turnin 94532
+  turnin 94535
+
+step Tran'gul
+  turnin 94672
+  turnin 94680
+  accept 94727
+
+step Clubtoe at Sunnyglade
+  talk 260931 quest 94727.1
+  turnin 94727
+  accept 95417
+  accept 95602
+
+step The ogre in the Sunnyglade mine
+  turnin 95417
+  accept 95601
+
+step The ritual circles
+  tip Click the purple circles as you clear the mine.
+  complete 95602 @47.9,49.8 live
+  kill 261711 x5 quest 95601.1
+  kill 262169 x10 quest 95601.2
+
+step Clubtoe at the mine
+  turnin 95602
+  turnin 95601
+
+step Buzzards by the southern river
+  when level<38
+  goto 53.72,59.13 "Low plains buzzards" live
+  level 38 grind 263343
+
+step Sleebo's roadside camp
+  turnin 96063
+  accept 96067
+
+step Test Sleebo's invention
+  kill 263369 quest 96067.1
+  turnin 96067
+
+step Friz at Powderfuse Port
+  turnin 93976
+
+# Anyone already on the northern hunt can take these on the next landing.
+step The pirate contracts from Friz and the wharfmaster
+  when !turnedin 95118
+  accept 95288
+  accept 95119
+
+step The wharfmaster and Fimbo
+  accept 95118
+  accept 95121
+  tip Head south for the murlocs first. The pirate camp is on the way back from the ogre cave.
+
+step Fimbo’s supplies on the way to the painted hide
+  along until hide
+  collect 268345 x6 quest 95121.2 npc 255901 @74.29,60.26 live
+  collect 268344 x12 quest 95121.1 npc 256801 @74.04,61.25 live
+
+step Eastwind Shore
+  kill 256801 x8 quest 95118.1 @74.04,61.25 live
+  kill 255898 x8 quest 95118.2 @73.56,61.80 live
+  tip Work southwest through the murlocs. Loot their eyes and take the sand crawlers along the shore.
+
+step The painted hide
+  label hide
+  collect 268345 x6 quest 95121.2 npc 255901 @72.64,61.79 live
+  collect 268344 x12 quest 95121.1 npc 256801 @72.44,61.74 live
+  accept 95260
+
+step The wharf
+  accept 95254
+  turnin 95121
+  turnin 95118
+  turnin 95260
+  accept 95261
+
+step Entrails on the road north
+  along until herd
+  collect 268632 x15 quest 95261.1 npc 255851 @71.61,35.02 live
+
+step Smuggled goods on the way to the farm
+  when onquest 95288
+  when level>=39
+  along until herd
+  collect 268796 x8 npc 257901 @81.40,44.25 live
+
+step Na'zok at the farm
+  accept 95163
+  accept 95162
+  tip From level 39, loot lone Eastsea buccaneers on the road north. Take meat and entrails from mature paletusks. Leave the young for Na'zok's staff.
+
+step Both hunts just south of the farm
+  label herd
+  use 268521 quest 95163.1 @70.94,34.03 live -- Use the staff on young paletusks. Run clear if one enrages.
+  collect 769 x10 quest 95162.1 npc 255851 @71.03,34.23 live
+  collect 268632 x15 quest 95261.1 npc 255851 @71.03,34.23 live -- Loot mature paletusks for both the meat and the entrails.
+
+step Mature paletusks before returning to the farm
+  when level<39
+  level 39 grind 255851
+  tip Leave when both reports to Na'zok cover the rest of level 38.
+
+step Na'zok
+  turnin 95162
+  turnin 95163
+
+step The road to Windstead
+  when level<39
+  goto 68.13,26.43 "Mature paletusks west of Windstead" live
+  level 39 grind 255851
+
+step The ogre cave near Windstead
+  tip Work inward from the entrance and take mushrooms between pulls.
+  collect 268664 x8 quest 95261.2
+
+step The Eastsea pirates on the way back to port
+  when onquest 95119
+  when onquest 95288
+  when level>=40
+  kill 257901 x10 quest 95119.1 @83.14,47.17 live
+  kill 257910 x10 quest 95119.2 @82.22,47.01 live
+  collect 268796 x8 quest 95288.1
+  tip Loot both kinds of pirate for Friz. Leave the northern camp for your next visit.
+
+step Trapclaw by the docks
+  kill 257901 x10 quest 95119.1 @83.14,47.17 live optional
+  kill 257910 x10 quest 95119.2 @82.22,47.01 live optional
+  collect 268796 x8 quest 95288.1 optional
+  collect 268586 quest 95254.1
+  tip Take isolated pirates on the way down to Trapclaw. Leave the rest for the return by ship.
+
+step Argo at the wharf
+  turnin 95261
+  accept 95267
+
+step Whizzbuzz if the pirates are done
+  when onquest 95119
+  skipto fimbo when !complete 95119
+  turnin 95119
+  accept 95122
+  accept 95123
+
+step Trapclaw's pincer for Fimbo
+  label fimbo
+  turnin 95254
+
+step Friz if you have all eight goods
+  when onquest 95288
+  skipto wreckage when !complete 95288
+  turnin 95288
+  accept 95293
+
+step The wreckage by the murloc islands
+  label wreckage
+  use 268647 quest 95267.1 @74.4,72.4 live -- Throw the bait at the fresh wreckage. Keep it for Argo.
+  collect 268633 quest 95267.1
+
+step Argo Brinewhistle
+  turnin 95267
+
+step Return from Powderfuse Port
+  when !cooldown item 6948
+  hearth "Rog'mar"
+
+step The quarry road
+  accept 95792
+  accept 95934
+
+step Cinderscale Quarry
+  kill 262473 x8 quest 95792.1
+  kill 262477 x4 quest 95792.2
+  collect 271611 quest 95934.1
+
+step Gelinda outside the quarry
+  turnin 95792
+  turnin 95934
