@@ -4,7 +4,7 @@ levels 57-60
 zone Eastern Plaguelands
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 6
+version 7
 
 # Enters from the Western Plaguelands chapter at the Thondroril crossing, with
 # Little Pamela, the termite jar, the reports for Mulgris and Vandis
@@ -120,7 +120,7 @@ step Orthas in Corin's Crossing
   accept 84318
   collect 227686 quest 84318.1 @53.48,58.58 map 1423 live
   turnin 84318
-  accept 84319 "Oh No Ye Don't!" npc 228619 @53.45,58.53 map 1423 live
+  accept 84319 "Oh No Ye Don't!" npc 228619 @23.00,73.50 map 1423 live
 
 step Living Rot in Corin's Crossing
   when !turnedin 5241
@@ -398,7 +398,7 @@ step Carlin and Alen at Light's Hope
 
 step Return to Orthas in Corin's Crossing
   only Paladin
-  turnin 84319 "Oh No Ye Don't!" npc 228619 @53.45,58.53 map 1423 live
+  turnin 84319 "Oh No Ye Don't!" npc 228619 @23.00,73.50 map 1423 live
 
 # Older saves can reach the chapel with the northeast errands still open.
 # Sweep west from Northdale, then deliver the remaining reports together.
