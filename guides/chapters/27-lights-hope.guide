@@ -68,6 +68,11 @@ step The torn scroll at the Undercroft
   task "Skip Hameya's graveyard patrol." either
   tip Leave the crypt until you have the assignment for Zaeldarr.
 
+step Orthas at the Undercroft
+  only Paladin
+  kill 228620 optional -- Orthas appears when one dies.
+  accept 84318 @23.00,73.50 map 1423 live
+
 step Last plaguebats and runts on the way back to the river
   label southern
   when !turnedin 5152
@@ -115,12 +120,12 @@ step Plaguehounds and noxious bats on the way to the chapel
   kill 8597 x20 quest 5542.2
   kill 8601 x20 quest 6042.1
 
-step Orthas in Corin's Crossing
+step Orthas's hammer in Corin's Crossing
   only Paladin
-  accept 84318
   collect 227686 quest 84318.1 @53.48,58.58 map 1423 live
-  turnin 84318
-  accept 84319 "Oh No Ye Don't!" npc 228619 @23.00,73.50 map 1423 live
+  use 227687 @53.48,58.58 map 1423 live optional -- Rub the tooth to call Orthas.
+  turnin 84318 @53.48,58.58 map 1423 live
+  accept 84319 "Oh No Ye Don't!" npc 228619 @53.48,58.58 map 1423 live
 
 step Living Rot in Corin's Crossing
   when !turnedin 5241
@@ -296,6 +301,13 @@ step Mercutio Filthgorger
   collect 14613 quest 5781.1
   tip Clear the room first: Mercutio's bodyguards join him when he is attacked.
 
+step The armor to Orthas at the Undercroft
+  only Paladin
+  when onquest 84319
+  use 227687 @23.00,73.50 map 1423 live optional -- Rub the tooth to call Orthas.
+  kill 228620 optional -- Orthas also appears when one dies.
+  turnin 84319 "Oh No Ye Don't!" npc 228619 @23.00,73.50 map 1423 live
+
 step Hameya's grave behind the Undercroft
   when onquest 6024
   skipto hammerreport when !complete 6024
@@ -395,10 +407,6 @@ step Carlin and Alen at Light's Hope
   turnin 5181
   turnin 5211
   turnin 6021
-
-step Return to Orthas in Corin's Crossing
-  only Paladin
-  turnin 84319 "Oh No Ye Don't!" npc 228619 @23.00,73.50 map 1423 live
 
 # Older saves can reach the chapel with the northeast errands still open.
 # Sweep west from Northdale, then deliver the remaining reports together.

@@ -11979,6 +11979,14 @@ do
 					},
 				},
 				{
+					title = "{npc:228619} at the {area:2261}",
+					only = { classes = { "PALADIN" } },
+					goals = {
+						{ t = "kill", target = "Slack-Jawed Ghoul", npc = 228620, map = 1423, x = 23.2, y = 71.97, spots = { { x = 24.3, y = 72.7, r = 57, n = 10 }, { x = 27.4, y = 71.3, r = 71, n = 9 }, { x = 28.8, y = 68, r = 51, n = 6 }, { x = 31.9, y = 67.5, r = 56, n = 10 }, { x = 32.6, y = 64.1, r = 40, n = 1 }, { x = 29.7, y = 62.8, r = 40, n = 1 }, { x = 25.9, y = 66, r = 62, n = 8 }, { x = 31.9, y = 73.3, r = 40, n = 4 }, { x = 35.1, y = 67.3, r = 55, n = 8 }, { x = 36.7, y = 70, r = 66, n = 8 }, { x = 37.6, y = 64.6, r = 58, n = 8 }, { x = 40.9, y = 65.5, r = 40, n = 2 }, { x = 24.3, y = 68.4, r = 69, n = 12, alt = true }, { x = 27.9, y = 64.9, r = 57, n = 7, alt = true }, { x = 30.2, y = 71.3, r = 48, n = 8, alt = true }, { x = 33.3, y = 70.6, r = 50, n = 7, alt = true }, { x = 39.1, y = 67.7, r = 56, n = 9, alt = true } }, spread = true, lvl = 57, optional = true, note = "{npc:228619} appears when one dies." },
+						{ t = "accept", quest = 84318, title = "Oi!", npc = 228619, npcName = "Orthas", minLevel = 54, qlvl = 57, map = 1423, x = 23, y = 73.5 },
+					},
+				},
+				{
 					title = "Last plaguebats and runts on the way back to the river",
 					note = "Loot any grubs you pass. The devourers to the north also drop meat for {npc:1855}.",
 					label = "southern",
@@ -12055,13 +12063,13 @@ do
 					},
 				},
 				{
-					title = "{npc:228619} in {area:2264}",
+					title = "{npc:228619}'s hammer in {area:2264}",
 					only = { classes = { "PALADIN" } },
 					goals = {
-						{ t = "accept", quest = 84318, title = "Oi!", npc = 228619, npcName = "Orthas", minLevel = 54, qlvl = 57, map = 1423, x = 23, y = 73.5 },
 						{ t = "collect", quest = 84318, title = "Oi!", item = 227686, itemName = "Ornate Warhammer", oi = 1, map = 1423, x = 53.48, y = 58.58, from = "Orthas's Hammer", fromKind = "object", fromId = 461639, group = { kind = "elite", lvl = 59, near = true, rank = 1 } },
-						{ t = "turnin", quest = 84318, title = "Oi!", npc = 228619, npcName = "Orthas", map = 1423, x = 23, y = 73.5 },
-						{ t = "accept", quest = 84319, title = "Oh No Ye Don't!", npc = 228619, npcName = "Orthas", minLevel = 54, qlvl = 58, pre = { 84318 }, preTitles = { [84318] = "Oi!" }, map = 1423, x = 23, y = 73.5 },
+						{ t = "use", item = 227687, itemName = "Orthas' Favorite Gold Tooth", map = 1423, x = 53.48, y = 58.58, optional = true, note = "Rub the tooth to call {npc:228619}." },
+						{ t = "turnin", quest = 84318, title = "Oi!", npc = 228619, npcName = "Orthas", map = 1423, x = 53.48, y = 58.58 },
+						{ t = "accept", quest = 84319, title = "Oh No Ye Don't!", npc = 228619, npcName = "Orthas", minLevel = 54, qlvl = 58, pre = { 84318 }, preTitles = { [84318] = "Oi!" }, map = 1423, x = 53.48, y = 58.58 },
 					},
 				},
 				{
@@ -12343,6 +12351,16 @@ do
 					},
 				},
 				{
+					title = "The armor to {npc:228619} at the {area:2261}",
+					only = { classes = { "PALADIN" } },
+					when = { { k = "onquest", q = { 84319 } } },
+					goals = {
+						{ t = "use", item = 227687, itemName = "Orthas' Favorite Gold Tooth", map = 1423, x = 23, y = 73.5, optional = true, note = "Rub the tooth to call {npc:228619}." },
+						{ t = "kill", target = "Slack-Jawed Ghoul", npc = 228620, map = 1423, x = 23.2, y = 71.97, spots = { { x = 24.3, y = 72.7, r = 57, n = 10 }, { x = 27.4, y = 71.3, r = 71, n = 9 }, { x = 28.8, y = 68, r = 51, n = 6 }, { x = 31.9, y = 67.5, r = 56, n = 10 }, { x = 32.6, y = 64.1, r = 40, n = 1 }, { x = 29.7, y = 62.8, r = 40, n = 1 }, { x = 25.9, y = 66, r = 62, n = 8 }, { x = 31.9, y = 73.3, r = 40, n = 4 }, { x = 35.1, y = 67.3, r = 55, n = 8 }, { x = 36.7, y = 70, r = 66, n = 8 }, { x = 37.6, y = 64.6, r = 58, n = 8 }, { x = 40.9, y = 65.5, r = 40, n = 2 }, { x = 24.3, y = 68.4, r = 69, n = 12, alt = true }, { x = 27.9, y = 64.9, r = 57, n = 7, alt = true }, { x = 30.2, y = 71.3, r = 48, n = 8, alt = true }, { x = 33.3, y = 70.6, r = 50, n = 7, alt = true }, { x = 39.1, y = 67.7, r = 56, n = 9, alt = true } }, spread = true, lvl = 57, optional = true, note = "{npc:228619} also appears when one dies." },
+						{ t = "turnin", quest = 84319, title = "Oh No Ye Don't!", npc = 228619, npcName = "Orthas", map = 1423, x = 23, y = 73.5 },
+					},
+				},
+				{
 					title = "Hameya's grave behind the {area:2261}",
 					when = { { k = "onquest", q = { 6024 } } },
 					skipto = { { to = "hammerreport", when = { k = "complete", neg = true, q = 6024 } } },
@@ -12491,13 +12509,6 @@ do
 						{ t = "turnin", quest = 5181, title = "Villains of Darrowshire", npc = 11063, npcName = "Carlin Redpath", map = 1423, x = 71.7, y = 50.04, z = 86.8 },
 						{ t = "turnin", quest = 5211, title = "Defenders of Darrowshire", npc = 11063, npcName = "Carlin Redpath", map = 1423, x = 71.7, y = 50.04, z = 86.8 },
 						{ t = "turnin", quest = 6021, title = "Zaeldarr the Outcast", npc = 11038, npcName = "Caretaker Alen", map = 1423, x = 69.93, y = 53.72, z = 95.9 },
-					},
-				},
-				{
-					title = "Return to {npc:228619} in {area:2264}",
-					only = { classes = { "PALADIN" } },
-					goals = {
-						{ t = "turnin", quest = 84319, title = "Oh No Ye Don't!", npc = 228619, npcName = "Orthas", map = 1423, x = 23, y = 73.5 },
 					},
 				},
 				{
