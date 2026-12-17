@@ -4,7 +4,7 @@ levels 38-40
 zone Badlands
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 8
+version 9
 next deathknell-rising/horde/undead-solo/booty-bay
 
 step Kargath
@@ -63,7 +63,7 @@ step Indurium south of the camp
 
 step The remaining wings on the way back
   label wings
-  collect 3404 x4 quest 703.1 npc 2830 @48.63,55.45 era
+  collect 3404 x4 quest 703.1 npc 2830 @55.25,62.74 era
 
 step Martek's camp
   turnin 703
