@@ -4,7 +4,7 @@ zone Thousand Needles
 levels 42-44
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 5
+version 6
 next deathknell-rising/horde/undead-solo/camp-mojache
 
 step Fizzle and Razzeric at Mirage Raceway
@@ -53,7 +53,7 @@ step The Gadgetzan water works
 
 step Gnomish garbage along the way
   along until waterworks
-  collect 278191 x7 quest 97534.1 @57.50,24.64 era
+  collect 278191 x7 quest 97534.1 @59.46,23.12 era
 
 step The bandit camps east of Gadgetzan
   kill 5618 x10 quest 1690.1
@@ -165,7 +165,7 @@ step Tok'Kar at Misty Reed Post
 step Crawlers on the strand
   along until legs
   background
-  collect 6184 x10 quest 1430.1 npc 1088 @85.00,95.40 era
+  collect 6184 x10 quest 1430.1 npc 1088 @90.02,94.15 era
 
 step Snappers and crawlers south of the post
   collect 6168 x6 quest 699.1 npc 1087 @83.80,95.42 era

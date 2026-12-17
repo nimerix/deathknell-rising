@@ -1,7 +1,7 @@
 guide deathknell-rising/horde/solo-starts/mulgore
 title Camp Narache, Bloodhoof Village and Thunder Bluff
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 6
+version 7
 faction Horde
 race Tauren
 levels 1-12
@@ -319,7 +319,7 @@ step Bear Form from Turak
 step Arra’chea at Red Rocks
   zone Mulgore
   goto 37.59,33.03 "Below the Thunder Bluff lifts"
-  collect 4841 quest 776.1 npc 3058 @51.25,24.82 live
+  collect 4841 quest 776.1 npc 3058 @48.38,28.84 live
   tip Arra’chea roams Red Rocks. Wait for it to move away from the harpies.
 
 step Cairne Bloodhoof

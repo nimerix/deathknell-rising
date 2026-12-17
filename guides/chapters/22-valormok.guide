@@ -4,7 +4,7 @@ levels 50-51
 zone Ashenvale
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 4
+version 5
 next deathknell-rising/horde/undead-solo/ungoro-crater
 
 step Loh'atu at the Azshara border
@@ -67,9 +67,9 @@ step Ekkal beside the road
 
 step Legashi on the way to Kim'jael and the officers
   along until ridge
-  kill 6200 x5 quest 86746.1 @51.42,18.25 era
-  kill 6201 x5 quest 86746.2 @50.79,17.63 era
-  kill 6202 x5 quest 86746.3 @50.07,19.56 era
+  kill 6200 x5 quest 86746.1 @57.69,21.60 era
+  kill 6201 x5 quest 86746.2 @57.68,21.15 era
+  kill 6202 x5 quest 86746.3 @57.71,21.00 era
 
 step Kim'jael's camp
   accept 3601
@@ -109,9 +109,9 @@ step The last arcanists
 
 step Legashi on the way back to the tome
   label ridge
-  kill 6202 x5 quest 86746.3 @62.36,26.31 era
-  kill 6200 x5 quest 86746.1 @61.87,26.80 era
-  kill 6201 x5 quest 86746.2 @61.13,26.45 era
+  kill 6202 x5 quest 86746.3 @57.71,21.00 era
+  kill 6200 x5 quest 86746.1 @57.69,21.60 era
+  kill 6201 x5 quest 86746.2 @57.68,21.15 era
   turnin 91497
   accept 91538
   tip This delivery skips the fight with Magus Rimtori and her guards.
@@ -121,7 +121,7 @@ step Kim'jael's equipment
   accept 5534
 
 step Kim'jael's rune and the Highborne treasure
-  collect 13815 quest 5534.1 @46.40,39.75 era
+  collect 13815 quest 5534.1 @47.22,42.88 era
   collect 246684 x10 quest 91568.1 @46.68,42.37 era
   tip Work south along the beach. Kill sirens and myrmidons for the rune and use the Treasure Trowel 3000 on loose sand between pulls. Makrinni burrowers drop fragments too.
 

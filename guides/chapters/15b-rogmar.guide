@@ -4,7 +4,7 @@ levels 35-41
 zone Stranglethorn Vale
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 6
+version 7
 next deathknell-rising/horde/undead-solo/stonard
 
 step Raptors north of Grom'gol
@@ -150,7 +150,7 @@ step Both hunts from Neza
 
 step Tallstriders outside Rog'mar
   along until vipers
-  collect 271778 quest 96104.1 npc 263348 @60.38,48.72 live
+  collect 271778 quest 96104.1 npc 263348 @62.01,47.05 live
 
 step Tan'jani on the way to Gorg
   turnin 95951
