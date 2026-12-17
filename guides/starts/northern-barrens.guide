@@ -1,7 +1,7 @@
 guide deathknell-rising/horde/solo-starts/northern-barrens
 title Far Watch Post and the northern Barrens
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 5
+version 6
 faction Horde
 race Orc,Troll,Tauren,Skyborne
 levels 10-19
@@ -402,11 +402,15 @@ step Horns and feathers by the nests
   collect 5165 x3 npc 3256 @52.58,45.99 era -- The other Sunscale raptors also drop feathers.
 
 step The three raptor nests
+  use 5165 quest 905.1 @52.60,46.11 era
   interact 6907 quest 905.1
+  use 5165 quest 905.3 @52.46,46.56 era
   interact 6906 quest 905.3
+  use 5165 quest 905.2 @52.02,46.47 era
   interact 6908 quest 905.2
 
 step The Stagnant Oasis
+  use 5068 quest 877.1 @55.61,42.75 era
   interact 3737 quest 877.1 -- Test the dried seeds at the underwater fissure.
 
 step Verog’s camp

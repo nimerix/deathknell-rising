@@ -1,7 +1,7 @@
 guide deathknell-rising/horde/undead-solo/barrens
 title The Barrens and Sun Rock Retreat
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 6
+version 7
 faction Horde
 levels 18-24
 zone Silverpine Forest
@@ -243,6 +243,7 @@ step Mangletooth
   accept 879
 
 step Silithid mounds on the way south
+  use 5059 quest 868.1 @44.94,69.40 era
   collect 5058 x12 quest 868.1
 
 step Sulhasa at the Bael Modan road
@@ -441,6 +442,7 @@ step Bloodfury harpies and fire elementals
   kill 4024 x7 quest 6282.3
   kill 4023 x7 quest 6282.4
   collect 277936 x15 quest 86576.1
+  use 16208 quest 6381.1 @36.06,67.96 era
   interact 177929 quest 6381.1
   collect 16312 x10 quest 6393.1
   tip The dirt mounds lie among the harpy roosts; the elementals burn along the same ridges.

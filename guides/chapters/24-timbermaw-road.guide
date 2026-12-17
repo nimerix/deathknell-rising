@@ -4,7 +4,7 @@ levels 51-55
 zone Felwood
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 6
+version 7
 next deathknell-rising/horde/undead-solo/elderwild
 
 step Dreka'Sur at Bloodvenom Post
@@ -443,9 +443,13 @@ step Trull's second hunt
 
 step The Shadow Hold braziers
   when onquest 5165
+  use 12906 quest 5165.1 @36.27,56.30 era
   interact 176158 quest 5165.1 -- Douse the Brazier of Pain.
+  use 12906 quest 5165.4 @36.48,55.19 era
   interact 176161 quest 5165.4 -- Douse the Brazier of Hatred.
+  use 12906 quest 5165.3 @36.73,53.27 era
   interact 176160 quest 5165.3 -- Douse the Brazier of Suffering.
+  use 12906 quest 5165.2 @37.68,52.69 era
   interact 176159 quest 5165.2 -- Douse the Brazier of Malice.
   tip Stop here on the way south from Bloodvenom Post. Clear an exit as you descend. Keep a Blood Red Key if one drops.
 
