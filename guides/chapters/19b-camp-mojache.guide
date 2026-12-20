@@ -1,7 +1,7 @@
 guide deathknell-rising/horde/undead-solo/camp-mojache
 title Camp Mojache, the Woodpaw camps and the Forgotten Coast
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 6
+version 7
 faction Horde
 levels 42-47
 zone Thousand Needles
@@ -66,7 +66,7 @@ step Temple ground floor
 step Liranne on the way to the overlook
   when onquest 92914
   when has 259461
-  accept 93568
+  accept 93568 item 259461
   turnin 93568
 
 step Mordent Evenshade
@@ -93,7 +93,7 @@ step The fragments at Evenshade's Overlook
 
 step A journal from the necromancers
   when has 260347
-  accept 93644
+  accept 93644 item 260347
 
 step Mordent's journal
   when onquest 93644
@@ -124,7 +124,7 @@ step Liranne on the way back to the temple
   when onquest 93394
   when !turnedin 93568
   when has 259461
-  accept 93568
+  accept 93568 item 259461
   turnin 93568
 
 step Kirandis, Biraxas and Mithera
@@ -163,7 +163,7 @@ step The guardian's heart at the western pylon
 step A collar from the prowlers
   when !turnedin 93568
   when has 259461
-  accept 93568
+  accept 93568 item 259461
 
 step Liranne on the temple grounds
   when onquest 93568
