@@ -1,7 +1,7 @@
 guide deathknell-rising/horde/undead-solo/brill
 title Brill and the Tirisfal farms
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 6
+version 7
 faction Horde
 race Undead
 levels 5-10
@@ -143,7 +143,7 @@ step Hearth from the outpost
   when bound "Gallows' End Tavern"
   when has 6948
   when !cooldown item 6948
-  use 6948 optional
+  use 6948 anywhere optional
   enter "Gallows' End Tavern"
   tip Hearth to the tavern or skip this step to take the west road into Brill.
 

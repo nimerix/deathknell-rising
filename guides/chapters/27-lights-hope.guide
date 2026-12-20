@@ -4,7 +4,7 @@ levels 57-60
 zone Eastern Plaguelands
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 7
+version 8
 
 # Enters from the Western Plaguelands chapter at the Thondroril crossing, with
 # Little Pamela, the termite jar, the reports for Mulgris and Vandis
@@ -122,12 +122,31 @@ step Plaguehounds and noxious bats on the way to the chapel
 
 step Orthas's hammer in Corin's Crossing
   only Paladin
+  when onquest 84318
   collect 227686 quest 84318.1 @53.48,58.58 map 1423 live
-  use 227687 @53.48,58.58 map 1423 live optional -- Rub the tooth to call Orthas.
-  turnin 84318 @53.48,58.58 map 1423 live
-  accept 84319 "Oh No Ye Don't!" npc 228619 @53.48,58.58 map 1423 live
+
+# Orthas comes to the hammer. Track both quests alongside the summon
+# so the arrow stays at the tooth instead of his Undercroft spawn.
+step Rub the tooth by the hammer to speak to Orthas
+  only Paladin
+  when has 227687
+  when !onquest 84319
+  when !turnedin 84319
+  along until crossing-rot
+  turnin 84318
+  accept 84319 "Oh No Ye Don't!" npc 228619
+
+step Call Orthas beside the hammer
+  only Paladin
+  when has 227687
+  when !onquest 84319
+  when !turnedin 84319
+  use 227687 @53.48,58.58 map 1423 live -- Rub the tooth to call Orthas beside the hammer.
+  task "Give Orthas the hammer and accept Oh No Ye Don't!" @53.48,58.58 map 1423 live
+  tip Stay in the building. The guide advances when you take the armor quest.
 
 step Living Rot in Corin's Crossing
+  label crossing-rot
   when !turnedin 5241
   collect 227689 quest 84319.1 npc 8543 @54.26,58.33 live optional only Paladin -- Stitched Horrors drop both the armor and Living Rot.
   kill 8531 @53.43,56.51 live optional -- Gibbering ghouls and dark casters both drop Living Rot.

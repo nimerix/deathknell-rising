@@ -4,7 +4,7 @@ levels 51-55
 zone Felwood
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 7
+version 8
 next deathknell-rising/horde/undead-solo/elderwild
 
 step Dreka'Sur at Bloodvenom Post
@@ -176,14 +176,19 @@ step The Twin Colossals road
 
 step Gregan at the Twin Colossals
   zone Feralas
-  accept 4041
+  when onquest 3909
+  when !has 11242
+  when !has 11243 x3
   buy 11141 x1 npc 7775
 
 step Miblon's doorway
   zone Feralas
-  use 11141 quest 4041.1 @44.62,10.52 era
-  collect 11242 quest 4041.1
-  tip The bait draws Miblon away from the Evoroot.
+  when onquest 3909
+  when !has 11242
+  when !has 11243 x3
+  use 11141 @44.62,10.52 era -- Put the bait outside to draw Miblon away.
+  interact 164798 @44.52,10.22 era -- Loot the Evoroot behind him.
+  collect 11242 x1 anywhere
 
 step The Northspring camps west of Miblon
   when onquest 3063
@@ -194,7 +199,12 @@ step The Northspring camps west of Miblon
 
 step Gregan's elixir
   zone Feralas
-  turnin 4041
+  when onquest 3909
+  when !has 11243 x3
+  when has 11242
+  turnin 4041 direct -- Trade the Evoroot to Gregan.
+
+step Three elixirs from Gregan
   collect 11243 quest 3909.1 npc 7775
   collect 11243 x3 anywhere
   tip Gregan gives three elixirs. Keep the spares for Gadgetzan.
@@ -279,7 +289,7 @@ step Chillwinds and yetis on the road back to Everlook
   zone Winterspring
   when onquest 3783
   when onquest 4809
-  collect 12444 x8 quest 4809.1 npc 7447 @46.35,38.54 era
+  collect 12444 x8 quest 4809.1 npc 7447
   collect 12366 x10 quest 3783.1 npc 7458
   tip Follow the fledglings east toward Lake Kel'Theril, then hunt yetis along the Starfall road. Save the cave for Umi's second request.
 
@@ -587,7 +597,7 @@ step The Starfall road
 # Older saves may have returned Umi's furs before finishing the chillwinds.
 step Last chillwinds and Felnok on the return to Everlook
   when onquest 4809
-  collect 12444 x8 quest 4809.1 npc 7447 @46.35,38.54 era only Horde
+  collect 12444 x8 quest 4809.1 npc 7447 only Horde
   turnin 4809 only Horde
 
 step Felnok's delivery if you still need it

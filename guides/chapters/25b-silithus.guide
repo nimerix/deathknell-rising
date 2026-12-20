@@ -4,7 +4,7 @@ levels 56-58
 zone Tanaris
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 6
+version 7
 next deathknell-rising/horde/undead-solo/the-bulwark
 
 step Sprinkle in Gadgetzan
@@ -93,7 +93,10 @@ step Cenarion Hold
 
 step The inn at Cenarion Hold
   when skill Cooking 285
-  accept 8307
+  when !onquest 8307
+  when !turnedin 8307
+  talk 15174
+  accept 8307 optional -- The cookbook is at the same camp as the Twilight Keeper.
 
 step Northern desert patrol
   along until patrol
@@ -165,7 +168,7 @@ step The cookbook at Twilight Base Camp
   when skill Cooking 285
   when onquest 8307
   turnin 8307 object 180503
-  accept 8313 object 180503
+  accept 8313 object 180503 optional -- Take the torn page before leaving the cookbook.
 
 step From the Twilight Post to the Twilight Outpost
   collect 20394 quest 8279.1

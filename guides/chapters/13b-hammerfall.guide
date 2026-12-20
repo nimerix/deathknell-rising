@@ -4,11 +4,12 @@ levels 33-35
 zone Orgrimmar
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 6
+version 7
 next deathknell-rising/horde/undead-solo/gromgol
 
 step The Undercity zeppelin
   zone Durotar
+  keep boarding Take the zeppelin bound for the Undercity.
   note "Take the zeppelin bound for the Undercity."
   goto 50.82,13.54 "Undercity zeppelin" r 25
 
@@ -261,6 +262,7 @@ step Training in the Undercity
 
 step The zeppelin tower
   zone Tirisfal Glades
+  keep boarding Take the zeppelin bound for Grom'gol.
   note "Take the zeppelin bound for Grom'gol."
   goto 61.78,59.18 "Grom'gol zeppelin" r 25
 

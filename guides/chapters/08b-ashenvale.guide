@@ -1,7 +1,7 @@
 guide deathknell-rising/horde/undead-solo/ashenvale
 title Stonetalon Peak and the Ashenvale outposts
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 7
+version 8
 faction Horde
 levels 23-26
 zone Stonetalon Mountains
@@ -111,11 +111,12 @@ step The bear’s paw
 
 step Va'xug's eye
   turnin 98251
-  accept 98252
+  accept 98252 optional -- Take the eye if you want to lead it to the road.
 
 step Lead the eye to the road
+  when onquest 98252
   complete 98252 @39.0,58.0 live -- Lead the eye northwest until you reach the main road.
-  turnin 98252 -- Speak to the eye beside you.
+  turnin 98252 @39.0,58.0 live -- Speak to the eye beside you.
 
 step The Zoram Strand
   tip Take the road around Astranaar and stay clear of its Alliance guards.
@@ -416,6 +417,7 @@ step Back to Orgrimmar
 
 step The Undercity zeppelin
   zone Durotar
+  keep boarding Take the zeppelin bound for the Undercity.
   note "Take the zeppelin bound for the Undercity."
   goto 50.82,13.54 "Undercity zeppelin" r 25
 

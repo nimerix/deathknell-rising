@@ -1,7 +1,7 @@
 guide deathknell-rising/horde/undead-solo/the-bulwark
 title The Fallen Hero, the Bulwark and the four plague cauldrons
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 5
+version 6
 faction Horde
 levels 57-59
 zone Winterspring
@@ -18,6 +18,7 @@ step Warcaller Gorlach
 
 step The Undercity zeppelin
   zone Durotar
+  keep boarding Take the Undercity zeppelin outside Orgrimmar's front gate.
   note "Take the Undercity zeppelin outside Orgrimmar's front gate."
   tip After landing in Tirisfal, take the east road from the zeppelin tower to the Bulwark.
   goto 50.82,13.54 "Undercity zeppelin" r 25

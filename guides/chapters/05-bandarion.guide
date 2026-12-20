@@ -1,7 +1,7 @@
 guide deathknell-rising/horde/undead-solo/bandarion
 title Bandarion Keep and Shadowvale
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 6
+version 7
 faction Horde
 race Undead
 levels 11-13
@@ -102,6 +102,7 @@ step Carolai Anise in Brill
 step Into the Undercity
   zone Undercity
   enter "Undercity"
+  keep door The elevators below the Ruins of Lordaeron lead down to the city.
   note "The elevators below the Ruins of Lordaeron lead down to the city."
 
 step Glix Xizzix

@@ -4,7 +4,7 @@ levels 35-41
 zone Stranglethorn Vale
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 7
+version 8
 next deathknell-rising/horde/undead-solo/stonard
 
 step Raptors north of Grom'gol
@@ -49,6 +49,7 @@ step Kebok if the shards brought you to level 37
   accept 209 only Horde
 
 step The Ratchet boat
+  keep boarding Board the ship for Ratchet.
   note "Board the ship for Ratchet."
   goto 25.67,73.08 "Boat to Ratchet" era r 25
 
@@ -87,6 +88,7 @@ step Gadgetzan
   accept 95144
 
 step Steamwheedle Port
+  keep boarding Board the boat for Powderfuse Port.
   note "Board the boat for Powderfuse Port."
   goto 68.58,22.99 "Powderfuse Port boat" r 25
 

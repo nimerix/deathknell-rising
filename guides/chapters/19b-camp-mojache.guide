@@ -1,7 +1,7 @@
 guide deathknell-rising/horde/undead-solo/camp-mojache
 title Camp Mojache, the Woodpaw camps and the Forgotten Coast
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 5
+version 6
 faction Horde
 levels 42-47
 zone Thousand Needles
@@ -55,6 +55,7 @@ step Western pylon
 step The eastern pylon at Bristleback Retreat
   when onquest 92914
   when !complete 92914
+  keep phasing Approaching the eastern pylon gives credit for Strange Pylons.
   note "Approaching the eastern pylon gives credit for Strange Pylons."
   goto 73.01,23.64 "Eastern pylon" live r 15
   tip Check that both the western and eastern pylons count before heading south to the temple.

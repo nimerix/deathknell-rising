@@ -4,7 +4,7 @@ levels 48-51
 zone Undercity
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 6
+version 7
 next deathknell-rising/horde/undead-solo/emerald-sanctuary
 
 step The wyvern to Stonard
@@ -199,6 +199,7 @@ step The outhouse
 
 step The southern rim
   when level<50
+  keep safety Stay above the Slag Pit on the road to Blackrock Mountain.
   note "Stay above the Slag Pit on the road to Blackrock Mountain."
   goto 36.55,61.46 "Heavy war golems on the southern rim"
 
@@ -249,6 +250,7 @@ step Return to the Undercity
 
 step The zeppelin tower
   zone Tirisfal Glades
+  keep boarding Take the Orgrimmar zeppelin.
   note "Take the Orgrimmar zeppelin."
   goto 60.74,58.87 "Orgrimmar zeppelin" r 25
 

@@ -4,7 +4,7 @@ levels 32-34
 zone Desolace
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 5
+version 6
 next deathknell-rising/horde/undead-solo/hammerfall
 
 step Azore Aldamort's tower
@@ -237,6 +237,7 @@ step Wharfmaster Dizzywig at the docks
   accept 1112
 
 step The Booty Bay boat
+  keep boarding Board the ship for Booty Bay.
   note "Board the ship for Booty Bay."
   goto 63.80,38.75 "Booty Bay boat" era r 25
 
@@ -271,6 +272,7 @@ step Hearth from Drizzlik's shop to Ratchet
 
 step The Ratchet boat
   when zone "Stranglethorn Vale"
+  keep boarding Take the ship back if you are still in Booty Bay.
   note "Take the ship back if you are still in Booty Bay."
   goto 25.67,73.08 "Boat to Ratchet" era r 25
 

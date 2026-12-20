@@ -4,7 +4,7 @@ levels 40-43
 zone Stranglethorn Vale
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 6
+version 7
 next deathknell-rising/horde/undead-solo/brackenwall
 
 step Nimboya and Mok'thardin in Grom'gol
@@ -191,7 +191,7 @@ step Hearth back from the ruins
   when onquest 621
   when bound "Booty Bay"
   when has 6948
-  use 6948 optional
+  use 6948 anywhere optional
   enter "Booty Bay"
   tip Use your Hearthstone or skip this step to walk.
 

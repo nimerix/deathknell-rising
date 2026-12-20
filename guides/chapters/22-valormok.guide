@@ -4,7 +4,7 @@ levels 50-51
 zone Ashenvale
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 6
+version 7
 next deathknell-rising/horde/undead-solo/ungoro-crater
 
 step Loh'atu at the Azshara border
@@ -66,9 +66,9 @@ step Ekkal beside the road
 
 step Legashi on the way to Kim'jael and the officers
   along until ridge
-  kill 6200 x5 quest 86746.1 @57.69,21.60 era
-  kill 6201 x5 quest 86746.2 @57.68,21.15 era
-  kill 6202 x5 quest 86746.3 @57.71,21.00 era
+  kill 6200 x5 quest 86746.1
+  kill 6201 x5 quest 86746.2
+  kill 6202 x5 quest 86746.3
 
 step Kim'jael's camp
   accept 3601
@@ -108,9 +108,9 @@ step The last arcanists
 
 step Legashi on the way back to the tome
   label ridge
-  kill 6202 x5 quest 86746.3 @57.71,21.00 era
-  kill 6200 x5 quest 86746.1 @57.69,21.60 era
-  kill 6201 x5 quest 86746.2 @57.68,21.15 era
+  kill 6202 x5 quest 86746.3
+  kill 6200 x5 quest 86746.1
+  kill 6201 x5 quest 86746.2
   turnin 91497
   accept 91538
   tip This delivery skips the fight with Magus Rimtori and her guards.
