@@ -1,10 +1,10 @@
 guide deathknell-rising/horde/undead-solo/sepulcher
 title The Sepulcher and northern Silverpine
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 4
+version 5
 faction Horde
 race Undead
-levels 12-17
+levels 12-14
 zone Silverpine Forest
 next deathknell-rising/horde/undead-solo/ambermill
 
@@ -109,7 +109,6 @@ step The Sepulcher once more
   turnin 422
   accept 423
   turnin 439
-  accept 443
 
 step Apothecary Renferrel
   turnin 91920
@@ -123,10 +122,6 @@ step Dalar Dawnweaver
   turnin 423
   accept 424
 
-step Level 14 before the lake shore
-  when level<14
-  level 14 grind 1782
-
 step Quinn and Rane at the Ivar Patch
   turnin 91921
   accept 425
@@ -134,25 +129,6 @@ step Quinn and Rane at the Ivar Patch
 step Ivar the Foul
   collect 3621 quest 425.1
   turnin 425
-
-step Rot Hide gnolls at Fenris Isle shore
-  collect 3236 x8 quest 443.1 npc 1939
-  collect 3317 x1 optional
-  tip Stick to isolated brutes and plague weavers. Continue if the head does not drop.
-
-step A talking head
-  when has 3317
-  accept 460 item 3317
-
-step The shallow grave
-  when onquest 460
-  turnin 460
-  accept 461
-
-step The dusty shelf
-  when onquest 461
-  turnin 461
-  accept 491
 
 step Grimson the Pale on the lake shore
   collect 3634 quest 424.1
@@ -163,99 +139,3 @@ step Return from the lake
 
 step Dalar Dawnweaver
   turnin 424
-
-step Apothecary Renferrel
-  turnin 443
-  accept 444
-
-step Deathguard Podrig
-  accept 6321
-
-step Karos Razok's supplies
-  turnin 6321
-  accept 6323
-
-step Fly to the Undercity
-  fly "Undercity"
-
-step Gordon Wendham
-  zone Undercity
-  turnin 6323
-  accept 6322
-
-step Michael Garrett
-  zone Undercity
-  turnin 6322
-  accept 6324
-
-step Bethor Iceshard
-  zone Undercity
-  turnin 444
-  accept 446
-
-step Bethor's wand
-  zone Undercity
-  when onquest 491
-  turnin 491
-
-step Mennet Carkad
-  only Rogue
-  zone Undercity
-  turnin 1886
-  accept 1898
-
-step Alessandro Luca to Doctor Martin Felben
-  zone Undercity
-  accept 97891
-  talk 11044 quest 97891
-  turnin 97891
-  tip The potion is timed. Go straight to Doctor Martin Felben, then turn in the samples.
-
-step Apothecary Zinge and Master Apothecary Faranell
-  zone Undercity
-  turnin 1359
-  turnin 447
-
-step Andron Gant
-  only Rogue
-  zone Undercity
-  turnin 1898
-  accept 1899
-
-step Andron's ledger
-  only Rogue
-  zone Undercity
-  collect 7294 quest 1899.1
-
-step Mennet Carkad
-  only Rogue
-  zone Undercity
-  turnin 1899
-  accept 1978
-
-step Varimathras
-  only Rogue
-  zone Undercity
-  turnin 1978
-
-step Undercity trainers
-  zone Undercity
-  train class optional
-
-step Michael Garrett
-  zone Undercity
-  goto 63.1,48.3 "Michael Garrett, the bat handler"
-
-step Back to the Sepulcher
-  fly "The Sepulcher"
-
-step Deathguard Podrig
-  zone Silverpine Forest
-  turnin 6324
-
-step Apothecary Renferrel
-  turnin 446
-  accept 448
-
-step High Executor Hadrec
-  turnin 448

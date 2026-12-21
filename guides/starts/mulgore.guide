@@ -1,7 +1,7 @@
 guide deathknell-rising/horde/solo-starts/mulgore
 title Camp Narache, Bloodhoof Village and Thunder Bluff
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 8
+version 9
 faction Horde
 race Tauren
 levels 1-12
@@ -197,17 +197,30 @@ step The wrecked caravan on the east road
   accept 751
   turnin 751
   accept 764
+
+step Fizsprocket if you reached 10 on the way to the mine
+  when level>=10
   accept 765
 
 step Venture Co. mine
   kill 2978 x14 quest 764.1
   kill 2979 x6 quest 764.2
+  tip Stay near the entrance unless you have the order for Fizsprocket.
+
+step The papers inside the mine
+  when onquest 765
   collect 4819 quest 765.1
-  tip The outer workers count. Work toward Fizsprocket in short pulls.
 
 step Morin Cloudstalker
   turnin 764
+
+step The papers for Morin
+  when complete 765
   turnin 765
+
+step Hearth from the east road
+  when !cooldown item 6948
+  hearth "Bloodhoof Village"
 
 step Mull and Ruul
   turnin 759
@@ -217,10 +230,6 @@ step Mull and Ruul
 step Wildmane Water Well
   use 5416 @42.70,24.98 live
   complete 760 @42.70,24.98 live
-
-step Return from Wildmane Water Well
-  when !cooldown item 6948
-  hearth "Bloodhoof Village"
 
 step Back in Bloodhoof Village
   turnin 760
@@ -310,17 +319,17 @@ step Lunaclaw in the eastern foothills
   use 15710 @42.0,60.9 map 1413
   talk 12144 quest 6002.1 -- Defeat Lunaclaw, then speak with the spirit.
 
-step Bear Form from Turak
-  only Druid
-  zone Thunder Bluff
-  goto 35.69,63.08 "Thunder Bluff lift landing"
-  turnin 6002
-
 step Arra’chea at Red Rocks
   zone Mulgore
   goto 37.59,33.03 "Below the Thunder Bluff lifts"
   collect 4841 quest 776.1 npc 3058
   tip Arra’chea roams Red Rocks. Wait for it to move away from the harpies.
+
+step Bear Form from Turak
+  only Druid
+  zone Thunder Bluff
+  goto 35.69,63.08 "Thunder Bluff lift landing"
+  turnin 6002
 
 step Cairne Bloodhoof
   zone Thunder Bluff

@@ -1,20 +1,22 @@
 guide deathknell-rising/horde/undead-solo/ambermill
-title Ambermill and southern Silverpine
+title Ambermill, the Undercity and the zeppelin
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 4
+version 5
 faction Horde
 race Undead
-levels 14-21
+levels 13-16
 zone Silverpine Forest
-next deathknell-rising/horde/undead-solo/barrens
+next deathknell-rising/horde/solo-starts/northern-barrens
 
 step The Dalaran crate on the south road
   turnin 477
   accept 478
 
-step Dalaran apprentices near the crate
-  when level<16
-  level 16 grind 1867
+step Apprentices by the crate
+  zone Silverpine Forest
+  when level<14
+  level 14 grind 1867
+  tip Stay by the road for the last pulls. The guards deeper in Ambermill are higher level.
 
 step Back at the Sepulcher
   turnin 478
@@ -27,65 +29,108 @@ step Dalar Dawnweaver
 step Shadow Priest Allister
   turnin 482
   accept 479
-  accept 95981
-  accept 516
-  tip On the way to Ambermill, loot the protectors along the road and the mages in the camps for pendants.
+  tip Stay on the north side of Ambermill. Leave the tower and Beren’s Peril out of this run.
 
 step Dalaran pendants on the approach to Ambermill
   along until pendants
   collect 3354 x8 quest 479.1 npc 1912 @54.85,54.40 era
 
-step Dalaran mages below Ambermill
-  when level<17
-  level 17 grind 1914
-
 step The last pendants before the south road
   label pendants
   collect 3354 x8 quest 479.1 npc 1914 @58.95,62.40 era
 
-step Watchers south of Ambermill
-  kill 1888 x8 quest 95981.1 @60.44,74.81 era
-  tip Follow the road south toward Beren's Peril. Save the tower for Allister's next assignment.
-
-step Watchers along the southern road
-  when level<17.5
-  level 17.5 grind 1888
-
-step Wizards on the way to Beren's Peril
-  kill 1889 x8 quest 95981.2 @63.00,72.74 era
-
-step Dalaran wizards on the southern road
-  when level<19
-  level 19 grind 1889
-
-step Ravenclaw gnolls at Beren’s Peril
-  kill 1974 x6 quest 516.1
-  kill 1973 x6 quest 516.2
-
-step Return from Beren’s Peril
+step Hearth after the last pendant
   when bound "The Sepulcher"
   when !cooldown item 6948
   hearth "The Sepulcher"
 
 step Shadow Priest Allister
   turnin 479
-  turnin 95981
-  turnin 516
-  accept 480
 
-step Archmage Ataeric in Ambermill
-  collect 3515 quest 480.1
-  tip Ataeric is level 22. Clear the wizards around his tower before pulling him.
+step Deathguard Podrig
+  accept 6321
 
-step Return from the tower
-  when bound "The Sepulcher"
-  when !cooldown item 6948
-  hearth "The Sepulcher"
+step Karos Razok's supplies
+  turnin 6321
+  accept 6323
 
-step Shadow Priest Allister
-  turnin 480
+step Fly to the Undercity
+  fly "Undercity"
 
-step Renferrel before leaving the Sepulcher
-  when level>=19
-  accept 493
-  tip Keep this for Apothecary Lydon after the Barrens and Ashenvale.
+step Gordon Wendham
+  zone Undercity
+  turnin 6323
+  accept 6322
+
+step Michael Garrett
+  zone Undercity
+  turnin 6322
+  accept 6324
+
+step Mennet Carkad
+  only Rogue
+  zone Undercity
+  turnin 1886
+  accept 1898
+
+step Alessandro Luca to Doctor Martin Felben
+  zone Undercity
+  accept 97891
+  talk 11044 quest 97891
+  turnin 97891
+  tip The potion is timed. Go straight to Doctor Martin Felben, then turn in the samples.
+
+step Apothecary Zinge and Master Apothecary Faranell
+  zone Undercity
+  turnin 1359
+  turnin 447
+
+step Andron Gant
+  only Rogue
+  zone Undercity
+  turnin 1898
+  accept 1899
+
+step Andron's ledger
+  only Rogue
+  zone Undercity
+  collect 7294 quest 1899.1
+
+step Mennet Carkad
+  only Rogue
+  zone Undercity
+  turnin 1899
+  accept 1978
+
+step Varimathras
+  only Rogue
+  zone Undercity
+  turnin 1978
+
+step Undercity trainers
+  zone Undercity
+  train class optional
+
+step The zeppelin tower
+  only Undead
+  zone Tirisfal Glades
+  keep boarding Take the zeppelin bound for Orgrimmar.
+  note "Take the zeppelin bound for Orgrimmar."
+  goto 60.74,58.87 "Orgrimmar zeppelin" r 25
+
+step Across the sea to Durotar
+  only Undead
+  zone Durotar
+  goto 50.82,13.54 "Disembark below Orgrimmar"
+  enter "Durotar"
+
+step Doras on the Orgrimmar tower
+  only Undead
+  zone Orgrimmar
+  getfp "Orgrimmar"
+  tip Leave Orgrimmar by the main gate and follow the road south and west over the river to the Crossroads.
+
+step South through Durotar
+  only Undead
+  zone The Barrens
+  enter "The Barrens"

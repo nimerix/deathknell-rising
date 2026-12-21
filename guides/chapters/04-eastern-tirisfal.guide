@@ -1,7 +1,7 @@
 guide deathknell-rising/horde/undead-solo/eastern-tirisfal
 title The Undercity and eastern Tirisfal
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 7
+version 8
 faction Horde
 race Undead
 levels 10-12
@@ -16,16 +16,19 @@ step Shari Stilwell
   accept 91282
 
 step Into the Undercity
+  only Mage,Warlock,Priest,Rogue
   zone Undercity
   enter "Undercity"
   keep door The elevators below the Ruins of Lordaeron lead down to the city.
   note "The elevators below the Ruins of Lordaeron lead down to the city."
 
 step Michael Garrett
+  only Mage,Warlock,Priest,Rogue
   zone Undercity
   getfp "Undercity"
 
 step Undercity class trainers
+  only Mage,Warlock,Priest,Rogue
   zone Undercity
   train class
   turnin 1881 only Mage
@@ -42,23 +45,15 @@ step Aelthalyste
   turnin 5658
 
 step Out of the Undercity
+  only Mage,Warlock,Priest,Rogue
   zone Tirisfal Glades
   enter "Tirisfal Glades"
 
-step Scarlet Zealots around Perrine's camp
-  along until easternroad
-  kill 1537 x3 quest 370.2
-
-step Captain Perrine's camp
-  zone Tirisfal Glades
-  tip From the Undercity, take an elevator up to the Ruins of Lordaeron.
-  kill 1662 quest 370.1
-  kill 1536 x3 quest 370.3
-  note "Keep up to ten Linen Cloth for Redemption from these camps and Balnir Farmstead." only Paladin
-  collect 6285 quest 1473.1 only Warlock
-  collect 2875 x10 quest 374.1 optional
-  note "Egalin's Grimoire lies in Perrine's chest." only Warlock
-  tip Loot the missionaries and zealots for rings on the way to Perrine. Finish any missing rings on the eastern road.
+step Egalin’s Grimoire at Perrine’s camp
+  only Warlock
+  when onquest 1473
+  collect 6285 quest 1473.1
+  tip Open the chest at Perrine’s camp on the way out of the Undercity.
 
 step Duskbat pelts on the eastern road
   when onquest 375
@@ -94,7 +89,6 @@ step The Cult of the Damned camp
 
 step Zealots and bats along the eastern road
   label easternroad
-  kill 1537 x3 quest 370.2
   collect 2875 x10 quest 374.1
 
 step Pelts from the duskbats
@@ -113,6 +107,12 @@ step Balnir Farmstead
   collect 286204 x5 quest 99142.1
   collect 7227 quest 1882.1 only Mage
 
+step Friars outside the captain’s camp
+  when onquest 371
+  kill 1538 x5 quest 371.2
+  kill 1664 quest 371.1
+  tip Clear the friars before pulling Vachon.
+
 step Night web spiders in the east
   collect 2872 x4 quest 369.1
 
@@ -130,7 +130,10 @@ step Shelene Rhobart on the way back to Brill
 
 step Brill hand-ins
   turnin 374
-  turnin 370
+
+step Report to Zygand before leaving Brill
+  when complete 371
+  turnin 371
 
 step Apothecary Johaan and Carolai Anise
   turnin 369

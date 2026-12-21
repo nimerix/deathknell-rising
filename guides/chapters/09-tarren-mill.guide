@@ -1,7 +1,7 @@
 guide deathknell-rising/horde/undead-solo/tarren-mill
 title Tarren Mill and the Battle of Hillsbrad
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 5
+version 6
 faction Horde
 levels 24-30
 zone Hillsbrad Foothills
@@ -32,6 +32,11 @@ step Learn the Sepulcher flight path
   enter "Silverpine Forest"
   getfp "The Sepulcher"
 
+step Deathguard Podrig
+  when onquest 6324
+  zone Silverpine Forest
+  turnin 6324
+
 step Apothecary Renferrel if you still need the delivery
   zone Silverpine Forest
   when !onquest 493
@@ -60,7 +65,10 @@ step Tarren Mill well
   tip Keep it for Brine when the route returns to the Barrens.
 
 step Apothecary Lydon
+  when onquest 493
   turnin 493
+
+step The first elixir order
   accept 496
 
 step Serge Hinott's cure
@@ -177,9 +185,11 @@ step Finish the skulls outside the smithy
   label skulls
   collect 3692 x30 quest 546.1 npc 2268 @32.20,42.93 era
 
-step Footmen outside Hillsbrad
-  when level<28
-  level 28 grind 2268
+step The last footmen on the way out
+  zone Hillsbrad Foothills
+  when level<27.7
+  level 27.7 grind 2268
+  tip Keep the last part of the level for the Tarren Mill reports. Skip the town hall until you reach 28.
 
 step Hearth to Tarren Mill
   when !cooldown item 6948
@@ -201,6 +211,12 @@ step Deathguard Samsa and Apothecary Lydon
 step Umpi
   turnin 499
 
+step The approach to the town hall
+  zone Hillsbrad Foothills
+  when level<28
+  level 28 grind 2268
+  tip Finish the level on footmen before entering the town hall. Pull the councilmen away from Burnside.
+
 step The town hall in Hillsbrad
   kill 2449 quest 567.2
   kill 2387 x5 quest 532.2
@@ -220,9 +236,17 @@ step The Azurelode Mine
   kill 2305 quest 539.1
   tip Clear the miners around Foreman Bonds before pulling him.
 
-step Miners near the entrance
+step The beach below Azurelode
+  zone Hillsbrad Foothills
   when level<29
-  level 29 grind 2269
+  level 29 grind 2374
+  tip Drop down to the sand and work east through the western huts. Pull single muckdwellers away from the water.
+
+step Coastrunners along the same beach
+  zone Hillsbrad Foothills
+  when level<29.32
+  level 29.32 grind 2375
+  tip Clear a stretch of beach toward the mine. Stay well west of Southshore. Save the last part of the level for the rod.
 
 step Return from the mine
   when !cooldown item 6948
@@ -231,6 +255,12 @@ step Return from the mine
 step Back to Tarren Mill
   turnin 539
   turnin 567
+
+step A shortfall on the road into town
+  zone Hillsbrad Foothills
+  when level<29
+  level 29 grind 2385
+  tip If a report was missed, take lone mountain lions south of town before picking up the rod.
 
 step Krusk on the way to Novice Thaivand
   skipto rod when level<30
@@ -241,13 +271,24 @@ step Novice Thaivand
   label rod
   accept 552
 
-step Helcular's Rod
+step The rod while clearing the cave mouth
+  when onquest 552
+  along until leave-cave
   collect 3708 quest 552.1 npc 2248 @42.06,33.18 era
-  tip Pull Cave Yetis one at a time near the entrance.
+  tip Stop at 30 even if the rod never drops.
 
-step Cave yetis until level 30
+step Cave Yetis near the entrance
+  zone Hillsbrad Foothills
+  when level<29.95
+  level 29.95 grind 2248
+  tip Pull the closest level 30 yetis. Keep clear of the ferocious ones and spend the last few pulls checking for the rod.
+
+step Leave the cave at 30
+  label leave-cave
+  zone Hillsbrad Foothills
   when level<30
   level 30 grind 2248
+  tip No rod yet? Stop at 30 and head straight back to Tarren Mill.
 
 step The Syndicate on the way back to Tarren Mill
   when onquest 533
@@ -261,5 +302,11 @@ step Krusk's report
   turnin 533
 
 step Return to Novice Thaivand
+  when complete 552
   label thaivand
   turnin 552
+
+step Drop the search if the rod never fell
+  when onquest 552
+  when !complete 552
+  abandon 552

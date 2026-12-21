@@ -1,39 +1,11 @@
 guide deathknell-rising/horde/undead-solo/barrens
-title The Barrens and Sun Rock Retreat
+title Northwatch, Camp Taurajo and the Charred Vale
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 8
+version 9
 faction Horde
-levels 18-24
-zone Silverpine Forest
+levels 19-24
+zone The Barrens
 next deathknell-rising/horde/undead-solo/ashenvale
-
-step Fly to the Undercity
-  only Undead
-  fly "Undercity"
-
-step The zeppelin tower
-  only Undead
-  zone Tirisfal Glades
-  keep boarding Take the zeppelin bound for Orgrimmar.
-  note "Take the zeppelin bound for Orgrimmar."
-  goto 60.74,58.87 "Orgrimmar zeppelin" r 25
-
-step Across the sea to Durotar
-  only Undead
-  zone Durotar
-  goto 50.82,13.54 "Disembark below Orgrimmar"
-  enter "Durotar"
-
-step Doras on the Orgrimmar tower
-  only Undead
-  zone Orgrimmar
-  getfp "Orgrimmar"
-  tip Leave Orgrimmar by the main gate and follow the road south and west over the river to the Crossroads.
-
-step South through Durotar
-  only Undead
-  zone The Barrens
-  enter "The Barrens"
 
 step The Crossroads
   zone The Barrens
@@ -90,6 +62,16 @@ step Gazlowe
   when !turnedin 890
   turnin 887 only Horde
   accept 890 only Horde
+
+step Reports from Windshear Crag
+  when complete 1069
+  zone The Barrens
+  turnin 1069
+
+step The message from Ziz
+  when onquest 1094
+  turnin 1094
+  accept 1095
 
 step Wharfmaster Dizzywig
   when !turnedin 892
@@ -209,6 +191,12 @@ step Mankrik
 step Razormane raiders south of the Crossroads
   collect 277277 x4 quest 95774.1
 
+step The snapjaws at the oasis
+  when onquest 880
+  zone The Barrens
+  collect 5098 x8 quest 880.1 npc 3461
+  tip Take the snapjaws on the way south. Return the shells with Mankrik’s tusks.
+
 step Camp Taurajo
   getfp "Camp Taurajo"
 
@@ -243,127 +231,43 @@ step Mangletooth
   turnin 5052
   accept 879
 
+step Bristlebacks on the south side of camp
+  zone The Barrens
+  when level<20
+  level 20 grind 3261
+  tip Leave the thornweavers at 20. Work south toward the silithid mounds.
+
 step Silithid mounds on the way south
   use 5059 quest 868.1 @44.94,69.40 era
   collect 5058 x12 quest 868.1
 
-step Sulhasa at the Bael Modan road
-  accept 98093 @47.93,77.62 map 1413 era
+step The edge of the silithid field
+  zone The Barrens
+  when level<20.76
+  level 20.76 grind 3250
+  tip Take single creepers near the mounds. Leave the hive when the four Crossroads reports will finish the level.
 
-step Stalkers on the way to Gann
-  along until sulhasa
-  kill 4128 x7 quest 98093.1
-
-step Stormhides by the road
-  along until sulhasa
-  kill 3238 x7 quest 98093.2
-
-step Gann Stonespire
-  accept 843
-
-step Brine above the watering hole
-  only Shaman
-  when onquest 1530
-  turnin 1530
-  accept 1535
-
-step The brown waterskin
-  only Shaman
-  when onquest 1535
-  use 7766 quest 1535.1 @44.28,76.75 era -- Fill the skin at the watering hole below Brine.
-  turnin 1535
-  accept 1536
-  tip Keep the red skin for Tarren Mill.
-
-step Finish Sulhasa’s hunt on the way back
-  label sulhasa
-  kill 4128 x7 quest 98093.1
-  kill 3238 x7 quest 98093.2
-
-step Sulhasa
-  turnin 98093 @47.93,77.62 map 1413 era
-
-step Pathfinders and Kuz at Blackthorn Ridge
-  along until kuz
-  collect 5093 quest 893.1 npc 3456
-  collect 5074 quest 879.1
-
-step Pathfinders at the edge of the camp
-  when level<21
-  level 21 grind 3456
-
-step Kuz and the pathfinders on the way to Nak
-  label kuz
-  collect 5074 quest 879.1
-  collect 5093 quest 893.1 npc 3456
-  level 22 grind 3457
-  tip Loot the pathfinders while clearing a path to Kuz, then hunt stalkers toward Nak.
-
-step Seers on the way through the camps
-  along until razormane
-  collect 5092 quest 893.2 npc 3458
-
-step Nak in the southern camp
-  collect 5073 quest 879.2
-
-step Seers and warfrenzies on the way to Lok Orcbane
-  label razormane
-  collect 5092 quest 893.2 npc 3458
-  collect 5094 quest 893.3 npc 3459
-
-step Lok Orcbane at the western camp
-  collect 5072 quest 879.3
-  tip Lok is level 25. Clear the nearby quilboar before pulling him.
-
-step The Bael Modan dig
-  kill 3374 x15 quest 843.1
-  kill 3375 x5 quest 843.2
-
-step Excavators on the rim of the dig
-  when level<23
-  level 23 grind 3374
-
-step Prospector Khazgorm
-  collect 5006 quest 843.3
-  tip Khazgorm is level 26. Clear the excavators around him first.
-
-step Gann Stonespire
-  turnin 843
-  accept 846
-
-step Level 23 before entering the fort
-  when level<23
-  level 23 grind 3376
-
-step Supplies from the Bael'dun soldiers
-  collect 5017 x6 quest 846.1 npc 3376
-  collect 5018 x6 quest 846.2 npc 3376
-  collect 5019 x6 quest 846.3 npc 3376
-  tip Soldiers and riflemen at the edge of the fort drop all three supplies.
-
-step Gann's explosives
-  turnin 846
-  accept 849
-
-step The flying machine at the dig
-  interact 3644 quest 849.1 -- Destroy the machine with Gann's explosive stick.
-
-step Gann Stonespire
-  turnin 849
-
-step Camp Taurajo
-  turnin 879
-  accept 906
-  turnin 893
+step The Crossroads hearth from the mounds
+  when bound "The Crossroads"
+  when has 6948
+  when !cooldown item 6948
+  zone The Barrens
+  hearth "The Crossroads"
 
 step Fly to the Crossroads
+  when !subzone "The Crossroads"
+  zone The Barrens
+  goto 44.46,59.10 "Camp Taurajo wind rider" era
   fly "Crossroads"
 
 step Crossroads hand-ins
   turnin 868
-  turnin 906
   turnin 899
   turnin 95774
+
+step The snapjaw shells for Tonga
+  when complete 880
+  turnin 880
 
 step The succubus quest
   only Warlock
@@ -410,6 +314,15 @@ step The pass to Stonetalon
   zone Stonetalon Mountains
   enter "Stonetalon Mountains"
 
+step Seereth at the pass
+  zone Stonetalon Mountains
+  when turnedin 1062
+  accept 1068
+
+step Deliver the letter before leaving Malaka’jin
+  when onquest 1060
+  turnin 1060
+
 step Witch Doctor Jin'Zil in Malaka'jin
   tip Follow the road west from the Crossroads. Just past the border, take the faint trail south to Malaka'jin.
   accept 1058
@@ -420,6 +333,47 @@ step Ken'zigla at Malaka'jin
   zone Stonetalon Mountains
   turnin 1510
   accept 1511
+
+step The reply for Ziz on the way north
+  when onquest 1095
+  turnin 1095
+
+step The mill south of the mine
+  zone Stonetalon Mountains
+  when level<21
+  level 21 grind 214129
+  tip Use the smaller shredders. Leave the two named machines until 21.
+
+step Piznik inside the mine
+  when level>=21
+  accept 1090
+  tip Leave this stop if another player has started the defense.
+
+step Guard the miner
+  when onquest 1090
+  talk 4276 quest 1090.1
+  tip Stay close until the ore is ready. If Piznik dies, continue to the machines.
+
+step Piznik’s ore for Ziz
+  when complete 1090
+  turnin 1090
+  accept 1092
+
+step Both machines by the mill
+  when onquest 1068
+  kill 4073 quest 1068.1
+  kill 4074 quest 1068.2
+  tip Clear the operators around each machine before pulling it. Move on if the machines are gone.
+
+step The ore on the road to Sun Rock
+  when onquest 1092
+  turnin 1092
+
+step From the mill toward the wyvern nests
+  zone Stonetalon Mountains
+  when level<22
+  level 22 grind 4012
+  tip Take isolated wyverns as you move west. Stop at 22 rather than chasing the packs above the road.
 
 step The south side of Sun Rock Retreat
   accept 6393
@@ -437,16 +391,61 @@ step Tammra Windfield
   turnin 6301
   accept 6381
 
-step Bloodfury harpies and fire elementals
+step The road from Sun Rock Retreat
+  accept 6562
+  accept 1087
+
+step Ingredients on the climb to Stonetalon Peak
+  when onquest 1058
+  along until peak
+  collect 5582 x5 quest 1058.1 npc 4020
+  collect 5585 x30 quest 1058.3 npc 4018
+
+step Coursers below Stonetalon Peak
+  zone Stonetalon Mountains
+  when level<23
+  level 23 grind 4018
+  tip Use the lower trails while you gather eyes. Stay away from the grove until 23.
+
+step The grove below Stonetalon Peak
+  kill 4057 x4 quest 1087.1
+  kill 4053 x4 quest 1087.2
+  kill 4051 x4 quest 1087.3
+  tip Work the grove below the Alliance settlement.
+
+step The witch doctor's ingredients
+  label peak
+  when onquest 1058
+  zone Stonetalon Mountains
+  collect 5582 x5 quest 1058.1 npc 4020
+  collect 5584 x5 quest 1058.2 npc 4067
+  collect 5585 x30 quest 1058.3 npc 4018
+  collect 5583 quest 1058.4 npc 4016
+  tip Hunt coursers on the approach, then take the northwestern woods for the twilight runners.
+
+step Braelyn Firehand
+  turnin 1087
+
+step The north side of the Charred Vale
+  zone Stonetalon Mountains
   kill 4022 x7 quest 6282.1
   kill 4025 x7 quest 6282.2
+  collect 16312 x10 quest 6393.1 npc 4036
+  tip Loot the harpies for sunstones. Stay near the entrance and leave the slayers for 24.
+
+step The northern roosts before the ridge
+  zone Stonetalon Mountains
+  when level<24
+  level 24 grind 4022
+  tip Use the harpies by the north entrance while collecting sunstones. Skip the high elementals to the south.
+
+step Bloodfury harpies and fire elementals
   kill 4024 x7 quest 6282.3
   kill 4023 x7 quest 6282.4
   collect 277936 x15 quest 86576.1
   use 16208 quest 6381.1 @36.06,67.96 era
   interact 177929 quest 6381.1
-  collect 16312 x10 quest 6393.1
-  tip The dirt mounds lie among the harpy roosts; the elementals burn along the same ridges.
+  tip Finish the roosts, then use the pouch at the mound. Leave by the north trail.
 
 step Sun Rock hand-ins
   turnin 6381

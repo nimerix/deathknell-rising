@@ -1,15 +1,16 @@
 guide deathknell-rising/horde/solo-starts/windshapers
 title Valanaar, the Windshapers and the skycutter
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 7
+version 8
 faction Horde
 race Skyborne
-levels 8-13
+levels 7-13
 zone Zephras Isle
 next deathknell-rising/horde/solo-starts/northern-barrens
 
 # The level floor applies only to hunters already at 10 in the village.
 # Other hunters can start the taming lessons directly in Valanaar.
+
 step Elayaa's referral before leaving Shen'dar
   only Hunter
   when subzone "Shen'dar Village"
@@ -24,6 +25,10 @@ step Valennia and Talaanis in Valanaar
   sethome "Valanaar"
   train class optional
 
+step Valennia’s request before the ridge
+  when turnedin 93948
+  accept 93949
+
 step Quel’ana Quickgale
   only Hunter
   when onquest 94007
@@ -32,6 +37,10 @@ step Quel’ana Quickgale
 step Ayessa Dawnsinger
   turnin 92700
   accept 93735
+
+step Skyhopper on the way to Riaani
+  when onquest 93949
+  kill 251727 quest 93949.1
 
 step Riaani Nightwind
   turnin 93735
@@ -48,9 +57,19 @@ step Riaani Nightwind
   turnin 93737
   accept 93738
 
+step Back to Valennia with Skyhopper
+  when complete 93949
+  turnin 93949
+
 step Ayessa Dawnsinger
   turnin 93738
   accept 93746
+
+step Skyhoppers before the ridge
+  zone Zephras Isle
+  when level<8
+  level 8 grind 251314
+  tip Clear single skyhoppers on the way to the ridge. Stop at 8 before taking on the caster.
 
 step Belathaan Brightwish on the ridge
   kill 256247 quest 93746.1
@@ -155,6 +174,7 @@ step Seena Skybreaker
 
 # Keep the first lesson with the report so a hunter resuming at the
 # lesson with the referral still in their log sees the hand-in too.
+
 step Elayaa's referral at the start of the taming lessons
   only Hunter
   when onquest 94007

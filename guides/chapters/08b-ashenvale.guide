@@ -1,9 +1,9 @@
 guide deathknell-rising/horde/undead-solo/ashenvale
-title Stonetalon Peak and the Ashenvale outposts
+title Ashenvale, Freewind Post and Gloomrise
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 8
+version 9
 faction Horde
-levels 23-26
+levels 24-28
 zone Stonetalon Mountains
 next deathknell-rising/horde/undead-solo/tarren-mill
 
@@ -11,44 +11,23 @@ next deathknell-rising/horde/undead-solo/tarren-mill
 # Field references: https://www.wowhead.com/classic/quest=1058 and https://www.wowhead.com/classic/quest=6462
 # Va'xug's eye: https://www.foreverwiki.net/w/A_Void_Path/
 
-step The road from Sun Rock Retreat
-  accept 6562
-  accept 1087
-
-step Ingredients on the climb to Stonetalon Peak
-  when onquest 1058
-  along until peak
-  collect 5582 x5 quest 1058.1 npc 4020
-  collect 5584 x5 quest 1058.2 npc 4067
-  collect 5585 x30 quest 1058.3 npc 4018
-  collect 5583 quest 1058.4 npc 4016
-
-step The grove below Stonetalon Peak
-  kill 4057 x4 quest 1087.1
-  kill 4053 x4 quest 1087.2
-  kill 4051 x4 quest 1087.3
-  tip Work the grove below the Alliance settlement.
-
-step The witch doctor's ingredients
-  label peak
-  when onquest 1058
-  zone Stonetalon Mountains
-  collect 5582 x5 quest 1058.1 npc 4020
-  collect 5584 x5 quest 1058.2 npc 4067
-  collect 5585 x30 quest 1058.3 npc 4018
-  collect 5583 quest 1058.4 npc 4016
-  tip Hunt coursers on the approach, then take the northwestern woods for the twilight runners.
-
-step Braelyn Firehand
-  turnin 1087
-
 step Jin'Zil in Malaka'jin
   when onquest 1058
   turnin 1058
 
+step Report the two machines on the way out
+  zone Stonetalon Mountains
+  when complete 1068
+  turnin 1068
+
+step A hearthstone back to the Crossroads
+  when bound "The Crossroads"
+  when has 6948
+  when !cooldown item 6948
+  hearth "The Crossroads"
+
 step Mor’shan Rampart
   zone The Barrens
-  hearth "The Crossroads"
   goto 48.44,11.33 "Road north to Ashenvale" era
   enter "Ashenvale"
 
@@ -164,7 +143,6 @@ step Back to Splintertree
 step Mastok and the globe
   when onquest 1918
   turnin 1918
-  accept 824
 
 step Senani's hunt
   when onquest 23
@@ -174,15 +152,7 @@ step Pixel by the wind rider
   turnin 6441
   goto 73.26,61.67 "Splintertree wind rider" era
 
-step Je'neu at the western outpost
-  when onquest 824
-  zone Ashenvale
-  fly "Zoram'gar Outpost"
-  turnin 824
-
-step Fly to Camp Taurajo for Grunt Logmar
-  only Warlock
-  when onquest 1511
+step From Splintertree to Camp Taurajo
   zone Ashenvale
   fly "Camp Taurajo"
 
@@ -196,16 +166,328 @@ step Grunt Logmar and Grunt Dogran
   turnin 1515
   accept 1512
 
-step The Camp Taurajo wind rider
-  only Warlock
-  when onquest 1512
+step Sulhasa at the Bael Modan road
   zone The Barrens
-  goto 44.46,59.10 "Camp Taurajo wind rider" era
-  fly "Orgrimmar"
+  accept 98093 @47.93,77.62 map 1413 era
 
-step The Ashenvale wind rider to Orgrimmar
-  when !onquest 1512
-  zone Ashenvale
+step Stalkers on the way to Gann
+  along until sulhasa
+  kill 4128 x7 quest 98093.1
+
+step Stormhides by the road
+  along until sulhasa
+  kill 3238 x7 quest 98093.2
+
+step Gann Stonespire
+  accept 843
+
+step Brine above the watering hole
+  only Shaman
+  when onquest 1530
+  turnin 1530
+  accept 1535
+
+step The brown waterskin
+  only Shaman
+  when onquest 1535
+  use 7766 quest 1535.1 @44.28,76.75 era -- Fill the skin at the watering hole below Brine.
+  turnin 1535
+  accept 1536
+  tip Keep the red skin for Tarren Mill.
+
+step Finish Sulhasa’s hunt on the way back
+  label sulhasa
+  kill 4128 x7 quest 98093.1
+  kill 3238 x7 quest 98093.2
+
+step Sulhasa
+  turnin 98093 @47.93,77.62 map 1413 era
+
+step Pathfinders and Kuz at Blackthorn Ridge
+  along until kuz
+  collect 5093 quest 893.1 npc 3456
+  collect 5074 quest 879.1
+
+step Kuz and the pathfinders on the way to Nak
+  label kuz
+  collect 5074 quest 879.1
+  collect 5093 quest 893.1 npc 3456
+  tip Loot the pathfinders while clearing a path to Kuz, then hunt stalkers toward Nak.
+
+step Seers on the way through the camps
+  along until razormane
+  collect 5092 quest 893.2 npc 3458
+
+step Nak in the southern camp
+  collect 5073 quest 879.2
+
+step Seers and warfrenzies on the way to Lok Orcbane
+  label razormane
+  collect 5092 quest 893.2 npc 3458
+  collect 5094 quest 893.3 npc 3459
+
+step Lok Orcbane at the western camp
+  collect 5072 quest 879.3
+  tip Lok is level 25. Clear the nearby quilboar before pulling him.
+
+step The Bael Modan dig
+  kill 3374 x15 quest 843.1
+  kill 3375 x5 quest 843.2
+
+step Prospector Khazgorm
+  collect 5006 quest 843.3
+  tip Khazgorm is level 26. Clear the excavators around him first.
+
+step Gann Stonespire
+  turnin 843
+  accept 846
+
+step Supplies from the Bael'dun soldiers
+  collect 5017 x6 quest 846.1 npc 3376
+  collect 5018 x6 quest 846.2 npc 3376
+  collect 5019 x6 quest 846.3 npc 3376
+  tip Soldiers and riflemen at the edge of the fort drop all three supplies.
+
+step Gann's explosives
+  turnin 846
+  accept 849
+
+step The flying machine at the dig
+  interact 3644 quest 849.1 -- Destroy the machine with Gann's explosive stick.
+
+step Gann Stonespire
+  turnin 849
+
+step Brave Moonhorn at the lift
+  zone The Barrens
+  accept 4542
+
+step The Great Lift
+  goto 44.15,91.23 "The Great Lift"
+  enter "Thousand Needles"
+
+step The wind rider at Freewind Post
+  zone Thousand Needles
+  getfp "Freewind Post"
+
+step Cliffwatcher Longhorn at Freewind Post
+  turnin 4542
+  accept 4841
+
+step Hagar’s egg
+  accept 4821
+
+step The egg below Freewind Post
+  zone Thousand Needles
+  collect 12467 quest 4821.1 @37.63,56.13 era
+  tip Check the western nest on the way to the centaur. If it is empty, keep going to the camp.
+
+step Stalkers on the way to the tents
+  zone Thousand Needles
+  when level<26
+  level 26 grind 4126
+  tip Take the stalkers outside the camp. Look for the messenger during the scout hunt.
+
+step The Galak camp below the lift
+  kill 4094 x12 quest 4841.1
+  kill 4093 x10 quest 4841.2
+  kill 4096 x6 quest 4841.3
+  tip Pull the windchasers away from the tents. Loot the messenger if it passes you.
+
+step The messenger’s note
+  when has 12564
+  accept 4881 item 12564
+
+step Cliffwatcher Longhorn at the top
+  turnin 4841
+
+step The egg for Hagar
+  when complete 4821
+  turnin 4821
+  accept 4865
+
+step Motega on the west side of the basin
+  when onquest 4865
+  zone Thousand Needles
+  turnin 4865
+  accept 5062
+  tip Pick the agave on the return to Freewind Post.
+
+step Kanati beside Motega
+  when onquest 4881
+  turnin 4881
+  accept 4966
+  tip Start the defense only when the camp is clear.
+
+step Keep the attackers off Kanati
+  when onquest 4966
+  kill 10720 quest 4966.1
+  turnin 4966
+
+step The agave on the return to Freewind
+  when onquest 5062
+  collect 12732 x10 quest 5062.1 @33.31,33.45 era
+
+step Pesterhides along the return to the lift
+  zone Thousand Needles
+  when level<26.88
+  level 26.88 grind 4248
+  tip Pull hyenas along the valley floor as you follow the road back to Freewind. Skip any guarded by a second pack.
+
+step The wind rider back to Camp Taurajo
+  zone Thousand Needles
+  fly "Camp Taurajo"
+
+step Camp Taurajo
+  zone The Barrens
+  turnin 879
+  accept 906
+  turnin 893
+
+step The road west out of Camp Taurajo
+  zone Mulgore
+  enter "Mulgore"
+  tip Follow the road through Bloodhoof Village. Stay below the Thunder Bluff lifts and go north to the skycutter landing.
+
+step North of the skycutter
+  zone Mulgore
+  goto 34.30,25.65 "Mulgore skycutter landing" live
+  tip Continue north past the dock. Stay on the plateau.
+
+step Muln, Mazu’kon and Yorn on the plateau
+  zone Mulgore
+  accept 96259
+  accept 96241
+  accept 96260
+
+step The first Gloomrise hatchlings
+  zone Mulgore
+  kill 264079 x10 quest 96259.1 @31.92,11.70 live
+
+step The southern edge of Gloomrise
+  zone Mulgore
+  when level<27
+  level 27 grind 264079
+  tip Use the hatchlings before pulling any soldiers. Leave the deeper groups alone.
+
+step Silk and toxin among the spiders
+  along until samples
+  collect 273181 x3 quest 96260.1 npc 264081 @31.20,11.42 live
+  collect 273001 x5 quest 96241.1 @32.34,9.94 live
+  tip Use the Toxin Extractor on the gnawed corpses as you clear the way.
+
+step Soldiers on the edge of the nests
+  kill 264083 x5 quest 96259.2 @31.38,11.92 live
+
+step The last silk and toxin
+  label samples
+  collect 273181 x3 quest 96260.1 npc 264081 @31.20,11.42 live
+  collect 273001 x5 quest 96241.1 @32.34,9.94 live
+  tip Use the Toxin Extractor on the gnawed corpses.
+
+step Back south to the three quest givers
+  turnin 96260
+  turnin 96241
+  turnin 96259
+
+step Thunder Bluff on the way east
+  zone Thunder Bluff
+  enter "Thunder Bluff"
+  getfp "Thunder Bluff"
+
+step Magatha on Elder Rise
+  when complete 5062
+  zone Thunder Bluff
+  turnin 5062
+
+step Turak Runetotem
+  label cat-form-trip
+  when !knows 768
+  only Druid
+  zone Thunder Bluff
+  accept 98340
+  train class optional
+  cast 18960 "Teleport: Moonglade"
+  enter "Moonglade"
+
+step Dendrite Starblaze
+  only Druid
+  when done cat-form-trip
+  zone Moonglade
+  turnin 98340
+  accept 98405 only Tauren
+  accept 98341 only Skyborne
+
+step The Great Cat Spirit
+  only Tauren,Druid
+  when done cat-form-trip
+  zone Moonglade
+  turnin 98405
+  accept 98342
+
+step The Avatar of Saeyleenan
+  only Skyborne,Druid
+  when done cat-form-trip
+  zone Moonglade
+  turnin 98341
+  accept 98404
+
+step Blessing at the dens entrance
+  only Druid
+  when done cat-form-trip
+  zone Moonglade
+  task "Leave Bear Form before using the statue."
+  interact 673394 -- Take the stealth blessing before passing the guards.
+
+step Relics below the entrance
+  only Druid
+  when done cat-form-trip
+  zone Moonglade
+  collect 280679 quest 98342.2 only Tauren
+  collect 280680 quest 98342.3 only Tauren
+  collect 280502 quest 98342.1 only Tauren
+  collect 280679 quest 98404.2 only Skyborne
+  collect 280680 quest 98404.3 only Skyborne
+  collect 280502 quest 98404.1 only Skyborne
+  tip Cross the bridge for the Claw, take the lower railing for the Silent Shadow, and follow the deepest passage for the Fang.
+
+step Return to the cat spirit
+  only Druid
+  when done cat-form-trip
+  zone Moonglade
+  turnin 98342 only Tauren
+  accept 98739 only Tauren
+  turnin 98404 only Skyborne
+  accept 98738 only Skyborne
+
+step Dendrite’s letter and the flight home
+  only Druid
+  when done cat-form-trip
+  zone Moonglade
+  cast 18960 "Teleport: Moonglade"
+  turnin 98739 only Tauren
+  turnin 98738 only Skyborne
+  accept 98362
+  talk 11798 -- Ask Bunthen for the free druid flight to Thunder Bluff.
+
+step Cat Form from Turak
+  only Druid
+  when done cat-form-trip
+  zone Thunder Bluff
+  goto 47.0,49.83 "Thunder Bluff wind rider landing"
+  turnin 98362
+
+step Fly to the Crossroads
+  zone Thunder Bluff
+  goto 46.65,49.90 "Thunder Bluff flight master" era
+  fly "Crossroads"
+
+step The last report at the Crossroads
+  zone The Barrens
+  turnin 906
+
+step The wind rider to Orgrimmar
+  zone The Barrens
   fly "Orgrimmar"
 
 step The succubus binding in Neeru's tent
@@ -323,97 +605,6 @@ step Ur’kyo in Orgrimmar
   zone Orgrimmar
   accept 5680
   turnin 5680
-
-step Fly to Thunder Bluff
-  only Druid
-  when !knows 768
-  label cat-form-trip
-  zone Orgrimmar
-  goto 45.12,63.89 "Orgrimmar wind rider"
-  fly "Thunder Bluff"
-
-step Turak Runetotem
-  only Druid
-  when done cat-form-trip
-  zone Thunder Bluff
-  accept 98340
-  train class optional
-  cast 18960 "Teleport: Moonglade"
-  enter "Moonglade"
-
-step Dendrite Starblaze
-  only Druid
-  when done cat-form-trip
-  zone Moonglade
-  turnin 98340
-  accept 98405 only Tauren
-  accept 98341 only Skyborne
-
-step The Great Cat Spirit
-  only Tauren,Druid
-  when done cat-form-trip
-  zone Moonglade
-  turnin 98405
-  accept 98342
-
-step The Avatar of Saeyleenan
-  only Skyborne,Druid
-  when done cat-form-trip
-  zone Moonglade
-  turnin 98341
-  accept 98404
-
-step Blessing at the dens entrance
-  only Druid
-  when done cat-form-trip
-  zone Moonglade
-  task "Leave Bear Form before using the statue."
-  interact 673394 -- Take the stealth blessing before passing the guards.
-
-step Relics below the entrance
-  only Druid
-  when done cat-form-trip
-  zone Moonglade
-  collect 280679 quest 98342.2 only Tauren
-  collect 280680 quest 98342.3 only Tauren
-  collect 280502 quest 98342.1 only Tauren
-  collect 280679 quest 98404.2 only Skyborne
-  collect 280680 quest 98404.3 only Skyborne
-  collect 280502 quest 98404.1 only Skyborne
-  tip Cross the bridge for the Claw, take the lower railing for the Silent Shadow, and follow the deepest passage for the Fang.
-
-step Return to the cat spirit
-  only Druid
-  when done cat-form-trip
-  zone Moonglade
-  turnin 98342 only Tauren
-  accept 98739 only Tauren
-  turnin 98404 only Skyborne
-  accept 98738 only Skyborne
-
-step Dendrite’s letter and the flight home
-  only Druid
-  when done cat-form-trip
-  zone Moonglade
-  cast 18960 "Teleport: Moonglade"
-  turnin 98739 only Tauren
-  turnin 98738 only Skyborne
-  accept 98362
-  talk 11798 -- Ask Bunthen for the free druid flight to Thunder Bluff.
-
-step Cat Form from Turak
-  only Druid
-  when done cat-form-trip
-  zone Thunder Bluff
-  goto 47.0,49.83 "Thunder Bluff wind rider landing"
-  turnin 98362
-
-step Back to Orgrimmar
-  only Druid
-  when done cat-form-trip
-  zone Thunder Bluff
-  goto 47.0,49.83 "Tal on the central mesa"
-  fly "Orgrimmar"
 
 step The Undercity zeppelin
   zone Durotar
