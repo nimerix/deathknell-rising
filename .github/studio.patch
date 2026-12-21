@@ -1,7 +1,7 @@
 diff --git a/guides/chapters/15b-rogmar.guide b/guides/chapters/15b-rogmar.guide
 --- a/guides/chapters/15b-rogmar.guide
 +++ b/guides/chapters/15b-rogmar.guide
-@@ -107,5 +107,5 @@
+@@ -151,5 +151,5 @@
 
  step Rog'mar
 -  getfp "Rog'mar" @59.58,45.12 map 2548 live
@@ -11,7 +11,7 @@ diff --git a/guides/chapters/15b-rogmar.guide b/guides/chapters/15b-rogmar.guide
 diff --git a/guides/chapters/16-stonard.guide b/guides/chapters/16-stonard.guide
 --- a/guides/chapters/16-stonard.guide
 +++ b/guides/chapters/16-stonard.guide
-@@ -73,6 +73,8 @@
+@@ -75,6 +75,8 @@
  step Stonard flight
    when zone "Swamp of Sorrows"
 +  keep boarding Fly to Rog'mar.
@@ -20,11 +20,11 @@ diff --git a/guides/chapters/16-stonard.guide b/guides/chapters/16-stonard.guide
 -  fly "Rog'mar"
 +  enter "Riverglades" -- Fly to Rog'mar.
 
- step The Badlands road
+ step The last stretch before the quarry
 diff --git a/guides/chapters/17-kargath.guide b/guides/chapters/17-kargath.guide
 --- a/guides/chapters/17-kargath.guide
 +++ b/guides/chapters/17-kargath.guide
-@@ -72,7 +72,9 @@
+@@ -102,7 +102,9 @@
 
  step Dustbelcher ogres and the etched stones
 -  collect 278515 quest 97663
@@ -37,7 +37,7 @@ diff --git a/guides/chapters/17-kargath.guide b/guides/chapters/17-kargath.guide
 +  task "Read the western Etched Stone and check both stones in your log." @28.38,60.69 map 1418 era
 
  step Coyotes and buzzards
-@@ -87,4 +89,7 @@
+@@ -122,4 +124,7 @@
    turnin 1419
    turnin 2258
 +
@@ -45,24 +45,33 @@ diff --git a/guides/chapters/17-kargath.guide b/guides/chapters/17-kargath.guide
 +  when complete 97663
    turnin 97663
 
-diff --git a/guides/chapters/19a-eastwind-shore.guide b/guides/chapters/19a-eastwind-shore.guide
---- a/guides/chapters/19a-eastwind-shore.guide
-+++ b/guides/chapters/19a-eastwind-shore.guide
-@@ -145,6 +145,9 @@
+diff --git a/guides/chapters/18-booty-bay.guide b/guides/chapters/18-booty-bay.guide
+--- a/guides/chapters/18-booty-bay.guide
++++ b/guides/chapters/18-booty-bay.guide
+@@ -425,6 +425,9 @@
 
- step Grakna at Rog'mar
-+  when zone "Riverglades"
-+  keep boarding Fly to Stonard.
+ step From Stonard to Rog’mar
++  when zone "Swamp of Sorrows"
++  keep boarding Fly to Rog'mar.
++  zone Swamp of Sorrows
+   goto 46.05,54.68 "Stonard flight master" era
+-  fly "Rog'mar"
++  enter "Riverglades" -- Fly to Rog'mar.
+
+ step Tan'jani in Rog'mar
+@@ -489,5 +492,7 @@
+
+ step The flight to the bay if the hearthstone is out
++  keep boarding Fly to Booty Bay.
 +  zone Riverglades
+   when zone "Riverglades"
    goto 59.61,45.06 "Rog'mar flight master" live
--  fly "Stonard"
-+  enter "Swamp of Sorrows" -- Fly to Stonard.
-
- step Dar and Fel'zerul
+-  fly "Booty Bay"
++  enter "Stranglethorn Vale" -- Fly to Booty Bay.
 diff --git a/guides/chapters/19b-camp-mojache.guide b/guides/chapters/19b-camp-mojache.guide
 --- a/guides/chapters/19b-camp-mojache.guide
 +++ b/guides/chapters/19b-camp-mojache.guide
-@@ -101,5 +101,7 @@
+@@ -109,5 +109,7 @@
 
  step Upstairs in the temple
 -  collect 255662 quest 96018 @46.02,78.06 live
@@ -71,7 +80,7 @@ diff --git a/guides/chapters/19b-camp-mojache.guide b/guides/chapters/19b-camp-m
 +  collect 255662 @46.02,78.06 live
 
  step Unstable mana rifts
-@@ -109,11 +111,18 @@
+@@ -117,11 +119,18 @@
 
  step Repair the eastern pylon first
 -  use 271882 quest 96018.3 @73.62,23.07 live
@@ -95,8 +104,8 @@ diff --git a/guides/chapters/19b-camp-mojache.guide b/guides/chapters/19b-camp-m
 diff --git a/guides/chapters/27-lights-hope.guide b/guides/chapters/27-lights-hope.guide
 --- a/guides/chapters/27-lights-hope.guide
 +++ b/guides/chapters/27-lights-hope.guide
-@@ -71,6 +71,8 @@
- step Orthas at the Undercroft
+@@ -85,6 +85,8 @@
+   when level<60
    only Paladin
 +  when !onquest 84318
 +  when !turnedin 84318
@@ -105,7 +114,7 @@ diff --git a/guides/chapters/27-lights-hope.guide b/guides/chapters/27-lights-ho
 +  task "Take Oi! from Orthas. If he does not appear, skip his chain." @23.00,73.50 map 1423 live
 
  step Last plaguebats and runts on the way back to the river
-@@ -133,6 +135,14 @@
+@@ -160,6 +162,15 @@
    when !onquest 84319
    when !turnedin 84319
 +  when onquest 84318
@@ -113,6 +122,7 @@ diff --git a/guides/chapters/27-lights-hope.guide b/guides/chapters/27-lights-ho
    turnin 84318
 +
 +step Orthas’s armor quest
++  when level<60
 +  only Paladin
 +  when has 227687
 +  when !onquest 84319
@@ -120,72 +130,78 @@ diff --git a/guides/chapters/27-lights-hope.guide b/guides/chapters/27-lights-ho
 +  along until crossing-rot
    accept 84319 "Oh No Ye Don't!" npc 228619
 
-@@ -146,8 +156,13 @@
+@@ -174,9 +185,15 @@
    tip Stay in the building. The guide advances when you take the armor quest.
 
 +step Armor on the way through Corin's Crossing
++  when level<60
 +  only Paladin
 +  when onquest 84319
 +  along until chapel-rot
 +  collect 227689 quest 84319.1 npc 8543 @54.26,58.33 live -- Stitched Horrors drop both the armor and Living Rot.
 +
  step Living Rot in Corin's Crossing
+   when level<60
    label crossing-rot
    when !turnedin 5241
 -  collect 227689 quest 84319.1 npc 8543 @54.26,58.33 live optional only Paladin -- Stitched Horrors drop both the armor and Living Rot.
    kill 8531 @53.43,56.51 live optional -- Gibbering ghouls and dark casters both drop Living Rot.
    use 15454 quest 6022.1 @53.43,56.51 live -- Grind seven Living Rot into Coagulated Rot.
-@@ -155,4 +170,5 @@
-
+@@ -185,4 +202,5 @@
  step Light's Hope Chapel
+   when level<60
 +  label chapel-rot
    getfp "Light's Hope Chapel"
    sethome "Light's Hope Chapel"
-@@ -180,6 +196,11 @@
+@@ -266,7 +284,13 @@
    talk 11064 quest 5211.1
 
 +step Armor on the way through the Pestilent Scar
++  when level<60
 +  only Paladin
 +  when onquest 84319
 +  along until crossing
 +  collect 227689 quest 84319.1 npc 8543 @50.72,53.51 live -- Loot any Stitched Horrors on the way. Finish in Plaguewood.
 +
  step The Pestilent Scar
+   when level<60
 -  collect 227689 quest 84319.1 npc 8543 @50.72,53.51 live optional only Paladin -- Loot any Stitched Horrors on the way. Finish in Plaguewood.
    collect 12957 quest 5181.2
 
-@@ -321,4 +342,10 @@
+@@ -438,4 +462,11 @@
    tip Clear the room first: Mercutio's bodyguards join him when he is attacked.
 
 +step Orthas’s armor hand-in
++  when level<60
 +  only Paladin
 +  when onquest 84319
 +  along until grave
 +  turnin 84319 "Oh No Ye Don't!" npc 228619
 +
  step The armor to Orthas at the Undercroft
-   only Paladin
-@@ -326,7 +353,8 @@
+   when level<60
+@@ -444,8 +475,9 @@
    use 227687 @23.00,73.50 map 1423 live optional -- Rub the tooth to call Orthas.
    kill 228620 optional -- Orthas also appears when one dies.
 -  turnin 84319 "Oh No Ye Don't!" npc 228619 @23.00,73.50 map 1423 live
 +  task "Give Orthas his armor beside the Undercroft." @23.00,73.50 map 1423 live
 
  step Hameya's grave behind the Undercroft
+   when level<60
 +  label grave
    when onquest 6024
    skipto hammerreport when !complete 6024
 diff --git a/guides/chapters/29b-elderwild.guide b/guides/chapters/29b-elderwild.guide
 --- a/guides/chapters/29b-elderwild.guide
 +++ b/guides/chapters/29b-elderwild.guide
-@@ -66,5 +66,5 @@
+@@ -70,5 +70,5 @@
 
  step Bluebell at the foothills
 -  getfp "Tainted Foothills" @55.00,82.77 map 2482 live
 +  talk 260626 @55.10,82.55 map 2482 live -- Learn the Tainted Foothills flight path from Bluebell.
 
  step Hyacinth beside Fraxinus
-@@ -228,5 +228,12 @@
+@@ -260,5 +260,12 @@
    turnin 92100 object 654121
    accept 96550 object 654121
 -  use 274795 quest 96550.1 @9.07,46.69 live -- Listen to the veteran at the overlook.
@@ -199,7 +215,7 @@ diff --git a/guides/chapters/29b-elderwild.guide b/guides/chapters/29b-elderwild
 +  when complete 96550
    turnin 96550
 
-@@ -258,5 +265,6 @@
+@@ -296,5 +303,6 @@
  step Water on the way to Lisbael
    when onquest 96979
 -  use 275991 quest 96979.1 @41.46,44.99 live -- Fill the gourd on the bridge above the falls. Bring it back after the den.
@@ -207,7 +223,7 @@ diff --git a/guides/chapters/29b-elderwild.guide b/guides/chapters/29b-elderwild
 +  use 275991 @41.46,44.99 live -- Fill the gourd on the bridge above the falls. Bring it back after the den.
 
  step Harpy amulets on the way to the shrine
-@@ -360,5 +368,12 @@
+@@ -412,5 +420,12 @@
  step Galvinquam on the way uphill
    talk 255685 quest 93615.1 -- If you missed Solstice, look on the lowest rock by the falls.
 -  use 275991 quest 96979.1 @41.46,44.99 live -- If the gourd is empty, fill it on the bridge above the falls.
@@ -221,7 +237,7 @@ diff --git a/guides/chapters/29b-elderwild.guide b/guides/chapters/29b-elderwild
 +  when complete 96979
    turnin 96979
 
-@@ -391,7 +406,5 @@
+@@ -443,7 +458,5 @@
  step Summit flight master
    when !turnedin 93197
 -  when !taxi "Summit of Eternity"
@@ -230,7 +246,7 @@ diff --git a/guides/chapters/29b-elderwild.guide b/guides/chapters/29b-elderwild
 +  task "Learn the Summit of Eternity flight path here. If you already know it, continue." @68.64,44.11 map 2482 live
 
  step Hearth to Everlook
-@@ -403,5 +416,7 @@
+@@ -455,5 +468,7 @@
  step The return flight
    when zone "Mount Hyjal"
 -  fly "Everlook"
@@ -239,7 +255,7 @@ diff --git a/guides/chapters/29b-elderwild.guide b/guides/chapters/29b-elderwild
 +  enter "Winterspring" -- Fly to Everlook.
 
  step Sebelia's message for Innkeeper Vizzie
-@@ -423,6 +438,9 @@
+@@ -480,6 +495,9 @@
 
  step Flight to the Tainted Foothills
 +  when zone "Winterspring"
@@ -250,7 +266,7 @@ diff --git a/guides/chapters/29b-elderwild.guide b/guides/chapters/29b-elderwild
 +  enter "Mount Hyjal" -- Fly to the Tainted Foothills. Land at Bluebell, south of the workshop.
 
  step The crate at Kaylaena's workshop
-@@ -439,7 +457,9 @@
+@@ -496,7 +514,9 @@
    skipto westcamp when !onquest 96959
    zone Mount Hyjal
 -  when taxi "Summit of Eternity"
@@ -262,7 +278,7 @@ diff --git a/guides/chapters/29b-elderwild.guide b/guides/chapters/29b-elderwild
 +  enter "Summit of Eternity" -- Fly up to the Summit of Eternity. Ride up the trail if the flight is missing.
 
  # A save from before the route changed can already be on Nami's timer.
-@@ -538,7 +558,10 @@
+@@ -596,7 +616,10 @@
  step Back up from the workshop
    when turnedin 92011
 -  when taxi "Summit of Eternity"
@@ -275,7 +291,34 @@ diff --git a/guides/chapters/29b-elderwild.guide b/guides/chapters/29b-elderwild
 +  enter "Summit of Eternity" -- Fly up to the Summit of Eternity. Ride up the trail if the flight is missing.
 
  step Marn and Sebelia at the summit
-@@ -549,12 +572,17 @@
+@@ -645,14 +668,8 @@
+ step The skeleton at the arch
+   when onquest 96302
+-  when has 273801
+-  zone Mount Hyjal
+-  use 273801 quest 96302.1 @70.68,40.45 map 2482 live
+-  tip Stand in front of the skull of the large skeleton.
+-
+-step Wait for the warding ritual
+-  when onquest 96302
+-  zone Mount Hyjal
+-  complete 96302 @70.68,40.45 live
+-  tip Use Marn’s Warding Incense at the skull and stay until the ritual registers. If the smoke has started, wait for it to finish.
++  when !complete 96302
++  zone Mount Hyjal
++  use 273801 @70.68,40.45 map 2482 live -- Use Marn’s Warding Incense at the skull of the large skeleton.
++  tip If the smoke has started, stay at the skull until the ritual registers.
+
+ step The cultists near the water
+@@ -752,5 +769,6 @@
+   when onquest 96303
+   zone Mount Hyjal
+-  use 273857 quest 96303.1 @74.69,39.82 map 2482 live
++  when !complete 96303
++  use 273857 @74.69,39.82 map 2482 live
+   tip Target five wisps with the quest item. Use the outer shore to avoid the Pact.
+
+@@ -791,12 +809,17 @@
  step Bloodvenom Post from the summit
    when onquest 4741
 +  when zone "Mount Hyjal"
@@ -298,9 +341,7 @@ diff --git a/guides/chapters/29b-elderwild.guide b/guides/chapters/29b-elderwild
 diff --git a/guides/starts/windshapers.guide b/guides/starts/windshapers.guide
 --- a/guides/starts/windshapers.guide
 +++ b/guides/starts/windshapers.guide
-@@ -20,7 +20,13 @@
- step Valennia and Talaanis in Valanaar
-   turnin 92579
+@@ -23,3 +23,9 @@
    turnin 93948
 -  accept 92700
 +
@@ -311,22 +352,14 @@ diff --git a/guides/starts/windshapers.guide b/guides/starts/windshapers.guide
 +
 +step The inn in Valanaar
    sethome "Valanaar"
-   train class optional
-
-@@ -30,7 +36,10 @@
-   turnin 94007
-
+@@ -37,3 +43,6 @@
  step Ayessa Dawnsinger
 +  when onquest 92700
    turnin 92700
 +
 +step Ayessa’s next errand
    accept 93735
-
- step Riaani Nightwind
-@@ -122,7 +131,11 @@
-
- step Valennia’s briefing below the spires
+@@ -143,3 +152,7 @@
    turnin 93958
 -  accept 92646
 +
@@ -335,35 +368,26 @@ diff --git a/guides/starts/windshapers.guide b/guides/starts/windshapers.guide
 +  when !turnedin 92646
 +  task "Accept Confront Lorthuna from Valennia Stormfist." @65.19,50.35 map 2521 live
 
- step Rohashi Spires
-   keep instance Take the portal inside the shrine to reach the upper ledge.
-@@ -130,12 +143,16 @@
-   goto 65.6,50.3 "Portal to Rohashi Spires" live
-
+@@ -151,2 +164,3 @@
  step The peacekeepers above the spires
 +  when onquest 92646
    task "Follow the ledge east and ride the wind current up to the terrace. Tell Elaadrin you are ready."
-   complete 92646 @74.8,53.4 live
-   tip Wait for Rohash to withdraw before using the portal back to Valanaar.
-
+@@ -156,3 +170,6 @@
  step Ayessa and Talaanis
 +  when onquest 92646
    turnin 92646
 +
 +step The report to Talaanis
    accept 93836
-   talk 252476 quest 93836.1
-   turnin 93836
-@@ -153,38 +170,60 @@
-   collect 263993 quest 94003.1
-   turnin 94003
+@@ -174,6 +191,3 @@
 
 -# Keep the first lesson with the report so a hunter resuming at the
 -# lesson with the referral still in their log sees the hand-in too.
+-
 -step Elayaa's referral at the start of the taming lessons
 +step Elayaa’s referral at the taming lessons
    only Hunter
-   when onquest 94007
+@@ -181,3 +195,8 @@
    turnin 94007
 -  accept 94978
 +
@@ -373,13 +397,12 @@ diff --git a/guides/starts/windshapers.guide b/guides/starts/windshapers.guide
 +  when !turnedin 94978
 +  task "Take Taming the Beast for the Windsong Crawler from Quel’ana Quickgale." @59.56,72.63 map 2521 live
 
- step Windsong Crawler
+@@ -185,3 +204,3 @@
    only Hunter
 -  accept 94978 -- Skip this pickup if you took the lesson with the referral.
 +  when onquest 94978
    use 267272 @53.33,60.55 map 2521 live
-   kill 254588 quest 94978.1 "Tame Windsong Crawler" -- Use the rod on the living animal.
-   turnin 94978
+@@ -190,5 +209,11 @@
 
 +step Quel’ana’s lesson for the Ornery Galestrider
 +  only Hunter
@@ -392,8 +415,7 @@ diff --git a/guides/starts/windshapers.guide b/guides/starts/windshapers.guide
 -  accept 94979
 +  when onquest 94979
    use 267298 @50.23,82.55 map 2521 live
-   kill 251707 quest 94979.1 "Tame Ornery Galestrider" -- Use the rod on the living animal.
-   turnin 94979
+@@ -197,5 +222,11 @@
 
 +step Quel’ana’s lesson for the Vuldren Alpha
 +  only Hunter
@@ -406,7 +428,7 @@ diff --git a/guides/starts/windshapers.guide b/guides/starts/windshapers.guide
 -  accept 94013
 +  when onquest 94013
    use 264163 @60.54,70.21 map 2521 live
-   kill 250874 quest 94013.1 @60.54,70.21 live "Tame Vuldren Alpha" -- Use the rod on the living animal.
+@@ -203,3 +234,9 @@
    turnin 94013
 -  accept 94050
 +
@@ -417,9 +439,7 @@ diff --git a/guides/starts/windshapers.guide b/guides/starts/windshapers.guide
 +  when !turnedin 94050
 +  task "Accept Training the Beast from Quel’ana Quickgale." @59.56,72.63 map 2521 live
 
- step Quel’dora Quickgale and permanent pets
+@@ -207,2 +244,3 @@
    only Hunter
 +  when onquest 94050
    turnin 94050
-
- step Lotheluum Starbreeze
