@@ -14,8 +14,8 @@ step Everlook before the gorge
 step The gorge or Winterspring
   label pick-gorge
   task "Cross Darkwhisper Gorge with Evie's shroud and visit Elderwild" -- Check this task to take this route.
-  note "If you skip this step, stay in Winterspring and continue the main route."
-  note "The gorge contains elite demons. The shroud reduces detection for ten minutes in Winterspring. Both routes continue from Everlook."
+  note "If you skip this step, avoid the gorge and grind in Winterspring."
+  note "The gorge contains elite demons. Evie’s shroud reduces detection for ten minutes in Winterspring and opens the Hyjal quests. Staying in Winterspring means two levels of grinding."
 
 step Evie Whirlbrew
   when done pick-gorge
@@ -31,12 +31,19 @@ step Evie’s shroud
   when done pick-gorge
   turnin 92859
 
+step The slope below Everlook
+  zone Winterspring
+  when done pick-gorge
+  when level<55.42
+  level 55.42 grind 7455
+  tip Follow the owls and chimaeras down the slope. Save the owlbeasts for the return if you are below 56.
+
 step The south road if you are skipping the gorge
   zone Winterspring
   when !done pick-gorge
   when level<56
   level 56 grind 7455
-  tip Take owls, chimaeras and yetis on the south slope. At 56 head down to the owlbeasts.
+  tip Take owls, chimaeras and yetis on the south slope. The shroud route is faster if you can cross safely. Head down to the owlbeasts at 56.
 
 step Moontouched owlbeasts on the road south
   when level>=56
@@ -146,6 +153,12 @@ step Felflick’s enemies
   accept 95378
   accept 95379
 
+step The edge of the camp by Felflick
+  zone Mount Hyjal
+  when level<56
+  level 56 grind 260439
+  tip Take single assistants around the edge of the camp. Mix in the acolytes near the cage. Wait until 56 to approach the three warlocks.
+
 step The three warlocks
   collect 273291 quest 95378.1
   collect 273292 quest 95378.2
@@ -236,12 +249,6 @@ step Moonveil moss across the valley
   along until moonveil
   collect 262802 x12 quest 93825.1 @22.05,73.11 map 2482 live
 
-step The west road to Elderwild
-  zone Mount Hyjal
-  when level<56
-  level 56 grind 252063
-  tip Work north along the edge of the den. Take single guardians and foxes on the road. Leave the mystics and the ruined base for 56.
-
 step Thobon and the veteran on the way to the Horde camp
   accept 93827
   accept 92100
@@ -266,12 +273,6 @@ step The ruined base
   kill 249247 x3 quest 95026.1
   kill 249228 x12 quest 95026.2
   kill 249237 x6 quest 93832.1 @22.89,46.00 map 2482 live
-
-step The edge of the ruined base
-  zone Mount Hyjal
-  when level<56.63
-  level 56.63 grind 249228
-  tip Finish the ravagers on the edges and the sentries near the ruins. Leave for the falls as soon as you reach the marker.
 
 step Silphium east of the ruins
   label elderwildherbs
@@ -313,6 +314,9 @@ step The Shrine of Aviana
   turnin 96296
   accept 92147
   accept 96252
+
+step The stolen spear
+  when level>=57
   accept 91883
 
 step Wormwing nests below the shrine
@@ -320,13 +324,25 @@ step Wormwing nests below the shrine
   collect 263028 x16 quest 93827.1
   collect 268997 x18 quest 92147.1
   collect 273164 x8 quest 96252.1 @52.94,60.51 map 2482 live
-  collect 268998 quest 91883.1
-  tip Zarrat is stealthed near the nests. Pull her after clearing the closest harpies.
+
+step Zarrat among the nests
+  when onquest 91883
+  when level>=57
+  collect 268998 quest 91883.1 npc 260826 @48.52,57.03 live
+  tip Look for Zarrat while clearing the nests. Skip her if she is missing or you cannot pull her alone.
 
 step The shrine keepers
   turnin 92147
   turnin 96252
+
+step Return the spear
+  when complete 91883
   turnin 91883
+
+step Leave the nests
+  when onquest 91883
+  when !complete 91883
+  abandon 91883
 
 step Moonveil moss on the way to the Deadwood camps
   label moonveil

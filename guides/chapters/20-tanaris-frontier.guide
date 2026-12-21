@@ -30,8 +30,8 @@ step Buried ornaments
 
 step Southwest from Marvon’s camp
   zone Tanaris
-  when level<46.82
-  level 46.82 grind 5424
+  when level<46.72
+  level 46.72 grind 5424
   tip Sweep through the dunestalkers and glasshides on the way to the ogres. Look for buried ornaments between pulls.
 
 step Dunemaul enforcers and brutes
@@ -60,72 +60,25 @@ step The Noxious Lair
 
 step The south side of the lair
   zone Tanaris
-  when level<47.48
-  level 47.48 grind 5455
+  when level<47.4
+  level 47.4 grind 5455
   tip Use the wasps at the edge of the lair. Avoid the swarms and the inside of the hive.
 
-step The gland on the west edge
-  when onquest 2605
-  along until shrubs
-  collect 8428 quest 2605.1 npc 5481
+step Marvon Rivetseeker
+  turnin 3161
 
-step The road to Thistleshrub Valley
-  zone Tanaris
-  when level<48
-  level 48 grind 5427
-  tip Take rabid blisterpaws and lone dew collectors. Leave the rootshapers for 48.
-
-step Thistleshrub Valley
-  label shrubs
-  kill 5490 x8 quest 3362.1
-  kill 5485 x8 quest 3362.2
-  collect 8428 quest 2605.1 npc 5481
-  tip Dew collectors share the valley with the thistleshrubs.
-
-step Tooga on the edge of the valley
-  accept 1560 -- Start after clearing the thistleshrubs.
-
-step Across the sand to Torta
-  when onquest 1560
-  complete 1560 @66.58,25.67 -- Stay with Tooga. Skirt the ogres and Wastewander camps to the north, then turn east to Torta.
-  turnin 1560
-
-step Tazzik on the way off the beach
-  when turnedin 1560
-  talk 260857 quest 95321.1
-
-step Collect Tazzik's dues before leaving port
-  when turnedin 1560
-  turnin 95321
-
-step The bangle after the escort
-  when turnedin 1560
-  when complete 97530
-  collect 278186 x1 anywhere
-  turnin 97530
-
-step The spirits for Yeh’kinya while at the port
-  when complete 3520
-  when turnedin 1560
-  turnin 3520
-
-step Gadgetzan reports and Scrimshank's trail
+step The insect parts and the Dunemaul report
   turnin 5863
-  turnin 3362
-  turnin 2605
-  accept 2606
-  turnin 2606
-  accept 2641
   turnin 82
   accept 10
-  tip Bring the insect parts back with the other reports before heading to the southern hive.
+  tip Take the survey job before heading south.
 
-step Tazzik if you still have his dues to collect
+step Tazzik at the port
   when onquest 95321
   talk 260857 quest 95321.1
   turnin 95321
 
-step The spirits for Yeh’kinya with Tazzik’s dues
+step The spirits for Yeh’kinya at the port
   when complete 3520
   turnin 3520
 
@@ -137,9 +90,6 @@ step If no bangle dropped
   when onquest 97530
   abandon 97530
 
-step Marvon Rivetseeker
-  turnin 3161
-
 step A distress beacon in the desert
   when has 8623
   accept 351
@@ -148,16 +98,41 @@ step The homing robot
   when onquest 351
   turnin 351
 
-step Junior Surveyor Scrimshank
-  collect 8593 quest 10.1 -- The surveying gear lies in the southern hive.
+step The north rim of the Gaping Chasm
+  zone Tanaris
+  when level<48
+  level 48 grind 5452
+  tip Take single workers and wasps on the sand north of the hive. Leave the swarmers and the tunnels for 48.
 
-step Hearth to Gadgetzan
+step Junior Surveyor Scrimshank
+  collect 8593 quest 10.1 @55.98,71.21 live
+  tip Take the northeast tunnel at the bottom, then turn right. Loot the gear against the left wall of the large chamber. Retrace your steps to get out.
+
+step Dew collectors on the way west
+  when onquest 2605
+  collect 8428 quest 2605.1 npc 5481
+
+step Thistleshrub Valley
+  kill 5490 x8 quest 3362.1
+  kill 5485 x8 quest 3362.2
+  tip Dew collectors share the valley with the thistleshrubs.
+
+step Tooga on the edge of the valley
+  when cooldown item 6948
+  accept 1560 -- Skip if Tooga is missing or your hearthstone is almost ready.
+
+step Across the sand to Torta
+  when onquest 1560
+  complete 1560 @66.58,25.67 -- Stay with Tooga. Skirt the ogres and Wastewander camps to the north, then turn east to Torta.
+  turnin 1560
+
+step Hearth from the valley
+  when !turnedin 1560
+  when bound "Gadgetzan"
   when !cooldown item 6948
   hearth "Gadgetzan"
 
-step Outstanding reports after the southern hive
-  when onquest 5863,3362,2605
-  turnin 5863
+step Both valley reports in Gadgetzan
   turnin 3362
   turnin 2605
 

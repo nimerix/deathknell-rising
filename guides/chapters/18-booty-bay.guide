@@ -430,11 +430,17 @@ step From Stonard to Rog’mar
 step Tan'jani in Rog'mar
   accept 95033
 
-step Wharfmaster Whizzbuzz and Friz
+step The wanted poster, Wharfmaster Whizzbuzz and Friz
   zone Riverglades
+  accept 95254
   accept 95288
   accept 95119
   tip Follow the road east from Rog’mar. Finish the shore contracts together on the return to port.
+
+step Trapclaw on the way to the pirates
+  when onquest 95254
+  collect 268586 quest 95254.1 npc 260235 @84.38,51.20 live
+  tip Pull Trapclaw alone if he is on the way. Skip the pincer if he is missing or surrounded.
 
 step The Eastwind shoreline
   tip Finish your remaining kills and goods together before taking the northern camp.
@@ -448,6 +454,15 @@ step The docks
   turnin 95119 only Horde
   accept 95122 only Horde
   accept 95123 only Horde
+
+step The pincer for Fimbo
+  when complete 95254
+  turnin 95254
+
+step Leave the pincer
+  when onquest 95254
+  when !complete 95254
+  abandon 95254 -- Continue north with the pirate contracts.
 
 step The northern Eastsea camp
   kill 257915 x8 quest 95122.1 only Horde

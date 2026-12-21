@@ -34,6 +34,15 @@ step The bloodmages
   accept 2601
   accept 2603
 
+step From the slayers to the boars
+  zone Blasted Lands
+  when level<49
+  along until reagents
+  collect 8391 x5 npc 5984
+  collect 8392 x6 npc 5992
+  collect 8394 x11 npc 5990
+  collect 8396 x14 npc 5982
+
 step The north edge of the Blasted Lands
   zone Blasted Lands
   when level<49
@@ -41,6 +50,7 @@ step The north edge of the Blasted Lands
   tip Clear slayers and basilisks for the bloodmages before taking scorpoks. Save the gizzards, brains and jowls.
 
 step The northern hunting grounds
+  label reagents
   tip These counts cover all five hand-ins. Kill slayers and snickerfangs as you move between boars, basilisks and scorpids.
   collect 8391 x5 npc 5984
   collect 8392 x6 npc 5992
@@ -234,7 +244,7 @@ step Ruins of Thaurissan
   tip The scalding broodlings here are level 53-54. Leave tough pulls for the easier black broodlings north of Dreadmaul Rock.
 
 step The four pillars on Dreadmaul Rock
-  tip Follow the slope to the summit. Pull one ogre at a time on the way up, then look for the skeleton between the pillars.
+  tip Follow the slope to the summit. Use the outer slope. Pull lone ogres and mages, avoid the brutes at 50 and look for the skeleton between the pillars.
   interact 160445 -- Summon Sha'ni's spirit from her remains.
   turnin 3821
 

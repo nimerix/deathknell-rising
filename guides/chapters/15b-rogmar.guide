@@ -363,7 +363,6 @@ step The painted hide
   accept 95260
 
 step The wharf
-  accept 95254
   turnin 95121
   turnin 95118
   turnin 95260
@@ -376,7 +375,7 @@ step Entrails on the road north
 step Na'zok at the farm
   accept 95163
   accept 95162
-  tip From level 39, loot lone Eastsea buccaneers on the road north. Take meat and entrails from mature paletusks. Leave the young for Na'zok's staff.
+  tip Take meat and entrails from mature paletusks. Leave the young for Na'zok's staff.
 
 step Both hunts just south of the farm
   label herd
@@ -386,8 +385,8 @@ step Both hunts just south of the farm
 
 step The road west of Windstead
   zone Riverglades
-  when level<39.8
-  level 39.8 grind 255851
+  when level<39.84
+  level 39.84 grind 255851
   tip Circle the farm and the western road. Pull prowlers and mature paletusks on the way back to Na’zok. Save the last part of the level for the cave and port reports.
 
 step Na'zok
@@ -398,15 +397,9 @@ step The ogre cave near Windstead
   tip Work inward from the entrance and take mushrooms between pulls.
   collect 268664 x8 quest 95261.2 @73.31,24.69 map 2548 live
 
-step Trapclaw by the docks
-  collect 268586 quest 95254.1
-
 step Argo at the wharf
   turnin 95261
   accept 95267
-
-step Trapclaw's pincer for Fimbo
-  turnin 95254
 
 step The wreckage by the murloc islands
   use 268647 quest 95267.1 @74.4,72.4 live -- Throw the bait at the fresh wreckage. Keep it for Argo.

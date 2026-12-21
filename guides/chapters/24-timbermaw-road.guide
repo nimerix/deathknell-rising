@@ -92,11 +92,9 @@ step Feathers for Nafien
 
 step Combine the next level with Timbermaw standing
   when !turnedin 8465
-  when !rep "Timbermaw Hold" Neutral
-  when level<53.5
-  level 53.5 grind 7156
-  tip Stop as soon as you reach Neutral or halfway through level 53. Trade feathers to Nafien in sets of five as you go. Neutral opens another quest circuit on the way back through Azshara.
-  tip If Felpaw Village is crowded, skip this step. The Winterspring checkpoints will cover any missing XP.
+  when level<53.48
+  level 53.48 grind 7156
+  tip Trade five feathers at a time for standing. Neutral opens the Azshara quests. If the camp is crowded, move on at Unfriendly and finish at the hot springs.
 
 step The safe passage through Timbermaw Hold
   when !turnedin 8465
@@ -134,14 +132,14 @@ step The Videre Elixir
   when turnedin 3908
   accept 3909
 
+step Ragged owlbeasts near the hot springs
+  kill 7450 x15 quest 4521.2 @33.02,39.33 era
+
 step The hot springs and the road east
   zone Winterspring
   when level<54
   level 54 grind 7444
-  tip Take the bears along the hot springs. Keep an eye on the edge of the road for pathfinders and leave the den watchers for 54.
-
-step Ragged owlbeasts near the hot springs
-  kill 7450 x15 quest 4521.2 @33.02,39.33 era
+  tip Take bears and fledgling chillwinds on the way east. Wait until 54 for the raging owlbeasts.
 
 step Raging owlbeasts on the road past Starfall
   kill 7451 x15 quest 4521.1 @55.16,32.52 era
@@ -603,11 +601,16 @@ step Donova at the hot springs
   zone Winterspring
   when onquest 5086
   turnin 5086
+
+step Runners on the road if you are already 55
+  when turnedin 5086
+  when level>=55
   accept 5087 either -- Only if you can split the runners.
   task "Skip the patrol and continue to Starfall." either
 
 step The Winterfall runners
   when onquest 5087
+  when level>=55
   collect 12829 quest 5087.1
   tip The runners travel together. If they will not separate, abandon Winterfall Runners.
 
@@ -633,7 +636,8 @@ step Last chillwinds and Felnok on the return to Everlook
 step Ice Thistle Hills
   zone Winterspring
   when onquest 977
-  collect 12367 x2 quest 977.1
+  collect 12367 x2 quest 977.1 npc 7459 @64.88,40.39 era
+  tip Pull matriarchs near the cave entrance. Leave the patriarchs until 56.
 
 step Umi's horns
   when onquest 977

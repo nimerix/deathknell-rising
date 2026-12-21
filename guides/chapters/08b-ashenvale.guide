@@ -344,6 +344,43 @@ step Camp Taurajo
   turnin 879
   accept 906
   turnin 893
+  tip Give Jorn Skyseer any trophies you picked up along the way. Do not hunt for missing ones.
+
+step Lakota'mani if you have the trophy
+  when has 5099
+  when !turnedin 883
+  accept 883 item 5099
+
+step Lakota'mani's hoof for Jorn
+  when onquest 883
+  turnin 883
+
+step Owatanka if you have the trophy
+  when has 5102
+  when !turnedin 884
+  accept 884 item 5102
+
+step Owatanka's tailspike for Jorn
+  when onquest 884
+  turnin 884
+
+step Washte Pawne if you have the trophy
+  when has 5103
+  when !turnedin 885
+  accept 885 item 5103
+
+step Washte Pawne's feather for Jorn
+  when onquest 885
+  turnin 885
+
+step The Harvester if you have the trophy
+  when has 5138
+  when !turnedin 897
+  accept 897 item 5138
+
+step The Harvester's head for Jorn
+  when onquest 897
+  turnin 897
 
 step The road west out of Camp Taurajo
   zone Mulgore
