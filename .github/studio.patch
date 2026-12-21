@@ -59,7 +59,7 @@ diff --git a/guides/chapters/18-booty-bay.guide b/guides/chapters/18-booty-bay.g
 +  enter "Riverglades" -- Fly to Rog'mar.
 
  step Tan'jani in Rog'mar
-@@ -489,5 +492,7 @@
+@@ -504,5 +507,7 @@
 
  step The flight to the bay if the hearthstone is out
 +  keep boarding Fly to Booty Bay.
@@ -194,14 +194,14 @@ diff --git a/guides/chapters/27-lights-hope.guide b/guides/chapters/27-lights-ho
 diff --git a/guides/chapters/29b-elderwild.guide b/guides/chapters/29b-elderwild.guide
 --- a/guides/chapters/29b-elderwild.guide
 +++ b/guides/chapters/29b-elderwild.guide
-@@ -70,5 +70,5 @@
+@@ -77,5 +77,5 @@
 
  step Bluebell at the foothills
 -  getfp "Tainted Foothills" @55.00,82.77 map 2482 live
 +  talk 260626 @55.10,82.55 map 2482 live -- Learn the Tainted Foothills flight path from Bluebell.
 
  step Hyacinth beside Fraxinus
-@@ -260,5 +260,12 @@
+@@ -267,5 +267,12 @@
    turnin 92100 object 654121
    accept 96550 object 654121
 -  use 274795 quest 96550.1 @9.07,46.69 live -- Listen to the veteran at the overlook.
@@ -215,7 +215,7 @@ diff --git a/guides/chapters/29b-elderwild.guide b/guides/chapters/29b-elderwild
 +  when complete 96550
    turnin 96550
 
-@@ -296,5 +303,6 @@
+@@ -297,5 +304,6 @@
  step Water on the way to Lisbael
    when onquest 96979
 -  use 275991 quest 96979.1 @41.46,44.99 live -- Fill the gourd on the bridge above the falls. Bring it back after the den.
@@ -223,7 +223,7 @@ diff --git a/guides/chapters/29b-elderwild.guide b/guides/chapters/29b-elderwild
 +  use 275991 @41.46,44.99 live -- Fill the gourd on the bridge above the falls. Bring it back after the den.
 
  step Harpy amulets on the way to the shrine
-@@ -412,5 +420,12 @@
+@@ -428,5 +436,12 @@
  step Galvinquam on the way uphill
    talk 255685 quest 93615.1 -- If you missed Solstice, look on the lowest rock by the falls.
 -  use 275991 quest 96979.1 @41.46,44.99 live -- If the gourd is empty, fill it on the bridge above the falls.
@@ -237,7 +237,7 @@ diff --git a/guides/chapters/29b-elderwild.guide b/guides/chapters/29b-elderwild
 +  when complete 96979
    turnin 96979
 
-@@ -443,7 +458,5 @@
+@@ -459,7 +474,5 @@
  step Summit flight master
    when !turnedin 93197
 -  when !taxi "Summit of Eternity"
@@ -246,7 +246,7 @@ diff --git a/guides/chapters/29b-elderwild.guide b/guides/chapters/29b-elderwild
 +  task "Learn the Summit of Eternity flight path here. If you already know it, continue." @68.64,44.11 map 2482 live
 
  step Hearth to Everlook
-@@ -455,5 +468,7 @@
+@@ -471,5 +484,7 @@
  step The return flight
    when zone "Mount Hyjal"
 -  fly "Everlook"
@@ -255,7 +255,7 @@ diff --git a/guides/chapters/29b-elderwild.guide b/guides/chapters/29b-elderwild
 +  enter "Winterspring" -- Fly to Everlook.
 
  step Sebelia's message for Innkeeper Vizzie
-@@ -480,6 +495,9 @@
+@@ -496,6 +511,9 @@
 
  step Flight to the Tainted Foothills
 +  when zone "Winterspring"
@@ -266,7 +266,7 @@ diff --git a/guides/chapters/29b-elderwild.guide b/guides/chapters/29b-elderwild
 +  enter "Mount Hyjal" -- Fly to the Tainted Foothills. Land at Bluebell, south of the workshop.
 
  step The crate at Kaylaena's workshop
-@@ -496,7 +514,9 @@
+@@ -512,7 +530,9 @@
    skipto westcamp when !onquest 96959
    zone Mount Hyjal
 -  when taxi "Summit of Eternity"
@@ -278,7 +278,7 @@ diff --git a/guides/chapters/29b-elderwild.guide b/guides/chapters/29b-elderwild
 +  enter "Summit of Eternity" -- Fly up to the Summit of Eternity. Ride up the trail if the flight is missing.
 
  # A save from before the route changed can already be on Nami's timer.
-@@ -596,7 +616,10 @@
+@@ -612,7 +632,10 @@
  step Back up from the workshop
    when turnedin 92011
 -  when taxi "Summit of Eternity"
@@ -291,7 +291,7 @@ diff --git a/guides/chapters/29b-elderwild.guide b/guides/chapters/29b-elderwild
 +  enter "Summit of Eternity" -- Fly up to the Summit of Eternity. Ride up the trail if the flight is missing.
 
  step Marn and Sebelia at the summit
-@@ -645,14 +668,8 @@
+@@ -661,14 +684,8 @@
  step The skeleton at the arch
    when onquest 96302
 -  when has 273801
@@ -310,7 +310,7 @@ diff --git a/guides/chapters/29b-elderwild.guide b/guides/chapters/29b-elderwild
 +  tip If the smoke has started, stay at the skull until the ritual registers.
 
  step The cultists near the water
-@@ -752,5 +769,6 @@
+@@ -768,5 +785,6 @@
    when onquest 96303
    zone Mount Hyjal
 -  use 273857 quest 96303.1 @74.69,39.82 map 2482 live
@@ -318,7 +318,7 @@ diff --git a/guides/chapters/29b-elderwild.guide b/guides/chapters/29b-elderwild
 +  use 273857 @74.69,39.82 map 2482 live
    tip Target five wisps with the quest item. Use the outer shore to avoid the Pact.
 
-@@ -791,12 +809,17 @@
+@@ -807,12 +825,17 @@
  step Bloodvenom Post from the summit
    when onquest 4741
 +  when zone "Mount Hyjal"
