@@ -16,8 +16,9 @@ Start at the first stop for your character and follow the chapter links.
 | Undead | Deathknell in Tirisfal Glades |
 | Windshaper Skyborne | Thendal on Zephras Isle |
 
-Follow the Barrens route before heading to Tarren Mill. At each leveling
-stop, check your XP first and leave as soon as you hit the target. In
-Winterspring, take the Hyjal route if you want to keep questing.
+Stay in Kalimdor through Ashenvale, Freewind Post and Gloomrise before
+heading to Tarren Mill. At Mirage Raceway, keep **A Bump in the Road** for
+the return trip from Booty Bay. Save the gazers for that visit. At each
+leveling stop, leave as soon as you hit the XP target.
 
 [Report a problem](https://github.com/nimerix/deathknell-rising/issues) · [CC-BY-4.0](LICENSE)
