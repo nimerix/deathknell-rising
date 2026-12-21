@@ -1,10 +1,10 @@
 guide deathknell-rising/horde/undead-solo/valormok
 title Valormok and the Azshara coast
-levels 50-51
+levels 50-52
 zone Ashenvale
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 7
+version 8
 next deathknell-rising/horde/undead-solo/ungoro-crater
 
 step Loh'atu at the Azshara border
@@ -56,9 +56,11 @@ step Wasp nests west of Valormok
 step Kurll
   turnin 91608
 
-step Hunt Spitelash naga to level 50
-  level 50 grind 6194
-  tip Hunt serpent guards in the western ruins and take any tablets you see. Leave at 50. You'll pass through again on the way back to Valormok.
+step Spitelash on the way toward the survey camps
+  zone Azshara
+  when level<51
+  level 51 grind 6196
+  tip Take myrmidons in the ruins and serpent guards along the rim. Leave the reclaimers and Legashi for 51.
 
 step Ekkal beside the road
   accept 86746

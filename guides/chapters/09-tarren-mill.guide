@@ -274,8 +274,7 @@ step Novice Thaivand
 step The rod while clearing the cave mouth
   when onquest 552
   along until leave-cave
-  collect 3708 quest 552.1 npc 2248 @42.06,33.18 era
-  tip Stop at 30 even if the rod never drops.
+  collect 3708 quest 552.1 npc 2248 @42.06,33.18 era -- Stop at 30 even if the rod never drops.
 
 step Cave Yetis near the entrance
   zone Hillsbrad Foothills

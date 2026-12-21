@@ -4,7 +4,7 @@ levels 48-51
 zone Undercity
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 7
+version 8
 next deathknell-rising/horde/undead-solo/emerald-sanctuary
 
 step The wyvern to Stonard
@@ -33,6 +33,12 @@ step The bloodmages
   accept 2585
   accept 2601
   accept 2603
+
+step The north edge of the Blasted Lands
+  zone Blasted Lands
+  when level<49
+  level 49 grind 5982
+  tip Clear slayers and basilisks for the bloodmages before taking scorpoks. Save the gizzards, brains and jowls.
 
 step The northern hunting grounds
   tip These counts cover all five hand-ins. Kill slayers and snickerfangs as you move between boars, basilisks and scorpids.
@@ -65,7 +71,6 @@ step The dispatch commander in Stonard
 
 step Bengor in Stonard
   turnin 2622
-  tip Leave the Swamp Talker for your next visit to Stonard.
 
 step A return to Kargath
   zone Swamp of Sorrows
@@ -203,9 +208,11 @@ step The southern rim
   note "Stay above the Slag Pit on the road to Blackrock Mountain."
   goto 36.55,61.46 "Heavy war golems on the southern rim"
 
-step The level 50 hunt
+step The south rim before Blackrock Mountain
+  zone Searing Gorge
   when level<50
   level 50 grind 5854
+  tip Follow the southern rim toward Blackrock Mountain. Take isolated war golems and lava spiders on the way.
 
 step Through Blackrock Mountain
   zone Searing Gorge
@@ -222,11 +229,6 @@ step Tinkee Steamboil
   accept 4726
   accept 4296
 
-step Broodlings on the way to the tablet
-  along until broodlings
-  use 12284 quest 4726.1 @57.59,31.63 -- Mark a living broodling.
-  collect 12283 x8 quest 4726.1 @57.59,31.63 -- Loot the crystal after the kill.
-
 step Ruins of Thaurissan
   collect 11470 quest 4296.1 -- Copy the inscription from the Tablet of the Seven.
   tip The scalding broodlings here are level 53-54. Leave tough pulls for the easier black broodlings north of Dreadmaul Rock.
@@ -237,7 +239,6 @@ step The four pillars on Dreadmaul Rock
   turnin 3821
 
 step Black broodlings on the way back to Flame Crest
-  label broodlings
   tip Stay clear of patrolling elite dragonkin. Each broodling leaves a crystal when killed after tagging it.
   use 12284 quest 4726.1 @81.01,28.20 -- Use the device before killing each black broodling.
   collect 12283 x8 quest 4726.1 @81.01,28.20 -- Loot the crystals beside the bodies.
@@ -246,7 +247,15 @@ step Black broodlings on the way back to Flame Crest
   accept 4808
 
 step Return to the Undercity
+  when bound "Undercity"
+  when !cooldown item 6948
   hearth "Undercity"
+
+step Fly north if the stone is down
+  when zone "Burning Steppes"
+  zone Burning Steppes
+  goto 65.6,24.2 "Vahgruk at Flame Crest" era
+  fly "Undercity"
 
 step The zeppelin tower
   zone Tirisfal Glades

@@ -1,17 +1,63 @@
 guide deathknell-rising/horde/undead-solo/highperch
-title Highperch, Screeching Gorge and the road to Desolace
-levels 32-33
+title Mirage Raceway, Ratchet and the Charred Vale
+levels 30-33
 zone Thousand Needles
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 5
+version 6
 next deathknell-rising/horde/undead-solo/desolace
 
-step Any remaining deliveries from Mirage Raceway
-  accept 1178 only Horde
-  accept 1106 only Horde
-  accept 1111 only Horde
-  accept 5762 only Horde
+step Kravel and the Brassbolts at Mirage Raceway
+  accept 1110
+  accept 1104
+  accept 1105
+
+step Pozzik at the stands
+  accept 1176
+
+step Rocket car parts across the flats
+  along until wreckage
+  collect 5798 x30 quest 1110.1
+
+step Vulture bones on the northern flats
+  along until bones
+  collect 5848 x10 quest 1176.1 npc 4154
+
+step Tortoises and scorpids
+  collect 5795 x9 quest 1105.1 npc 4142 @75.38,63.11 era
+  collect 5794 x6 quest 1104.1 npc 4140 @73.92,61.02 era
+  tip The northern tortoises, reavers and scavengers are lower level than their southern counterparts.
+
+step Tortoises on the northern flats
+  zone Thousand Needles
+  when level<30.7
+  level 30.7 grind 4142
+  tip Work west along the edge of the flats. Take tortoises, reavers and scavengers together while collecting car parts.
+
+step The last bones north of the track
+  label bones
+  when onquest 1176
+  collect 5848 x10 quest 1176.1 npc 4154
+
+step The last parts on the way back to Trackmaster Zherin
+  label wreckage
+  collect 5798 x30 quest 1110.1
+
+step Zherin, Pozzik and any remaining reports at the stands
+  turnin 1176
+  accept 1178
+  turnin 1105
+  turnin 1104
+  accept 1106
+  turnin 1110
+  accept 1111
+  accept 5762
+
+step The western edge of the track
+  zone Thousand Needles
+  when level<31.52
+  level 31.52 grind 4147
+  tip Pull scattered basilisks between the track and the hive. Stay clear of the southern gazers.
 
 step Silithid searchers west of the raceway
   collect 5877 x1 npc 4130 @67.72,83.51 era
@@ -23,90 +69,67 @@ step Parts for Korran
   collect 5853 x3 quest 1148.3
   tip Searchers and hive drones drop all three parts. Stay on the edge of the hive.
 
+step West of the raceway
+  zone Thousand Needles
+  when level<32
+  level 32 grind 4151
+  tip Take the level 32 crystalhides and the reavers as you loop north. Leave at 32 for the Family Tree delivery.
+
 step Back to Freewind
   when !cooldown item 6948
   hearth "Freewind Post"
-
-step Arnak Grimtotem
-  collect 12884 quest 5147.1
-
-step Highperch first if you are walking back to Freewind
-  when money<11s60c
-  collect 12356 x10 quest 4767.1 @11.83,33.18 era
-  tip Follow the ramp into Highperch and sweep the lower nests from north to south. Take the canyon on the way back.
-
-step Stolen supplies on the way through the canyon
-  along until supplies
-  collect 279383 x8 quest 98069.1 @26.92,47.15 map 1441 era
-
-step Screeching Gorge harpies
-  tip Loot the crates as you clear the harpies. The windcallers are farther south.
-  kill 4100 x5 quest 98070.1
-  kill 4101 x5 quest 98070.2
-  kill 4104 x5 quest 98070.3
-
-step Last crates in the canyon
-  label supplies
-  collect 279383 x8 quest 98069.1 @26.81,52.15 map 1441 era
-
-step Highperch wyvern eggs
-  collect 12356 x10 quest 4767.1 @11.83,33.18 era
-  tip Take the ramp up to Highperch. Sweep the lower nests from north to south before climbing for any eggs you still need.
-
-step The road from Highperch to Feralas
-  when onquest 4767,98069,98070,5147
-  when taxi "Freewind Post"
-  when !taxi "Camp Mojache"
-  when money>=11s60c
-  goto 7.98,10.93 "Pass into Feralas"
-  enter "Feralas"
-
-step Shyn at Camp Mojache
-  label shyn
-  when onquest 4767,98069,98070,5147
-  when taxi "Freewind Post"
-  when money>=11s60c
-  zone Feralas
-  tip Follow the canyon northwest to Feralas and get the flight path at Camp Mojache.
-  getfp "Camp Mojache"
-  tip Fly to Freewind Post for the hand-ins, then fly back to Shyn.
-
-step Fly back with the eggs and supplies
-  when zone "Feralas"
-  when taxi "Freewind Post"
-  fly "Freewind Post"
-
-step Freewind Post
-  zone Thousand Needles
-  turnin 4767
-  turnin 98069
-  turnin 98070
-  turnin 5147
 
 step Cliffwatcher Longhorn's report
   when level>=32
   accept 5361
 
-step Nyse at Freewind Post
-  when taxi "Camp Mojache"
-  when money>=7s30c
+step The flight to the Crossroads
   zone Thousand Needles
   goto 45.02,49.13 "Freewind Post flight master" era
-  fly "Camp Mojache"
+  fly "Crossroads"
 
-step The Feralas road on foot
-  when !taxi "Camp Mojache"
-  zone Thousand Needles
-  goto 7.98,10.93 "Pass into Feralas"
-  enter "Feralas"
+step Korran at the Crossroads
+  zone The Barrens
+  turnin 1148
+  accept 1184
+  accept 1145
 
-step Camp Mojache on foot
-  when !done shyn
-  zone Feralas
-  getfp "Camp Mojache"
+step East to the Ratchet docks
+  zone The Barrens
+  goto 51.50,30.41 "Crossroads wind rider" era
+  fly "Ratchet"
 
-step North into Desolace
-  zone Feralas
-  tip From Camp Mojache, follow the road northwest to Desolace.
-  goto 45.45,2.82 "Road to Desolace"
+step Klannoc Macleod on Fray Island
+  only Warrior
+  when onquest 1718
+  tip Go south along the Merchant Coast and wade the shallow sand bar to the island: off it the water is deep.
+  turnin 1718
+  accept 1719
+
+step The Affray for Berserker Stance
+  only Warrior
+  when onquest 1719
+  tip Stand on the grate at 68.6,48.7. Fight the challengers one at a time, then defeat Big Will (level 33). You have 10 minutes. Demoralizing Shout makes the challengers flee and come back together.
+  kill 6238 quest 1719.1 -- Big Will comes out after the challengers.
+  complete 1719 @68.61,48.72
+  turnin 1719 -- Klannoc Macleod: Berserker Stance
+
+step Ratchet
+  zone The Barrens
+  getfp "Ratchet"
+  turnin 1178
+  accept 1180
+
+step Wharfmaster Dizzywig at the docks
+  turnin 1111
+  accept 1112
+
+step Ratchet to Sun Rock Retreat
+  zone The Barrens
+  goto 63.12,37.11 "Ratchet wind rider" era
+  fly "Sun Rock Retreat"
+
+step The Charred Vale
+  zone Stonetalon Mountains
+  goto 30.21,75.61 "Desolace pass" era
   enter "Desolace"

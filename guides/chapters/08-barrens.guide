@@ -74,12 +74,21 @@ step The message from Ziz
   accept 1095
 
 step Wharfmaster Dizzywig
-  when !turnedin 892
+  when onquest 890
   turnin 890 only Horde
+
+step The return message from Dizzywig
+  when turnedin 890
+  when !turnedin 892
+  when !onquest 892
   accept 892 only Horde
 
 step Gazlowe’s shipment
+  when onquest 892
   turnin 892 only Horde
+
+step Back for the stashes
+  when turnedin 892
   accept 888
 
 step The wanted poster
@@ -103,6 +112,7 @@ step Baron Longshore at the beached ships
   collect 5084 quest 895.1
 
 step The pirate stashes on the way to Northwatch
+  when onquest 888
   collect 5077 quest 888.2
   collect 5076 quest 888.1
   tip Watch for Baron Longshore patrolling between the stashes.
@@ -144,8 +154,11 @@ step Mebok on the way to Gazlowe
   collect 5055 x5 quest 865.1 npc 3256 @60.89,50.02 era only Horde
   turnin 865 only Horde
 
-step Gazlowe’s stolen goods and bounty
+step Gazlowe’s stolen goods
+  when onquest 888
   turnin 888
+
+step Gazlowe’s bounty
   turnin 895
 
 step Level 20 on the coast toward Islen

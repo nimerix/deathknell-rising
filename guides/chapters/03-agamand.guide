@@ -214,15 +214,19 @@ step Coleman Farthing
   accept 1821
 
 step The Agamand family crypt
-  when onquest 408,1821
+  when onquest 408
   kill 1534 x8 quest 408.1
   kill 1530 x8 quest 408.2
   collect 3082 quest 408.3
+  tip Captain Dargol waits at the bottom of the crypt.
+
+step The four weapons in the crypt
+  only Warrior
+  when onquest 1821
   collect 7567 quest 1821.1 only Warrior
   collect 7568 quest 1821.2 only Warrior
   collect 7569 quest 1821.3 only Warrior
   collect 7566 quest 1821.4 only Warrior
-  tip Captain Dargol waits at the bottom of the crypt.
 
 step Return from the crypt
   when onquest 408,1821

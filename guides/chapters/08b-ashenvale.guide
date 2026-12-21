@@ -336,6 +336,7 @@ step Pesterhides along the return to the lift
 
 step The wind rider back to Camp Taurajo
   zone Thousand Needles
+  goto 45.02,49.13 "Freewind Post flight master" era
   fly "Camp Taurajo"
 
 step Camp Taurajo
@@ -346,13 +347,11 @@ step Camp Taurajo
 
 step The road west out of Camp Taurajo
   zone Mulgore
-  enter "Mulgore"
-  tip Follow the road through Bloodhoof Village. Stay below the Thunder Bluff lifts and go north to the skycutter landing.
+  enter "Mulgore" -- Follow the road through Bloodhoof Village. Stay below the Thunder Bluff lifts and go north to the skycutter landing.
 
 step North of the skycutter
   zone Mulgore
-  goto 34.30,25.65 "Mulgore skycutter landing" live
-  tip Continue north past the dock. Stay on the plateau.
+  goto 34.30,25.65 "Mulgore skycutter landing" live -- Continue north past the dock. Stay on the plateau.
 
 step Muln, Mazu’kon and Yorn on the plateau
   zone Mulgore
@@ -373,8 +372,7 @@ step The southern edge of Gloomrise
 step Silk and toxin among the spiders
   along until samples
   collect 273181 x3 quest 96260.1 npc 264081 @31.20,11.42 live
-  collect 273001 x5 quest 96241.1 @32.34,9.94 live
-  tip Use the Toxin Extractor on the gnawed corpses as you clear the way.
+  collect 273001 x5 quest 96241.1 @32.34,9.94 live -- Use the Toxin Extractor on the gnawed corpses as you clear the way.
 
 step Soldiers on the edge of the nests
   kill 264083 x5 quest 96259.2 @31.38,11.92 live

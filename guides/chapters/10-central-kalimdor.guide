@@ -1,13 +1,13 @@
 guide deathknell-rising/horde/undead-solo/central-kalimdor
-title Hammerfall, Orgrimmar and the Mirage Raceway
-levels 30-34
-zone Arathi Highlands
+title The Undercity, Freewind Post and Highperch
+levels 30-32
+zone Hillsbrad Foothills
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 8
+version 9
 next deathknell-rising/horde/undead-solo/highperch
 
-step Tarren Mill before Arathi
+step Tarren Mill before the flight
   zone Hillsbrad Foothills
   getfp "Tarren Mill"
 
@@ -19,105 +19,7 @@ step Bel'varil if you already have the tokens
 
 step Krusk before leaving town
   label tallow
-  when !onquest 676
-  when !turnedin 676
   accept 1361 npc 2229
-
-step Tallow
-  accept 676
-
-step Krusk if you already have the missive
-  when onquest 533
-  skipto wall when !complete 533
-  collect 3601 quest 533.1 npc 2240 @50.60,21.20 era only Horde
-  turnin 533 only Horde
-
-step Thoradin's Wall
-  label wall
-  goto 81.96,56.91 "The gap in Thoradin's Wall"
-  enter "Arathi Highlands"
-
-step Hammerfall
-  zone Arathi Highlands
-  tip Follow the road east to the orc town.
-  getfp "Hammerfall"
-  sethome "Hammerfall"
-  accept 655
-  turnin 655
-  accept 672
-  accept 671
-  accept 97539
-
-step Spidersilk on the way to Northfold and Boulderfist
-  along until silk
-  collect 278225 x12 quest 97539.1 npc 2563 @54.30,32.51 era
-
-step Highland striders on the road west
-  along until northfold
-  collect 4512 x10 quest 672.1 npc 2559 @52.29,32.43 era
-
-step The Syndicate at Northfold
-  collect 4495 x10 quest 671.1
-
-step The last raptor eyes below Northfold
-  label northfold
-  collect 4512 x10 quest 672.1 npc 2559 @32.70,36.13 era
-
-step Highland striders below Northfold
-  when level<31
-  level 31 grind 2559
-
-step Boulderfist Hall
-  tip Pull ogres along the edge of the camp before working in toward the enforcers.
-  kill 2562 x8 quest 676.1
-  kill 2564 x10 quest 676.2
-
-step Hearth from Boulderfist Hall
-  when !cooldown item 6948
-  hearth "Hammerfall"
-
-step Back to Hammerfall
-  turnin 676
-  accept 677
-  turnin 671
-  turnin 672
-  accept 674
-  turnin 674
-  accept 675
-  turnin 675
-
-step Doctor Victor if you have the silk
-  when onquest 97539
-  skipto silk when !complete 97539
-  turnin 97539
-
-step Plains creepers south of Hammerfall
-  label silk
-  when onquest 97539
-  collect 278225 x12 quest 97539.1 npc 2563 @69.84,56.17 era
-  tip The smaller creepers drop the same silk as the level 35-36 giants.
-
-step Witherbark Village south of Hammerfall
-  kill 2554 x10 quest 677.1 @70.71,58.83 era
-  kill 2555 x8 quest 677.3 @69.93,61.62 era
-  kill 2556 x10 quest 677.2 @71.88,63.02 era
-  tip Work the north edge. Pull level 34 headhunters singly and stay clear of elites.
-
-step Return from Witherbark Village
-  when !cooldown item 6948
-  hearth "Hammerfall"
-
-step The road back to Hammerfall
-  when cooldown item 6948
-  goto 74.24,33.92 "Drum Fel" era
-
-step Drum Fel
-  tip If your hearth is cooling, take the road north from Witherbark Village to Hammerfall.
-  turnin 677
-
-step Doctor Victor before the flight
-  when onquest 97539
-  turnin 97539
 
 step Flight to the Undercity
   fly "Undercity"
@@ -154,7 +56,6 @@ step Orgrimmar quest givers
 step Keldran in the Cleft of Shadow
   turnin 1431
   accept 1432
-  accept 1361 npc 3230 only Horde
 
 step Flight to the Crossroads
   goto 45.28,63.75 "Orgrimmar wind rider" era
@@ -165,41 +66,21 @@ step Regthar Deathgate west of the Crossroads
   turnin 1361
   accept 1362
 
-step Fly from the Crossroads to Ratchet
-  only Warrior
-  when onquest 1718
+step From the Crossroads to Freewind Post
+  when taxi "Freewind Post"
+  when !onquest 1536
   zone The Barrens
   goto 51.50,30.41 "Crossroads wind rider" era
-  fly "Ratchet"
-
-step Klannoc Macleod on Fray Island
-  only Warrior
-  when onquest 1718
-  tip Go south along the Merchant Coast and wade the shallow sand bar to the island: off it the water is deep.
-  turnin 1718
-  accept 1719
-
-step The Affray for Berserker Stance
-  only Warrior
-  when onquest 1719
-  tip Stand on the grate at 68.6,48.7. Fight the challengers one at a time, then defeat Big Will (level 33). You have 10 minutes. Demoralizing Shout makes the challengers flee and come back together.
-  kill 6238 quest 1719.1 -- Big Will comes out after the challengers.
-  complete 1719 @68.61,48.72
-  turnin 1719 -- Klannoc Macleod: Berserker Stance
-
-step Fly on to Camp Taurajo
-  only Warrior
-  when turnedin 1719
-  goto 63.12,37.11 "Ratchet wind rider" era
-  fly "Camp Taurajo"
+  fly "Freewind Post"
 
 step Fly from the Crossroads to Camp Taurajo
-  only !Warrior
+  when !zone "Thousand Needles"
   zone The Barrens
   goto 51.50,30.41 "Crossroads wind rider" era
   fly "Camp Taurajo"
 
 step Camp Taurajo
+  when !zone "Thousand Needles"
   getfp "Camp Taurajo"
 
 step Brine on the road to the Great Lift
@@ -211,6 +92,7 @@ step Brine on the road to the Great Lift
   tip Fill the blue waterskin on the way back from Desolace.
 
 step The Great Lift
+  when !zone "Thousand Needles"
   goto 44.15,91.23 "The Great Lift"
   enter "Thousand Needles"
 
@@ -229,80 +111,68 @@ step Prate Cloudseer high above the canyon
   tip The path to Prate runs up the north cliff of Thousand Needles.
   turnin 1531
 
-step Kravel and the Brassbolts at Mirage Raceway
-  accept 1110
-  accept 1104
-  accept 1105
+step The letters from Darkcloud Pinnacle
+  when turnedin 4841
+  zone Thousand Needles
+  accept 5064
 
-step Pozzik and Trackmaster Zherin
-  accept 1176
-  accept 1175
+step The Grimtotem chests on the way to Arnak
+  when onquest 5064
+  zone Thousand Needles
+  interact 190484 quest 5064.3
+  interact 190483 quest 5064.2
+  interact 176344 quest 5064.1 @31.79,32.58 era
+  tip Follow the bridges between the camp platforms. Keep to the edges when pulling guards.
 
-step Rocket car parts across the flats
-  along until wreckage
-  collect 5798 x30 quest 1110.1
+step Arnak Grimtotem
+  collect 12884 quest 5147.1
 
-step Vulture bones on the northern flats
-  along until bones
-  collect 5848 x10 quest 1176.1
+step Lakota beside Arnak
+  zone Thousand Needles
+  accept 4904
+  tip Only start the escort if Lakota is free. Skip it if another player has started.
 
-step Basilisks on the way to the tortoises
-  along until basilisks
-  kill 4147 x10 quest 1175.1
+step Escort Lakota off the pinnacle
+  when onquest 4904
+  complete 4904 @30.93,37.12 era
+  tip Stay beside her on the bridges and clear attackers before moving on.
 
-step Crystalhides on the way to the tortoises
-  along until crystalhides
-  kill 4151 x10 quest 1175.2
+step Stolen supplies on the way through the canyon
+  along until supplies
+  collect 279383 x8 quest 98069.1 @26.92,47.15 map 1441 era
 
-step Tortoises and scorpids
-  collect 5795 x9 quest 1105.1 npc 4142 @75.38,63.11 era
-  collect 5794 x6 quest 1104.1 npc 4140 @73.92,61.02 era
-  tip The northern tortoises, reavers and scavengers are lower level than their southern counterparts.
+step Screeching Gorge harpies
+  tip Loot the crates as you clear the harpies. The windcallers are farther south.
+  kill 4100 x5 quest 98070.1
+  kill 4101 x5 quest 98070.2
+  kill 4104 x5 quest 98070.3
 
-step The last basilisks
-  label basilisks
-  kill 4147 x10 quest 1175.1 @75.35,61.47 era
+step Last crates in the canyon
+  label supplies
+  collect 279383 x8 quest 98069.1 @26.81,52.15 map 1441 era
 
-step Crystalhides on the return to the stands
-  label crystalhides
-  kill 4151 x10 quest 1175.2 @76.92,64.67 era
+step Highperch wyvern eggs
+  collect 12356 x10 quest 4767.1 @11.83,33.18 era
+  tip Take the ramp up to Highperch. Sweep the lower nests from north to south before climbing for any eggs you still need.
 
-step The Brassbolts on the way south
-  when !complete 1175
-  turnin 1105
-  turnin 1104
-  accept 1106
+step Back to Freewind from Highperch
+  when bound "Freewind Post"
+  when has 6948
+  when !cooldown item 6948
+  zone Thousand Needles
+  hearth "Freewind Post"
 
-step Kravel if you already have all 30 parts
-  when !complete 1175
-  when level>=30
-  when onquest 1110
-  skipto gazers when !complete 1110
-  turnin 1110
-  accept 1111
-  accept 5762
+step Freewind Post
+  zone Thousand Needles
+  turnin 4767
+  turnin 98069
+  turnin 98070
+  turnin 5147
 
-step Saltstone gazers south of the stands
-  label gazers
-  kill 4150 x6 quest 1175.3 @79.40,87.17 era
+step The Grimtotem letters
+  when complete 5064
+  turnin 5064
 
-step The last bones on the southern flats
-  label bones
-  when onquest 1176
-  collect 5848 x10 quest 1176.1
-  tip Salt Flats Vultures also drop the bones.
-
-step The last parts on the way back to Trackmaster Zherin
-  label wreckage
-  collect 5798 x30 quest 1110.1
-
-step Zherin, Pozzik and any remaining reports at the stands
-  turnin 1175
-  turnin 1176
-  accept 1178
-  turnin 1105
-  turnin 1104
-  accept 1106
-  turnin 1110
-  accept 1111
-  accept 5762
+step Thalia near the other reports
+  when complete 4904
+  turnin 4904

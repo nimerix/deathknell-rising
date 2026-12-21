@@ -1,10 +1,10 @@
 guide deathknell-rising/horde/undead-solo/brackenwall
 title Ratchet, Brackenwall Village and the flight to Freewind Post
-levels 41-43
+levels 42-45
 zone Stranglethorn Vale
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 7
+version 8
 next deathknell-rising/horde/undead-solo/eastwind-shore
 
 step Krazek if you missed him at the inn
@@ -342,7 +342,3 @@ step Tharg before the flight
 
 step Flight to Freewind Post
   fly "Freewind Post"
-
-step Freewind Post
-  zone Thousand Needles
-  sethome "Freewind Post"

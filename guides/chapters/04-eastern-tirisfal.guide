@@ -60,9 +60,14 @@ step Duskbat pelts on the eastern road
   along until easternroad
   collect 2876 x5 quest 375.1
 
-step Scarlet insignias and wildlife on the eastern road
+step Scarlet insignias on the eastern road
+  when onquest 374
   along until easternroad
   collect 2875 x10 quest 374.1
+
+step Wildlife on the eastern road
+  when onquest 97558
+  along until easternroad
   collect 278242 x8 quest 97558.1
   collect 278243 x6 quest 97558.2
 
@@ -89,6 +94,7 @@ step The Cult of the Damned camp
 
 step Zealots and bats along the eastern road
   label easternroad
+  when onquest 374
   collect 2875 x10 quest 374.1
 
 step Pelts from the duskbats
@@ -129,6 +135,7 @@ step Shelene Rhobart on the way back to Brill
   turnin 97558
 
 step Brill hand-ins
+  when onquest 374
   turnin 374
 
 step Report to Zygand before leaving Brill

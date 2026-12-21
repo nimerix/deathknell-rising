@@ -1,13 +1,14 @@
 guide deathknell-rising/horde/undead-solo/the-bulwark
-title The Fallen Hero, the Bulwark and the four plague cauldrons
+title The Bulwark and the four plague cauldrons
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 6
+version 7
 faction Horde
-levels 57-59
+levels 58-60
 zone Winterspring
 next deathknell-rising/horde/undead-solo/lights-hope
 
 step The Orgrimmar flight
+  when zone "Winterspring"
   goto 60.49,36.34 "Yugrek in Everlook"
   fly "Orgrimmar"
 
@@ -90,6 +91,19 @@ step Chromie's lockboxes
   collect 12638 x5 quest 4972.1 -- Search the small lockboxes around the ruined buildings.
   turnin 4972
 
+step Spare watches while you are still with Chromie
+  when has 12638 x5
+  when turnedin 4972
+  when !onquest 4973
+  when !turnedin 4973
+  accept 4973
+
+step Chromie’s second set
+  when onquest 4973
+  when has 12638 x5
+  collect 12638 x5 anywhere
+  turnin 4973
+
 step Report at the Bulwark
   turnin 5098
   accept 838
@@ -98,102 +112,65 @@ step Report at the Bulwark
   turnin 5230
   accept 5231
 
+step Minion stones at the Bulwark
+  when turnedin 5405
+  when has 12840 x20
+  when !turnedin 5408
+  when !onquest 5408
+  zone Western Plaguelands
+  accept 5408
+
+step Hand in the minion stones at the Bulwark
+  when onquest 5408
+  when has 12840 x20
+  zone Western Plaguelands
+  collect 12840 x20 anywhere
+  turnin 5408
+
+step Invader stones at the Bulwark
+  when turnedin 5405
+  when has 12841 x10
+  when !turnedin 5407
+  when !onquest 5407
+  zone Western Plaguelands
+  accept 5407
+
+step Hand in the invader stones at the Bulwark
+  when onquest 5407
+  when has 12841 x10
+  zone Western Plaguelands
+  collect 12841 x10 anywhere
+  turnin 5407
+
+step Corruptor stones at the Bulwark
+  when turnedin 5405
+  when has 12843 x1
+  when !turnedin 5406
+  when !onquest 5406
+  zone Western Plaguelands
+  accept 5406
+
+step Hand in the corruptor stones at the Bulwark
+  when onquest 5406
+  when has 12843 x1
+  zone Western Plaguelands
+  collect 12843 x1 anywhere
+  turnin 5406
+
 step West to the Undercity
   zone Tirisfal Glades
   goto 83.17,69.09 "West along the Brill road"
   enter "Tirisfal Glades"
 
-step The inn in the Undercity
+step Jeremiah in the Undercity
   zone Undercity
   enter "Undercity"
-  sethome "Undercity"
 
 step Jeremiah's parcel
   turnin 5023
   accept 5049
   turnin 5049
   accept 5050
-
-step Felnok's package for Tinkee
-  when onquest 4810
-  goto 63.09,48.32 "Undercity flight master" era
-  fly "Flame Crest"
-
-step Tinkee Steamboil
-  when onquest 4810
-  zone Burning Steppes
-  turnin 4810
-
-step Flight to Stonard
-  when turnedin 2622
-  when !turnedin 2681
-  fly "Stonard"
-
-step Bengor in Stonard
-  zone Swamp of Sorrows
-  when turnedin 2622
-  accept 2623
-
-step The Swamp Talker's orders
-  when onquest 2623
-  collect 8463 quest 2623.1 npc 950 @62.40,84.60 era
-  tip Search the camps along the southern edge of the swamp.
-
-step The Fallen Hero at the border
-  when onquest 2623
-  turnin 2623
-  accept 2801
-  talk 7572 quest 2801.1
-  turnin 2801
-  accept 2681
-
-step Stones near Dreadmaul Hold
-  skipto returnnorth when !onquest 2681
-  zone Blasted Lands
-  enter "Blasted Lands"
-  kill 7669 x3 quest 2681.2 "Weaken servants of Grol beside their stone"
-  interact 141857 -- Touch the nearby stone when each servant is helpless.
-
-step The western rise
-  kill 7671 x3 quest 2681.4 "Weaken servants of Sevine beside their stone"
-  interact 141859 -- Touch the stone to release each servant.
-
-step The southern stones
-  kill 7668 x9 quest 2681.1 "Weaken servants of Razelikh beside their stone"
-  interact 141812 -- Touch the stone to release each servant.
-
-step The stones by Serpent's Coil
-  kill 7670 x3 quest 2681.3 "Weaken servants of Allistarj beside their stone"
-  interact 141858 -- Touch the stone to release each servant.
-
-step The Fallen Hero
-  when onquest 2681
-  zone Swamp of Sorrows
-  enter "Swamp of Sorrows"
-  turnin 2681
-  accept 2702
-
-step Corporal Thund Splithoof
-  when onquest 2702
-  turnin 2702
-  accept 2701
-  turnin 2701
-
-step Return to the Undercity
-  label returnnorth
-  when !zone "Undercity"
-  when !cooldown item 6948
-  when bound "Undercity"
-  hearth "Undercity"
-
-step Flight north from Stonard
-  when zone "Swamp of Sorrows"
-  goto 46.05,54.68 "Stonard flight master"
-  fly "Undercity"
-
-step Back from Flame Crest without a Stonard stop
-  when zone "Burning Steppes"
-  fly "Undercity"
 
 step Back through Tirisfal
   zone Tirisfal Glades

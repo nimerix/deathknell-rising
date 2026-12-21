@@ -1,10 +1,10 @@
 guide deathknell-rising/horde/undead-solo/hammerfall
-title The Dalaran internment camp, Hammerfall and Strahnbrad
-levels 33-35
+title Tarren Mill, Hammerfall and the Witherbark
+levels 34-37
 zone Orgrimmar
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 7
+version 8
 next deathknell-rising/horde/undead-solo/gromgol
 
 step The Undercity zeppelin
@@ -47,6 +47,9 @@ step Back to the Sepulcher
 
 step Flight to Tarren Mill
   fly "Tarren Mill"
+
+step Tallow
+  accept 676
 
 step The internment camp assignments
   zone Hillsbrad Foothills
@@ -131,65 +134,6 @@ step Krusk's missive
   when onquest 533
   turnin 533 only Horde
 
-step Flight to Hammerfall
-  fly "Hammerfall"
-
-step Hammerfall and the Shards of Myzrael
-  zone Arathi Highlands
-  sethome "Hammerfall"
-  accept 678
-  accept 701
-  accept 92519
-  accept 642
-
-step Dabyrie's Farmstead
-  collect 5830 quest 1164.1
-
-step Fardel and Marcel
-  collect 5831 quest 1164.3
-  collect 5832 quest 1164.2
-
-step Highland thrashers before Drywhisker Gorge
-  when level<34
-  level 34 grind 2560 -- Hunt level 33-34 Highland Thrashers before entering the gorge.
-
-step Drywhisker Gorge
-  collect 4435 x12 quest 642.1 npc 2572 @76.02,44.39 era
-  tip Hunt level 35-36 Drywhisker Kobolds on the outer slope. The higher-level diggers and surveyors deeper in the gorge drop shards at the same rate.
-
-step The Iridescent Shards
-  turnin 642
-
-step Go'Shek Farm
-  collect 278462 quest 92519.1 @60.19,58.87 map 1417 era
-
-step Fleshstalkers on the way to the Boulderfist camp
-  along until hearts
-  collect 4513 x12 quest 701.1 npc 2561 @55.11,67.46 era
-
-step Boulderfist ogres
-  tip The ogre camp and the raptors share the southern hills. Molok the Crusher, a level 39 rare, roams the camp.
-  kill 2566 x10 quest 678.1
-  kill 2567 x4 quest 678.2
-
-step The last raptor hearts
-  label hearts
-  collect 4513 x12 quest 701.1 npc 2561 @53.09,68.78 era
-
-step Back to Hammerfall
-  hearth "Hammerfall"
-  turnin 678
-  turnin 92519
-  turnin 701
-  accept 702
-
-step Gor'mul
-  turnin 702
-  accept 847
-
-step Tor'gan
-  turnin 847
-
 step Gol'dir's rescue
   label pick-rescue
   task "Free Gol'dir in Strahnbrad" -- Check this task to take this route.
@@ -200,10 +144,6 @@ step Leave Gol'dir's rescue
   when !done pick-rescue
   when onquest 503
   abandon 503
-
-step Flight back to Tarren Mill
-  when done pick-rescue
-  fly "Tarren Mill"
 
 step Krusk
   zone Hillsbrad Foothills
@@ -241,10 +181,141 @@ step Krusk after freeing Gol'dir
   when onquest 506
   turnin 506
 
-step Zarise at Tarren Mill
-  zone Hillsbrad Foothills
-  when zone "Hillsbrad Foothills"
-  goto 60.21,18.75 "Tarren Mill bat handler" era
+step Thoradin's Wall
+  goto 81.96,56.91 "The gap in Thoradin's Wall"
+  enter "Arathi Highlands"
+
+step Hammerfall
+  zone Arathi Highlands
+  tip Follow the road east to the orc town.
+  getfp "Hammerfall"
+  sethome "Hammerfall"
+  accept 655
+  turnin 655
+  accept 672
+  accept 671
+  accept 97539
+
+step Spidersilk on the way to Northfold and Boulderfist
+  along until silk
+  collect 278225 x12 quest 97539.1 npc 2563 @54.30,32.51 era
+
+step Highland striders on the road west
+  along until northfold
+  collect 4512 x10 quest 672.1 npc 2559 @52.29,32.43 era
+
+step The crystal on the west road
+  zone Arathi Highlands
+  accept 642
+
+step Dabyrie's Farmstead
+  collect 5830 quest 1164.1
+
+step Fardel and Marcel
+  collect 5831 quest 1164.3
+  collect 5832 quest 1164.2
+
+step The Syndicate at Northfold
+  collect 4495 x10 quest 671.1
+
+step The last raptor eyes below Northfold
+  label northfold
+  collect 4512 x10 quest 672.1 npc 2559 @32.70,36.13 era
+
+step Boulderfist Hall
+  tip Pull ogres along the edge of the camp before working in toward the enforcers.
+  kill 2562 x8 quest 676.1
+  kill 2564 x10 quest 676.2
+
+step Hearth from Boulderfist Hall
+  when !cooldown item 6948
+  hearth "Hammerfall"
+
+step Back to Hammerfall
+  turnin 676
+  accept 677
+  turnin 671
+  turnin 672
+  accept 674
+  turnin 674
+  accept 675
+  turnin 675
+
+step Drywhisker Gorge
+  collect 4435 x12 quest 642.1 npc 2572 @76.02,44.39 era
+  tip Hunt level 35-36 Drywhisker Kobolds on the outer slope. The higher-level diggers and surveyors deeper in the gorge drop shards at the same rate.
+
+step The Iridescent Shards
+  turnin 642
+
+step Plains creepers south of Hammerfall
+  label silk
+  when onquest 97539
+  collect 278225 x12 quest 97539.1 npc 2563 @69.84,56.17 era
+  tip The smaller creepers drop the same silk as the level 35-36 giants.
+
+step Witherbark Village south of Hammerfall
+  kill 2554 x10 quest 677.1 @70.71,58.83 era
+  kill 2555 x8 quest 677.3 @69.93,61.62 era
+  kill 2556 x10 quest 677.2 @71.88,63.02 era
+  tip Work the north edge. Pull level 34 headhunters singly and stay clear of elites.
+
+step Return from Witherbark Village
+  when !cooldown item 6948
+  hearth "Hammerfall"
+
+step The road back to Hammerfall
+  when cooldown item 6948
+  goto 74.24,33.92 "Drum Fel" era
+
+step Drum Fel
+  tip If your hearth is cooling, take the road north from Witherbark Village to Hammerfall.
+  turnin 677
+
+step Doctor Victor before the flight
+  when onquest 97539
+  turnin 97539
+
+step Hammerfall before the southern camps
+  zone Arathi Highlands
+  accept 678
+  accept 701
+  accept 92519
+
+step Go'Shek Farm
+  collect 278462 quest 92519.1 @60.19,58.87 map 1417 era
+
+step Fleshstalkers on the way to the Boulderfist camp
+  along until hearts
+  collect 4513 x12 quest 701.1 npc 2561 @55.11,67.46 era
+
+step Boulderfist ogres
+  tip The ogre camp and the raptors share the southern hills. Molok the Crusher, a level 39 rare, roams the camp.
+  kill 2566 x10 quest 678.1
+  kill 2567 x4 quest 678.2
+
+step The last raptor hearts
+  label hearts
+  collect 4513 x12 quest 701.1 npc 2561 @53.09,68.78 era
+
+step Back to Hammerfall
+  when bound "Hammerfall"
+  when has 6948
+  when !cooldown item 6948
+  hearth "Hammerfall"
+
+step The three reports in Hammerfall
+  turnin 678
+  turnin 92519
+  turnin 701
+  accept 702
+
+step Gor'mul
+  turnin 702
+  accept 847
+
+step Tor'gan
+  turnin 847
 
 step Flight to the Undercity
   fly "Undercity"

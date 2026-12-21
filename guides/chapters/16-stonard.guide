@@ -1,10 +1,10 @@
 guide deathknell-rising/horde/undead-solo/stonard
-title South to Stonard and the Swamp of Sorrows
-levels 39-40
+title Stonard, the northern marsh and Cinderscale Quarry
+levels 39-41
 zone Riverglades
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 7
+version 8
 next deathknell-rising/horde/undead-solo/kargath
 
 step The southern pass into the swamp
@@ -67,6 +67,8 @@ step Fishermen on the way back to Magtoor
   turnin 93430
 
 step Back to Rog'mar
+  when bound "Rog'mar"
+  when has 6948
   when !cooldown item 6948
   hearth "Rog'mar"
 
@@ -74,6 +76,25 @@ step Stonard flight
   when zone "Swamp of Sorrows"
   goto 46.05,54.68 "Stonard flight master" era
   fly "Rog'mar"
+
+step The last stretch before the quarry
+  zone Riverglades
+  when level<40
+  level 40 grind 255851
+  tip Use the mature paletusks on the western plains. Do the quarry on the way out to the Badlands.
+
+step The quarry road
+  accept 95792
+  accept 95934
+
+step Cinderscale Quarry
+  kill 262473 x8 quest 95792.1
+  kill 262477 x4 quest 95792.2
+  collect 271611 quest 95934.1 @30.14,73.35 map 2548 live
+
+step Gelinda outside the quarry
+  turnin 95792
+  turnin 95934
 
 step The Badlands road
   zone Riverglades

@@ -1,10 +1,10 @@
 guide deathknell-rising/horde/undead-solo/kolkar
-title Thunder Axe Fortress, Brackenwall and the Booty Bay boat
-levels 32-34
+title The Kolkar, Brackenwall and the Ratchet boat
+levels 33-36
 zone Desolace
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 6
+version 7
 next deathknell-rising/horde/undead-solo/hammerfall
 
 step Azore Aldamort's tower
@@ -17,6 +17,16 @@ step Thunder Axe Fortress
 step Back to Azore
   turnin 5741
 
+step The log beside the wreck
+  zone Desolace
+  accept 6161
+
+step Two keys on the Slitherblade shore
+  when onquest 6161
+  along until treasure
+  collect 15878 quest 6161.1 npc 11562
+  collect 15881 quest 6161.2 npc 4711 -- Loot the crawlers and naga as you go. Leave the chest if either key is missing.
+
 step Slitherblade shore and reef crawlers
   tip Loot reef crawlers for clam meat as you clear the Slitherblade shore.
   kill 4714 x7 quest 6143.1
@@ -25,12 +35,23 @@ step Slitherblade shore and reef crawlers
   collect 15924 x10 quest 6142.1
   tip Save your hearthstone for the last trip to Shadowprey.
 
+step Rackmore's cache
+  label treasure
+  when complete 6161
+  turnin 6161
+
+step Leave any missing key
+  when onquest 6161
+  when !complete 6161
+  abandon 6161
+
 step The extinguished campfire
   accept 79229
 
 step Felgur and Gurda on the way into Ghost Walker Post
   turnin 1365
   turnin 93225
+  accept 1366
 
 step Maurin and Takata at Ghost Walker Post
   turnin 1435
@@ -41,10 +62,6 @@ step Smeed if you missed the roundup
   when !onquest 5561
   when !turnedin 5561
   accept 5561 only Horde
-
-step Aged kodos near the graveyard
-  when level<33
-  level 33 grind 4700 -- Bibbly offers Bone Collector at level 33.
 
 step Bibbly's camp
   turnin 79229
@@ -69,6 +86,22 @@ step The last kodo back to Smeed
 
 step Back to Bibbly
   turnin 5501
+
+step The Kolkar camps above Ghost Walker Post
+  when onquest 1366
+  zone Desolace
+  collect 6067 x15 quest 1366.1 npc 4636
+  tip Stay on the Kolkar side of the road. All the Kolkar drop ears. Leave the Magram and Gelkis alone to preserve both reputations.
+
+step The south end of the Kolkar camps
+  zone Desolace
+  when level<33.93
+  level 33.93 grind 4636
+  tip Use the southern camps and work back to the road. Turn in the ears at Ghost Walker Post before heading for Shadowprey.
+
+step Felgur at Ghost Walker Post
+  when complete 1366
+  turnin 1366
 
 step Return from Bibbly's camp
   when !cooldown item 6948
@@ -102,10 +135,8 @@ step Back to the western flight master
 step Flight to the Crossroads
   fly "Crossroads"
 
-step Korran at the Crossroads
+step The Crossroads flight to Camp Taurajo
   zone The Barrens
-  turnin 1148
-  accept 1184
   fly "Camp Taurajo"
 
 step Brine before Dustwallow
@@ -138,7 +169,7 @@ step Brackenwall Village
   turnin 1321 @36.53,30.79 era
   accept 1322 @36.53,30.79 era
   accept 1201 @35.21,30.66 era
-  tip Hunt infiltrators on the way to Swamplight Manor and back. From level 34, loot lone Darkfang lurkers for venom sacs along the road.
+  tip Hunt infiltrators on the way to Swamplight Manor and back. From level 35, loot lone Darkfang lurkers for venom sacs along the road.
 
 step Infiltrators on the way to Swamplight Manor
   along until spies
@@ -146,7 +177,7 @@ step Infiltrators on the way to Swamplight Manor
 
 step Venom sacs on the way to the manor and back
   when onquest 1322
-  when level>=34
+  when level>=35
   along until eyes
   collect 5959 x6 npc 4411 @52.80,23.80 era
 
@@ -177,14 +208,20 @@ step Darkmist spiders north of Brackenwall
   collect 5884 x40 quest 1206.1 npc 4376 @35.12,24.32 era
   tip Hunt level 35-36 spiders on the way back to Jarl. Leave the higher-level silkspinners alone.
 
+step Follow the outer web line
+  zone Dustwallow Marsh
+  when level<34.82
+  level 34.82 grind 4376
+  tip Clear the edge of the spider nests as you head back to Jarl. Pull individual spiders. Skip silkspinners and the widow.
+
 step Venom sacs on both crossings to Jarl
   when onquest 1322
-  when level>=34
+  when level>=35
   along until mudcrush
   collect 5959 x6 npc 4411 @52.80,23.80 era
 
 step Jarl and the loose dirt
-  tip From level 34, loot lone Darkfang lurkers for venom sacs on the way to Jarl and back. Finish south of Brackenwall.
+  tip From level 35, loot lone Darkfang lurkers for venom sacs on the way to Jarl and back. Finish south of Brackenwall.
   turnin 1206
   accept 1239
 
@@ -196,9 +233,11 @@ step Mudcrush
   label mudcrush
   turnin 1177 @35.15,38.26 era
 
-step Before the Darkfang lurkers
-  when level<34
-  level 34 grind 4834 -- Hunt infiltrators near Brackenwall before the level 36-37 lurkers.
+step Infiltrators north of the road
+  zone Dustwallow Marsh
+  when level<35
+  level 35 grind 4834
+  tip If the reports fell short, finish 35 on lone infiltrators before going south.
 
 step Darkfang lurkers south of Brackenwall
   collect 5959 x6 quest 1322.1 npc 4411 @34.70,41.80 era
@@ -221,8 +260,6 @@ step Ratchet
   zone The Barrens
   tip From the Crossroads the east road leads straight to Ratchet.
   getfp "Ratchet"
-  turnin 1178
-  accept 1180
   sethome "Ratchet"
 
 step Islen Waterseer on the Merchant Coast
@@ -231,10 +268,6 @@ step Islen Waterseer on the Merchant Coast
   turnin 220
   accept 63
   tip Save the Water Sapta and Remaining Drops for Silverpine Forest.
-
-step Wharfmaster Dizzywig at the docks
-  turnin 1111
-  accept 1112
 
 step The Booty Bay boat
   keep boarding Board the ship for Booty Bay.
@@ -290,6 +323,12 @@ step Bragok at Ratchet
 step Belgrom in Orgrimmar
   zone Orgrimmar
   turnin 1184
+
+step Belgrom’s sealed note
+  when onquest 1145
+  zone Orgrimmar
+  turnin 1145
+  accept 1146
 
 step Keldran in the Cleft of Shadow
   turnin 1436

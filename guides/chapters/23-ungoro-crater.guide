@@ -1,10 +1,10 @@
 guide deathknell-rising/horde/undead-solo/ungoro-crater
 title Silithid reports and Un'Goro Crater
-levels 50-53
+levels 51-53
 zone Orgrimmar
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 8
+version 9
 next deathknell-rising/horde/undead-solo/timbermaw-road
 
 step Zilzibin Drumlore
@@ -208,6 +208,32 @@ step A-Me 01 in the northeast
   tip Karna's robot sits in the northeastern hills. Leave its follow-ups that need parts from Searing Gorge.
   note "Pick up seven crystals of each color and soil from dirt piles. Avoid the elite dinosaurs."
 
+step A spare Mithril Casing
+  when level>=52
+  when turnedin 4243
+  when has 10561
+  when !turnedin 4244
+  when !onquest 4244
+  zone Un'Goro Crater
+  accept 4244
+
+step The casing for A-Me
+  when has 10561
+  when onquest 4244
+  zone Un'Goro Crater
+  collect 10561 x1 anywhere
+  turnin 4244
+
+step The return escort if you want it
+  when level>=52
+  when turnedin 4244
+  when complete 4289
+  when !turnedin 4245
+  when !onquest 4245
+  zone Un'Goro Crater
+  accept 4245 optional
+  tip Only start after you have both pelts of each kind. Stay with A-Me all the way to Karna.
+
 step Gorillas of the northeast
   collect 11478 x2 quest 4289.1
   collect 11479 x2 quest 4289.2
@@ -246,7 +272,7 @@ step Soil before entering the hive
 
 step Dinosaur bones on the way west
   along until bonebeds
-  collect 11114 x8 quest 3882.1
+  collect 11114 x8 quest 3882.1 npc 9163
 
 step The Slithering Scar
   collect 11837 quest 4496.1
@@ -260,6 +286,12 @@ step Last regular Pterrordax beside the hive
 step Last bloodpetal flayers north of the hive
   kill 6510 x5 quest 4145.3 @45.52,66.91 era
 
+step Diemetradons along the southern rim
+  zone Un'Goro Crater
+  when level<52
+  level 52 grind 9163
+  tip Loot bones while you head west past the tar pits. Keep clear of stegodons and leave the frenzied pterrordax for 52.
+
 step Trappers and frenzied Pterrordax on the west side
   along until cliffs
   kill 9167 x15 quest 4501.2
@@ -270,9 +302,10 @@ step The southern camp
 
 step The western bone beds
   label bonebeds
-  collect 11114 x8 quest 3882.1
+  collect 11114 x8 quest 3882.1 npc 9163
   collect 11830 x8 quest 4503.1
   tip Search the ground and loot diemetradons. Give the elite stegodons room.
+  tip Look for bones on the ground and loot diemetradons. Avoid the stegodons.
 
 step The western cliffs
   label cliffs
@@ -321,7 +354,6 @@ step Ash for Liv
 step Ringo on the first circuit
   when !turnedin 4284
   when onquest 4492
-  collect 11829 x9 quest 4502.1 npc 6520 optional -- At 50, loot lone scorching elementals on the way to Ringo. Finish any missing ash on the climb for Krakle at 51.
   turnin 4492
   accept 4491
 
@@ -330,6 +362,11 @@ step Ringo's walk to the refuge
   use 11804 anywhere optional -- Revive Ringo when he collapses.
   complete 4491
   turnin 4491
+
+step A-Me back at the trail
+  when complete 4245
+  zone Un'Goro Crater
+  turnin 4245
 
 step The Pterrordax report with Ringo
   when turnedin 4491
@@ -375,11 +412,6 @@ step The northern pylon
 
 step The eastern pylon
   interact 164957 quest 4287.1
-
-step Diemetradons below Fire Plume Ridge
-  when level<51
-  level 51 grind 9163
-  tip Krakle's first quest requires level 51.
 
 step The western pylon
   interact 164956 quest 4288.1
@@ -492,14 +524,16 @@ step Jes'rimon's payment to Jediga
 step Class training
   train class optional
 
-step Flight to Camp Mojache
+step The flight east to Valormok
   goto 45.3,63.8 "Orgrimmar flight master"
-  fly "Camp Mojache"
+  fly "Valormok"
 
-step Talo Thornhoof
-  zone Feralas
-  accept 4120
+step Jediga at Valormok
+  zone Azshara
+  when onquest 3563
+  turnin 3563
 
-step Flight to Bloodvenom Post
-  goto 75.43,44.31 "Camp Mojache flight master"
+step From Valormok to Bloodvenom Post
+  zone Azshara
+  goto 21.9,49.7 "Valormok flight master"
   fly "Bloodvenom Post"

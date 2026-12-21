@@ -1,10 +1,10 @@
 guide deathknell-rising/horde/undead-solo/timbermaw-road
-title Felpaw Village and the Timbermaw road
-levels 51-55
+title Timbermaw Hold, the hot springs and Everlook
+levels 52-56
 zone Felwood
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 8
+version 9
 next deathknell-rising/horde/undead-solo/elderwild
 
 step Dreka'Sur at Bloodvenom Post
@@ -13,6 +13,7 @@ step Dreka'Sur at Bloodvenom Post
 
 # A carried flasket comes from the earlier Felwood visit. Keep the fallback
 # from placing a returning player past Dreka'Sur.
+
 step Winna's flasket if you missed the first visit
   when !turnedin 4505
   when !onquest 4505
@@ -28,7 +29,6 @@ step Winna Hazzard at Bloodvenom Post
   accept 4506 @34.21,52.34 era
 
 step Trull Failbane at Bloodvenom Post
-  level 52 grind 8960
   accept 4521 @34.73,52.79 era
 
 step Maybess and the sanctuary
@@ -62,6 +62,12 @@ step Bears and wolves on the northern road
   kill 8961 x12 quest 4120.2
   tip Hunt between Irontree Woods and Felpaw Village.
 
+step Irontree Woods on the way to Nafien
+  zone Felwood
+  when level<53
+  level 53 grind 7139
+  tip Pull the outer stomper packs one at a time. Follow the road north as soon as you can take the avengers at 53.
+
 step Nafien at the tunnel mouth
   turnin 8462
   accept 8461
@@ -73,11 +79,6 @@ step Felpaw Village
   kill 7158 x6 quest 8461.3
   tip Save the headdress feathers. Trade them to Nafien in sets of five when you report back.
 
-step Finish the hunt before returning to Nafien
-  when level<53
-  level 53 grind 7156
-  tip Leave as soon as the Deadwood hand-in covers the XP you need for level 53.
-
 step Nafien's report
   turnin 8461
   accept 8465
@@ -88,10 +89,6 @@ step Feathers for Nafien
   collect 21377 x5 quest 8467.1
   turnin 8467
   tip Trade any remaining sets of five feathers for Timbermaw standing.
-
-step If the hand-ins left you short
-  when level<53
-  level 53 grind 7156
 
 step Combine the next level with Timbermaw standing
   when !turnedin 8465
@@ -137,6 +134,12 @@ step The Videre Elixir
   when turnedin 3908
   accept 3909
 
+step The hot springs and the road east
+  zone Winterspring
+  when level<54
+  level 54 grind 7444
+  tip Take the bears along the hot springs. Keep an eye on the edge of the road for pathfinders and leave the den watchers for 54.
+
 step Ragged owlbeasts near the hot springs
   kill 7450 x15 quest 4521.2 @33.02,39.33 era
 
@@ -157,9 +160,12 @@ step The inn before the flight
   sethome "Everlook"
 
 step Fly to Camp Mojache
+  when done pick-elixir
+  when onquest 3909
   fly "Camp Mojache"
 
 step Talo's report
+  when done pick-elixir
   zone Feralas
   when onquest 4120
   turnin 4120
@@ -170,11 +176,13 @@ step Northspring harpies
   accept 3063
 
 step The Twin Colossals road
+  when done pick-elixir
   skipto returnflight when !done pick-elixir
   skipto returnflight when !onquest 3909
   goto 45.12,25.57 "Gregan Brewspewer" era
 
 step Gregan at the Twin Colossals
+  when done pick-elixir
   zone Feralas
   when onquest 3909
   when !has 11242
@@ -182,6 +190,7 @@ step Gregan at the Twin Colossals
   buy 11141 x1 npc 7775
 
 step Miblon's doorway
+  when done pick-elixir
   zone Feralas
   when onquest 3909
   when !has 11242
@@ -191,6 +200,7 @@ step Miblon's doorway
   collect 11242 x1 anywhere
 
 step The Northspring camps west of Miblon
+  when done pick-elixir
   when onquest 3063
   kill 5362 x4 quest 3063.1
   kill 5363 x4 quest 3063.2
@@ -198,6 +208,7 @@ step The Northspring camps west of Miblon
   kill 5366 x4 quest 3063.4
 
 step Gregan's elixir
+  when done pick-elixir
   zone Feralas
   when onquest 3909
   when !has 11243 x3
@@ -205,15 +216,20 @@ step Gregan's elixir
   turnin 4041 direct -- Trade the Evoroot to Gregan.
 
 step Three elixirs from Gregan
+  when onquest 3909
+  when done pick-elixir
   collect 11243 quest 3909.1 npc 7775
   collect 11243 x3 anywhere
   tip Gregan gives three elixirs. Keep the spares for Gadgetzan.
 
 step Talo Thornhoof in Camp Mojache
+  when done pick-elixir
   when onquest 3063
   turnin 3063
 
 step Hearth back across Kalimdor
+  when done pick-elixir
+  when has 6948
   label returnflight
   zone Feralas
   when !cooldown item 6948
@@ -221,6 +237,7 @@ step Hearth back across Kalimdor
   hearth "Everlook"
 
 step The return flight
+  when done pick-elixir
   zone Feralas
   when zone "Feralas"
   goto 75.43,44.31 "Camp Mojache flight master" era
@@ -303,7 +320,6 @@ step Felnok at Everlook
   when onquest 3783
   when onquest 4809
   turnin 4809
-  accept 4810
 
 step Umi Rumplesnicker
   turnin 3783
@@ -316,6 +332,7 @@ step The flight to Tanaris
   fly "Gadgetzan"
 
 step A ghost near Gadgetzan
+  when has 11243
   when done pick-elixir
   when onquest 3912
   zone Tanaris
@@ -352,18 +369,13 @@ step The flight from the refuge
   zone Un'Goro Crater
   goto 45.30,5.97 "Marshal's Refuge flight master"
 
-step The flight to Valormok
-  fly "Valormok"
-
-step Jediga at Valormok
-  zone Azshara
-  when onquest 3563
-  turnin 3563
-
-step The short way to Bloodvenom Post
+step The direct flight back to Trull
   when !rep "Timbermaw Hold" Neutral
-  goto 21.9,49.7 "Valormok flight master"
   fly "Bloodvenom Post"
+
+step The Valormok flight for the Ursolan camps
+  when rep "Timbermaw Hold" Neutral
+  fly "Valormok"
 
 step Ekkal's report for Ursolan
   skipto bloodvenom when !rep "Timbermaw Hold" Neutral
@@ -546,11 +558,6 @@ step Toxic horrors on the road to Felpaw Village
   when !complete 5086
   collect 12822 x3 quest 5086.1 npc 7132 @49.76,27.40 era
 
-step Deadwood at Felpaw Village
-  when level<54
-  level 54 grind 7156
-  tip Level 57 runners patrol the Winterspring road. Collect feathers for Nafien as you go.
-
 step Gorn One Eye inside Timbermaw Hold
   when onquest 86798
   turnin 86798 "Timbermaw Reinforcements" npc 11555 @65.18,2.68 map 1448 era
@@ -563,6 +570,29 @@ step Chieftain Bloodmaw
 step Gorn One Eye
   when onquest 87346
   turnin 87346 "Chieftain Bloodmaw" npc 11555 @65.18,2.68 map 1448 era
+
+step The Deadwood camps on the road back
+  zone Felwood
+  when !rep "Timbermaw Hold" Neutral
+  when level<54.64
+  level 54.64 grind 7156
+  tip Only stay here while you need Timbermaw standing. Pull den watchers away from the huts and hand feathers to Nafien in sets of five.
+
+step Meilosh with spare runecloth
+  when has 14047 x30
+  when rep "Timbermaw Hold" Friendly
+  when !turnedin 6031
+  when !onquest 6031
+  zone Felwood
+  accept 6031
+  tip Only offer the cloth if you have thirty to spare.
+
+step Runecloth for Meilosh
+  when has 14047 x30
+  when onquest 6031
+  zone Felwood
+  collect 14047 x30 anywhere
+  turnin 6031
 
 step Back to Winterspring
   zone Felwood
@@ -590,31 +620,20 @@ step Leave the patrol
   abandon 5087
 
 step The Starfall road
+  zone Winterspring
   when level<55
-  level 55 grind 7443
-  tip Alternate the maulers with yetis on the road to Everlook. Leave as soon as you reach 55.
+  level 55 grind 7457
+  tip Hunt rogue yetis, bears and fledgling chillwinds on your way east. Leave the Winterfall village for the return.
 
-# Older saves may have returned Umi's furs before finishing the chillwinds.
 step Last chillwinds and Felnok on the return to Everlook
   when onquest 4809
   collect 12444 x8 quest 4809.1 npc 7447 only Horde
   turnin 4809 only Horde
 
-step Felnok's delivery if you still need it
-  when turnedin 4809
-  when !onquest 4810
-  accept 4810 only Horde
-
 step Ice Thistle Hills
   zone Winterspring
   when onquest 977
   collect 12367 x2 quest 977.1
-
-step Winterfall Village
-  kill 7439 x8 quest 8464.1
-  kill 7440 x8 quest 8464.2
-  kill 7438 x8 quest 8464.3
-  tip Work from the edge. Avoid the elite High Chief Winterfall.
 
 step Umi's horns
   when onquest 977

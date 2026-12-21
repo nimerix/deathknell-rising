@@ -1,19 +1,15 @@
 guide deathknell-rising/horde/undead-solo/desolace
-title Shadowprey Village and Ghost Walker Post
+title Shadowprey, Ghost Walker Post and Sargeron
 levels 32-34
 zone Desolace
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 5
+version 6
 next deathknell-rising/horde/undead-solo/kolkar
 
 step Shadowprey Village
   getfp "Shadowprey Village"
   sethome "Shadowprey Village"
-
-step Drysnap crawlers on the shore
-  tip Shadowprey's quests open at level 32.
-  level 32 grind 11562
 
 step Shadowprey quest givers
   accept 97265
@@ -41,11 +37,6 @@ step Smeed on the way to the Kolkar villages
   accept 5561
   tip Save the roundup for the return with Bibbly's bone quest.
 
-step The Kolkar villages
-  tip Any Kolkar centaur here can drop a carved totem.
-  collect 6066 quest 1365.1
-  collect 254432 x5 quest 93225.1
-
 step Hatefury satyrs at Sargeron
   tip The two hunts overlap. Look for tricksters and shadowstalkers while clearing the larger groups.
   kill 4671 quest 97265.1
@@ -57,3 +48,14 @@ step Hatefury satyrs at Sargeron
   kill 4672 x7 quest 1434.2
   kill 4670 quest 97265.5
   kill 4670 x7 quest 1434.1
+
+step The outer wall of Sargeron
+  zone Desolace
+  when level<33
+  level 33 grind 4675
+  tip Stay outside the buildings. Loot the satyrs on the way toward the Kolkar villages. Leave the khan for 33.
+
+step The Kolkar villages
+  tip Any Kolkar centaur here can drop a carved totem.
+  collect 6066 quest 1365.1
+  collect 254432 x5 quest 93225.1

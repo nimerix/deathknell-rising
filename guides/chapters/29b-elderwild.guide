@@ -1,9 +1,9 @@
 guide deathknell-rising/horde/undead-solo/elderwild
-title The Horde outpost at Elderwild
+title Elderwild and the Summit of Eternity
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 7
+version 8
 faction Horde
-levels 55-57
+levels 55-59
 next deathknell-rising/horde/undead-solo/everlook-winterfall
 zone Winterspring
 
@@ -16,10 +16,6 @@ step The gorge or Winterspring
   task "Cross Darkwhisper Gorge with Evie's shroud and visit Elderwild" -- Check this task to take this route.
   note "If you skip this step, stay in Winterspring and continue the main route."
   note "The gorge contains elite demons. The shroud reduces detection for ten minutes in Winterspring. Both routes continue from Everlook."
-
-step Before the gorge
-  when done pick-gorge
-  level 55 grind 7450 -- Hunt Ragged Owlbeasts around the western hot springs until Evie offers the shroud.
 
 step Evie Whirlbrew
   when done pick-gorge
@@ -35,7 +31,15 @@ step Evie’s shroud
   when done pick-gorge
   turnin 92859
 
+step The south road if you are skipping the gorge
+  zone Winterspring
+  when !done pick-gorge
+  when level<56
+  level 56 grind 7455
+  tip Take owls, chimaeras and yetis on the south slope. At 56 head down to the owlbeasts.
+
 step Moontouched owlbeasts on the road south
+  when level>=56
   when onquest 4741
   kill 7453 x13 quest 4741.1 @58.95,59.03 era
   tip Keep a Blue-feathered Necklace if you find one. If you’re crossing the gorge, report to Trull on the flight back from the summit.
@@ -203,12 +207,40 @@ step The elders at Barkskin Burrow
   accept 93832 "Shatter the Stonewatchers" npc 256627 @21.77,78.98 map 2482 live
   accept 95107 "Deeproar Down" optional npc 256627 @21.77,78.98 map 2482 live -- Only take the chief's staff if you can pull him alone.
 
+step A welcome at Barkskin Burrow
+  when turnedin 92111
+  when rep "Barkskin Burrow" Neutral
+  when !turnedin 94504
+  when !onquest 94504
+  zone Mount Hyjal
+  accept 94504
+  tip Only take this if you are already Neutral. There is no need to build standing here.
+
+step A word with Elder Mistpaw
+  when rep "Barkskin Burrow" Neutral
+  when onquest 94504
+  zone Mount Hyjal
+  turnin 94504
+
+step The orders for Deadwood Den
+  when !turnedin 95108
+  when !onquest 95108
+  zone Mount Hyjal
+  accept 95108
+  tip Combine this with the chief and the captive family. Leave an escape route at the cave entrance.
+
 step Suma Mossmane
   accept 93825
 
 step Moonveil moss across the valley
   along until moonveil
   collect 262802 x12 quest 93825.1 @22.05,73.11 map 2482 live
+
+step The west road to Elderwild
+  zone Mount Hyjal
+  when level<56
+  level 56 grind 252063
+  tip Work north along the edge of the den. Take single guardians and foxes on the road. Leave the mystics and the ruined base for 56.
 
 step Thobon and the veteran on the way to the Horde camp
   accept 93827
@@ -234,6 +266,12 @@ step The ruined base
   kill 249247 x3 quest 95026.1
   kill 249228 x12 quest 95026.2
   kill 249237 x6 quest 93832.1 @22.89,46.00 map 2482 live
+
+step The edge of the ruined base
+  zone Mount Hyjal
+  when level<56.63
+  level 56.63 grind 249228
+  tip Finish the ravagers on the edges and the sentries near the ruins. Leave for the falls as soon as you reach the marker.
 
 step Silphium east of the ruins
   label elderwildherbs
@@ -304,6 +342,14 @@ step The Deadwood camps
   kill 259875 quest 95107.1 optional @29.22,62.18 map 2482 live -- Only if you can pull the chief away from the guards.
   collect 268507 quest 95107.2 optional @29.22,62.18 map 2482 live
 
+step The mystics and both cauldrons
+  when !complete 95108
+  when onquest 95108
+  zone Mount Hyjal
+  kill 259876 x2 @26.82,60.19 live
+  task "Destroy both Deadwood Cauldrons and check all three objectives in the quest log."
+  tip Stay inside the den. Look for the cauldrons as you pass the mystics.
+
 step Whisperfur and the Barkskin cage
   talk 255771 quest 93615.2
   tip Look on the broken wall below the small bridge before freeing the family.
@@ -317,6 +363,11 @@ step Out of Deadwood Den
   task "Follow the matriarch all the way out. Stop with her whenever she pauses."
   turnin 91696
   tip The walk can take several minutes even after you clear the wardens.
+
+step The cauldrons for Elder Mistpaw
+  when complete 95108
+  zone Mount Hyjal
+  turnin 95108
 
 step The chief's staff
   when onquest 95107
@@ -349,10 +400,11 @@ step The wounded scouts
 step Kal'tinzan on the way out of Elderwild
   accept 91794
 
-step Before leaving Elderwild
-  when level<56
-  level 56 grind 249237
-  tip Finish the level on sentries before the climb. The summit deliveries require level 56.
+step The road to the bridge
+  zone Mount Hyjal
+  when level<57
+  level 57 grind 249474
+  tip Work uphill through the foxes and the packs along the road to Galvinquam. Leave the sentinels and hounds until 57.
 
 step Galvinquam if you missed the gourd
   accept 96979 only Horde
@@ -412,6 +464,11 @@ step Sebelia's message for Innkeeper Vizzie
 step Missing mail in the yeti caves
   collect 258323 x4 quest 93406 npc 7458
 
+step Moontouched owlbeasts south of the yeti caves
+  when onquest 4741
+  kill 7453 x13 quest 4741.1 @58.95,59.03 era
+  tip If you crossed at 55, get Trull’s kills now. Pick up the timed crate after you get back to Everlook.
+
 step The innkeeper's reply
   turnin 93406
   accept 93269
@@ -443,6 +500,7 @@ step The flight above the foothills
   fly "Summit of Eternity"
 
 # A save from before the route changed can already be on Nami's timer.
+
 step The western camp if you came straight from Everlook
   label westcamp
   accept 92960 only Horde
@@ -545,6 +603,190 @@ step Marn and Sebelia at the summit
   zone Mount Hyjal
   turnin 92017
   turnin 93269
+
+step Thisalee’s two targets
+  when level>=58
+  when !turnedin 93584
+  when !onquest 93584
+  zone Mount Hyjal
+  accept 93584
+  tip Pull a single target back from the shore. Use the staff to strip the ward before dealing damage. Avoid the elite courier and priests.
+
+step Toron’s tools if they drop
+  when onquest 93584
+  when !turnedin 92533
+  when !onquest 92533
+  zone Mount Hyjal
+  accept 92533
+  tip Loot the two weapons during the same fights. Do not stay for extra kills.
+
+step Tiala’s thorn seeds
+  when level>=58
+  when !turnedin 93407
+  when !onquest 93407
+  zone Mount Hyjal
+  accept 93407
+
+step Marn’s inspection of the roots
+  when turnedin 92017
+  when !turnedin 92016
+  when !onquest 92016
+  zone Mount Hyjal
+  accept 92016
+
+step The incense for Marn
+  when turnedin 92017
+  when !turnedin 96302
+  when !onquest 96302
+  zone Mount Hyjal
+  accept 96302
+  tip Check your bags for Marn’s Warding Incense before leaving camp.
+
+step The skeleton at the arch
+  when onquest 96302
+  when has 273801
+  zone Mount Hyjal
+  use 273801 quest 96302.1 @70.68,40.45 map 2482 live
+  tip Stand in front of the skull of the large skeleton.
+
+step Wait for the warding ritual
+  when onquest 96302
+  zone Mount Hyjal
+  complete 96302 @70.68,40.45 live
+  tip Use Marn’s Warding Incense at the skull and stay until the ritual registers. If the smoke has started, wait for it to finish.
+
+step The cultists near the water
+  when onquest 93584
+  zone Mount Hyjal
+  kill 249551 x10 quest 93584.1 @72.35,40.40 map 2482 live
+  tip Strip the ward on each target. Pull toward the arch and move along the shore between groups. Search small shrubs at the waterline for seeds.
+
+step The roots in the Well of Eternity
+  when onquest 92016
+  zone Mount Hyjal
+  complete 92016 @74.35,36.45 live -- Swim down to the lowest root, stay level with it and check the objective.
+  tip Start with full breath. Surface as soon as the objective changes. The bottom is too deep.
+
+step The adepts above the roots
+  when onquest 93584
+  zone Mount Hyjal
+  kill 264570 x10 quest 93584.2
+  tip Keep using the staff on each adept. Follow the north shore. Use the roots to pull casters out of the camp. Stay away from Ve’han and the courier.
+
+step Thorn seeds on the bank
+  when onquest 93407
+  zone Mount Hyjal
+  collect 263227 x18 quest 93407.1 @75.56,40.01 map 2482 live
+  tip Check the edge of the water and the roots for tiny sparkling shrubs. Follow the shore toward camp.
+
+step The two groups for Thisalee
+  when complete 93584
+  zone Mount Hyjal
+  turnin 93584
+  accept 96303
+
+step The seeds for Tiala
+  when complete 93407
+  zone Mount Hyjal
+  turnin 93407
+  accept 93127
+
+step The three planting sites
+  when turnedin 93407
+  when !turnedin 93547
+  when !onquest 93547
+  zone Mount Hyjal
+  accept 93547
+  tip Look for the small ash piles by the inn, the tower and the group of trees.
+
+step The ash by the inn
+  when onquest 93547
+  zone Mount Hyjal
+  use 259268 @71.13,48.81 live -- Plant the first seed in the ash.
+
+step The ash by the storage tower
+  when onquest 93547
+  zone Mount Hyjal
+  use 259268 @69.33,45.54 live -- Plant the second seed.
+
+step The ash by the stump
+  when onquest 93547
+  zone Mount Hyjal
+  use 259268 @70.14,48.47 map 2482 live -- Plant the last seed and check the quest log.
+
+step The three seedlings for Tiala
+  when onquest 93547
+  zone Mount Hyjal
+  turnin 93547
+
+step Check the two weapons at camp
+  when onquest 92533
+  when has 273832
+  when has 273828
+  zone Mount Hyjal
+  collect 273832 quest 92533.1 @73.95,42.32 map 2482 live optional
+  collect 273828 quest 92533.2 @79.91,38.77 map 2482 live optional
+  tip Only turn in the pair if they dropped during the two hunts.
+
+step The weapons if both dropped
+  when complete 92533
+  zone Mount Hyjal
+  turnin 92533
+
+step Leave the spare weapons
+  when onquest 92533
+  when !complete 92533
+  abandon 92533 -- No return trip for a missing drop.
+
+step The roots beneath the Well
+  when complete 92016
+  zone Mount Hyjal
+  turnin 92016
+
+step The ritual for Marn
+  when complete 96302
+  zone Mount Hyjal
+  turnin 96302
+
+step Wisps along the water
+  when onquest 96303
+  zone Mount Hyjal
+  use 273857 quest 96303.1 @74.69,39.82 map 2482 live
+  tip Target five wisps with the quest item. Use the outer shore to avoid the Pact.
+
+step The southern sentinel
+  when onquest 93127
+  when !complete 93127
+  zone Mount Hyjal
+  goto 84.71,36.57 "Southern Sentinel Stone" live
+  task "Activate the southern stone and check the objective in your log."
+  tip Approach from the south. Step away from the road after using the stone.
+
+step The northern sentinel
+  when onquest 93127
+  when !complete 93127
+  zone Mount Hyjal
+  goto 83.07,26.60 "Northern Sentinel Stone" live
+  task "Activate the northern stone and check the objective in your log."
+  tip Head west around the upper edge and stay out of the camp.
+
+step The western sentinel
+  when onquest 93127
+  when !complete 93127
+  zone Mount Hyjal
+  goto 68.39,27.28 "Western Sentinel Stone" live
+  task "Activate the western stone and check the objective in your log."
+  tip Watch for elite priests and Ghansurok. Wait for the patrol to move away, then approach from the east.
+
+step The three stones for Tiala
+  when onquest 93127
+  zone Mount Hyjal
+  turnin 93127
+
+step The wisps for Thisalee
+  when complete 96303
+  zone Mount Hyjal
+  turnin 96303
 
 step Bloodvenom Post from the summit
   when onquest 4741

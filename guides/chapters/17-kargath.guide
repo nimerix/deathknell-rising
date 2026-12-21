@@ -1,10 +1,10 @@
 guide deathknell-rising/horde/undead-solo/kargath
 title Kargath, the Badlands and the level 40 mount choice
-levels 38-40
+levels 40-42
 zone Badlands
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 11
+version 12
 next deathknell-rising/horde/undead-solo/booty-bay
 
 step Kargath
@@ -16,6 +16,7 @@ step Kargath
   accept 1419
   accept 2258
   accept 97663
+  accept 1420
 
 step Coyotes and buzzards on the road
   along until coyotes
@@ -48,6 +49,35 @@ step Remaining shards
 
 step Lotwil's camp again
   turnin 711
+
+step Frost Oil at the camp
+  when has 3829
+  when !turnedin 713
+  when !onquest 713
+  zone Badlands
+  accept 713 optional
+
+step Frost Oil at the camp from your bags
+  when has 3829 x1
+  when onquest 713
+  zone Badlands
+  collect 3829 x1 anywhere
+  turnin 713
+
+step The Gyrochronatom
+  when turnedin 713
+  when has 4389
+  when !turnedin 714
+  when !onquest 714
+  zone Badlands
+  accept 714
+
+step The Gyrochronatom from your bags
+  when has 4389 x1
+  when onquest 714
+  zone Badlands
+  collect 4389 x1 anywhere
+  turnin 714
 
 step Martek and Rigglefuzz
   turnin 1106
@@ -82,15 +112,16 @@ step Coyotes and buzzards
   collect 7846 x10 quest 2258.2
   collect 7847 x5 quest 2258.1
 
-step Back to Kargath
+step The hearthstone to Kargath
+  when bound "Kargath"
+  when has 6948
+  when !cooldown item 6948
   hearth "Kargath"
+
+step Back to Kargath
   turnin 1419
   turnin 2258
   turnin 97663
-
-step Coyotes south of Kargath
-  tip Gorn's Broken Alliances opens at level 40.
-  level 40 grind 2729
 
 step Gorn
   accept 782

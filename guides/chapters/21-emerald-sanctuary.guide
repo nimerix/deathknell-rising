@@ -4,7 +4,7 @@ levels 49-51
 zone Orgrimmar
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 6
+version 7
 next deathknell-rising/horde/undead-solo/valormok
 
 step Zilzibin Drumlore
@@ -41,9 +41,11 @@ step Deadwood Village
   kill 7154 x6 quest 8460.3
   tip Leave Overlord Ror at the back of the village for now. His claw only drops once you hold Dreka'Sur's quest.
 
-step Hunt Deadwood furbolgs to level 49
-  level 49 grind 7153
-  tip Jaedenar's cultists and adepts are level 51-52. Deadwood furbolgs (48-50) are safe, and every kill also raises Timbermaw Hold standing, which you need later to pass Timbermaw Hold.
+step The southern Deadwood camps
+  zone Felwood
+  when level<50
+  level 50 grind 7153
+  tip Work along the rim of the camp for Timbermaw standing. Leave the Jaedenar adepts for 50.
 
 step Grazle
   turnin 8460
@@ -77,6 +79,7 @@ step Winna Hazzard
 
 # After Greta's report, an empty-handed player is closer to the south road.
 # Take the flasket on the flight back to Winna in the Timbermaw chapter.
+
 step Winna's flasket before heading south
   when !turnedin 5157
   accept 4505 @34.21,52.34 era

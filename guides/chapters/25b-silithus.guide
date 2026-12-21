@@ -1,10 +1,10 @@
 guide deathknell-rising/horde/undead-solo/silithus
 title Torwa's last hunts and Cenarion Hold
-levels 56-58
+levels 57-59
 zone Tanaris
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 7
+version 8
 next deathknell-rising/horde/undead-solo/the-bulwark
 
 step Sprinkle in Gadgetzan
@@ -156,10 +156,19 @@ step Cenarion Hold
   accept 8282
   turnin 8281
 
-step Stonelash pincers south of the hold
-  when level<57
-  level 57 grind 11736
-  tip The three Twilight Keepers are level 60. The pincers are level 56.
+step The road from Cenarion Hold to the Twilight camps
+  zone Silithus
+  when level<58
+  level 58 grind 11741
+  tip Hunt dredge crushers and isolated rock stalkers west of the road. Start the three keepers at 58.
+
+step The commander’s search for Natalia
+  when level>=58
+  when !turnedin 8304
+  when !onquest 8304
+  zone Silithus
+  accept 8304
+  tip Talk to both explorers on the southern circuit.
 
 step Twilight Base Camp
   collect 20396 quest 8279.3
@@ -177,6 +186,13 @@ step From the Twilight Post to the Twilight Outpost
 step Noggle's satchel
   collect 20379 quest 8282.1
   tip The satchel is on the ledge. Wait for Deathclasp to move away before looting it.
+
+step The two explorers
+  when onquest 8304
+  zone Silithus
+  talk 15171 quest 8304.1 @40.81,88.86 era
+  talk 15170 quest 8304.2 @41.28,88.45 era
+  tip Ask Frankal about Natalia first, then speak to Rutgar. Finish both conversations.
 
 step Hermit Ortell
   turnin 8279
@@ -198,17 +214,45 @@ step The recipe page
 step Commander Mar'alith
   turnin 8287
 
+step The explorers’ report
+  when complete 8304
+  zone Silithus
+  turnin 8304
+
+step Spare texts for Bor Wildmane
+  when has 20404 x10
+  when !turnedin 8318
+  when !onquest 8318
+  when level>=57
+  zone Silithus
+  accept 8318
+
+step Bor’s spare stack
+  when onquest 8318
+  when has 20404 x10
+  zone Silithus
+  collect 20404 x10 anywhere
+  turnin 8318
+  tip Only turn in a second stack you already have. Leave the repeatable orders alone.
+
 step Hearth to Everlook
   when bound "Everlook"
   when !cooldown item 6948
   hearth "Everlook"
 
-step Flight from Cenarion Hold
+step Direct to Orgrimmar if your stone is down
+  when !zone "Winterspring"
   when zone "Silithus"
   goto 48.8,36.7 "Cenarion Hold flight master"
-  fly "Everlook"
+  fly "Orgrimmar"
 
 step Umi in Everlook
+  when zone "Winterspring"
   zone Winterspring
   when onquest 5163
   turnin 5163
+
+step Leave Umi’s report for a later visit
+  when onquest 5163
+  when !zone "Winterspring"
+  abandon 5163 -- Skip this step to save the report. Do not make a separate flight back to Everlook.

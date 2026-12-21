@@ -1,16 +1,11 @@
 guide deathknell-rising/horde/undead-solo/rogmar
-title Rog'mar, Sunnyglade and Powderfuse Port
-levels 35-41
+title Rog’mar, Sunnyglade and the eastern shore
+levels 36-41
 zone Stranglethorn Vale
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 9
+version 10
 next deathknell-rising/horde/undead-solo/stonard
-
-step Raptors north of Grom'gol
-  when level<36
-  goto 32.40,23.17 "Raptor hills north of Grom'gol"
-  level 36 grind 686
 
 step Commander Aggro'gosh
   accept 95141
@@ -24,6 +19,11 @@ step The wharf and Drizzlik's shop
   accept 97332
   turnin 97048
   turnin 575
+
+step Drizzlik's next order
+  when turnedin 575
+  zone Stranglethorn Vale
+  accept 577
 
 step Baron Revilgaz and Kebok upstairs
   turnin 1182
@@ -48,6 +48,30 @@ step Kebok if the shards brought you to level 37
   when !turnedin 209
   accept 209 only Horde
 
+step Notes for Dudd
+  when has 213127
+  when !turnedin 95384
+  when !onquest 95384
+  zone Stranglethorn Vale
+  accept 95384 item 213127
+
+step The notes in the inn
+  when onquest 95384
+  zone Stranglethorn Vale
+  turnin 95384
+
+step The scroll for Dudd
+  when has 217161
+  when !turnedin 95385
+  when !onquest 95385
+  zone Stranglethorn Vale
+  accept 95385 item 217161
+
+step Dudd at the inn
+  when onquest 95385
+  zone Stranglethorn Vale
+  turnin 95385
+
 step The Ratchet boat
   keep boarding Board the ship for Ratchet.
   note "Board the ship for Ratchet."
@@ -67,15 +91,35 @@ step The flight to Freewind Post
   goto 63.12,37.11 "Ratchet flight master" era
   fly "Freewind Post"
 
+step Moktar Krin on the road down to the flats
+  when onquest 1146
+  zone Thousand Needles
+  turnin 1146
+  accept 1147
+
 step Deliveries at Mirage Raceway
   zone Thousand Needles
   turnin 1112
   accept 1114
   turnin 1114
+  accept 1115
   turnin 1183
   accept 1186
   turnin 1186
   accept 1187
+
+step The outer hive on the road to the pass
+  when onquest 1147
+  zone Thousand Needles
+  kill 4130 x5 quest 1147.1
+  kill 4133 x5 quest 1147.2
+  kill 4131 x5 quest 1147.3
+  tip Circle the edge of the hive for all three. Do not go down into the tunnels.
+
+step Moktar’s report
+  when complete 1147
+  zone Thousand Needles
+  turnin 1147
 
 step The Shimmering Flats
   zone Thousand Needles
@@ -208,6 +252,12 @@ step Neza and Kreza
   accept 94532
   accept 94535
 
+step The river below Rog’mar
+  zone Riverglades
+  when level<38
+  level 38 grind 263343
+  tip Follow the river west toward Sunnyglade. Leave the camp guards until 38.
+
 step Fuzzle in Sunnyglade
   accept 94961 @47.2,51.2 live -- Look inside the tower cage.
 
@@ -234,11 +284,6 @@ step The Bristle Hills
   kill 255769 x6 quest 94532.3
   collect 265358 x40 quest 94535.1
 
-step West of Sunnyglade
-  when level<37
-  goto 16.18,73.18 "Redridge trappers in the Bristle Hills" live
-  level 37 grind 255772
-
 step Return from the Bristle Hills
   when bound "Rog'mar"
   when !cooldown item 6948
@@ -263,6 +308,18 @@ step The ogre in the Sunnyglade mine
   turnin 95417
   accept 95601
 
+step The outer ring of Sunnyglade
+  zone Riverglades
+  when level<38.76
+  level 38.76 grind 261711
+  tip Work along the outer ring and the tunnel mouth. Pull the empowered brutes before the ritualists.
+
+step The last brutes before the circles
+  zone Riverglades
+  when level<39
+  level 39 grind 261710
+  tip Mix in the brutes on open ground. Leave the ritualists for 39.
+
 step The ritual circles
   tip Click the purple circles as you clear the mine.
   complete 95602 @47.9,49.8 live
@@ -272,11 +329,6 @@ step The ritual circles
 step Clubtoe at the mine
   turnin 95602
   turnin 95601
-
-step Buzzards by the southern river
-  when level<38
-  goto 53.72,59.13 "Low plains buzzards" live
-  level 38 grind 263343
 
 step Sleebo's roadside camp
   turnin 96063
@@ -288,12 +340,6 @@ step Test Sleebo's invention
 
 step Friz at Powderfuse Port
   turnin 93976
-
-# Anyone already on the northern hunt can take these on the next landing.
-step The pirate contracts from Friz and the wharfmaster
-  when !turnedin 95118
-  accept 95288
-  accept 95119
 
 step The wharfmaster and Fimbo
   accept 95118
@@ -327,12 +373,6 @@ step Entrails on the road north
   along until herd
   collect 268632 x15 quest 95261.1 npc 255851 @71.61,35.02 live
 
-step Smuggled goods on the way to the farm
-  when onquest 95288
-  when level>=39
-  along until herd
-  collect 268796 x8 npc 257901 @81.40,44.25 live
-
 step Na'zok at the farm
   accept 95163
   accept 95162
@@ -344,63 +384,31 @@ step Both hunts just south of the farm
   collect 769 x10 quest 95162.1 npc 255851 @71.03,34.23 live
   collect 268632 x15 quest 95261.1 npc 255851 @71.03,34.23 live -- Loot mature paletusks for both the meat and the entrails.
 
-step Mature paletusks before returning to the farm
-  when level<39
-  level 39 grind 255851
-  tip Leave when both reports to Na'zok cover the rest of level 38.
+step The road west of Windstead
+  zone Riverglades
+  when level<39.8
+  level 39.8 grind 255851
+  tip Circle the farm and the western road. Pull prowlers and mature paletusks on the way back to Na’zok. Save the last part of the level for the cave and port reports.
 
 step Na'zok
   turnin 95162
   turnin 95163
 
-step The road to Windstead
-  when level<39
-  goto 68.13,26.43 "Mature paletusks west of Windstead" live
-  level 39 grind 255851
-
 step The ogre cave near Windstead
   tip Work inward from the entrance and take mushrooms between pulls.
   collect 268664 x8 quest 95261.2 @73.31,24.69 map 2548 live
 
-step The Eastsea pirates on the way back to port
-  when onquest 95119
-  when onquest 95288
-  when level>=40
-  kill 257901 x10 quest 95119.1 @83.14,47.17 live
-  kill 257910 x10 quest 95119.2 @82.22,47.01 live
-  collect 268796 x8 quest 95288.1
-  tip Loot both kinds of pirate for Friz. Leave the northern camp for your next visit.
-
 step Trapclaw by the docks
-  kill 257901 x10 quest 95119.1 @83.14,47.17 live optional
-  kill 257910 x10 quest 95119.2 @82.22,47.01 live optional
-  collect 268796 x8 quest 95288.1 optional
   collect 268586 quest 95254.1
-  tip Take isolated pirates on the way down to Trapclaw. Leave the rest for the return by ship.
 
 step Argo at the wharf
   turnin 95261
   accept 95267
 
-step Whizzbuzz if the pirates are done
-  when onquest 95119
-  skipto fimbo when !complete 95119
-  turnin 95119
-  accept 95122
-  accept 95123
-
 step Trapclaw's pincer for Fimbo
-  label fimbo
   turnin 95254
 
-step Friz if you have all eight goods
-  when onquest 95288
-  skipto wreckage when !complete 95288
-  turnin 95288
-  accept 95293
-
 step The wreckage by the murloc islands
-  label wreckage
   use 268647 quest 95267.1 @74.4,72.4 live -- Throw the bait at the fresh wreckage. Keep it for Argo.
   collect 268633 quest 95267.1
 
@@ -408,18 +416,7 @@ step Argo Brinewhistle
   turnin 95267
 
 step Return from Powderfuse Port
+  when bound "Rog'mar"
+  when has 6948
   when !cooldown item 6948
   hearth "Rog'mar"
-
-step The quarry road
-  accept 95792
-  accept 95934
-
-step Cinderscale Quarry
-  kill 262473 x8 quest 95792.1
-  kill 262477 x4 quest 95792.2
-  collect 271611 quest 95934.1 @30.14,73.35 map 2548 live
-
-step Gelinda outside the quarry
-  turnin 95792
-  turnin 95934

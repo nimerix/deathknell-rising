@@ -1,10 +1,10 @@
 guide deathknell-rising/horde/undead-solo/eastwind-shore
-title The Wastewander camps, Eastwind Shore and Misty Reed Post
+title Mirage Raceway, the water works and Lost Rigger Cove
 zone Thousand Needles
-levels 42-44
+levels 43-46
 faction Horde
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 8
+version 9
 next deathknell-rising/horde/undead-solo/camp-mojache
 
 step Fizzle and Razzeric at Mirage Raceway
@@ -45,6 +45,10 @@ step Shreev at the Gizmorium
   when onquest 1188
   turnin 1188
 
+step The inn before the east road
+  zone Tanaris
+  sethome "Gadgetzan"
+
 step The Gadgetzan water works
   zone Tanaris
   accept 97534
@@ -66,147 +70,97 @@ step Last debris at the wells
   tip At 44 or higher, take the road straight to the port. Turn these in after Feralas and hunt the southern camps with Caliph.
 
 step Back at the water works
-  skipto port when level>=44
   turnin 97534
   turnin 1707
   turnin 1690
   accept 1691
 
-step The southern Wastewander camps
-  kill 5615 x8 quest 1691.1
-  kill 5623 x6 quest 1691.2
-  kill 5617 x10 quest 1691.3 @60.79,32.53 era
-  tip Hunt east through the camps and continue to the port. Bring the report to Bilgewhizzle when you fly back from Feralas.
-
 step Stoley and Yeh'kinya in Steamwheedle Port
-  label port
   turnin 2872
   accept 3520
 
-step The Steamwheedle docks
-  keep boarding Board the ship for Powderfuse Port.
-  note "Board the ship for Powderfuse Port."
-  goto 68.58,22.99 "Powderfuse Port boat" r 25
+step The Steamwheedle wharf
+  zone Tanaris
+  turnin 95296
+  accept 95383
+  turnin 95383
+  accept 95312
 
-# Carried pirate jobs must not place the player beyond the Flats on load.
-step Powderfuse Port
-  zone Riverglades
-  goto 80.60,54.61 "Disembark at Powderfuse Port"
-  enter "Riverglades"
-  accept 95288 only Horde
-  accept 95119 only Horde
+step Steamwheedle Port
+  accept 2873
+  accept 97530
+  accept 8366
+  accept 2781
+  accept 2875
+  accept 8365
 
-step The Eastwind shoreline
-  tip Finish your remaining kills and goods together before taking the northern camp.
-  kill 257901 x10 quest 95119.1 only Horde
-  kill 257910 x10 quest 95119.2 only Horde
-  collect 268796 x8 quest 95288.1 only Horde
+step Wastewanders on the way to Caliph
+  when onquest 1691
+  along until camps
+  kill 5615 x8 quest 1691.1 @60.90,32.09 era only Horde
+  kill 5623 x6 quest 1691.2 @60.67,32.76 era only Horde
+  kill 5617 x10 quest 1691.3 @60.79,32.53 era only Horde
 
-step The docks
-  turnin 95288 only Horde
-  accept 95293 only Horde
-  turnin 95119 only Horde
-  accept 95122 only Horde
-  accept 95123 only Horde
+step Caliph Scorpidsting
+  collect 8723 quest 2781.1
+  tip Caliph has two guards. Clear the nearby bandits before pulling him.
 
-step The northern Eastsea camp
-  kill 257915 x8 quest 95122.1 only Horde
-  kill 257916 x8 quest 95122.2 only Horde
-  collect 268346 x5 quest 95123.1 only Horde @78.27,37.38 map 2548 live
+step Last Wastewanders on the way east to the cove
+  label camps
+  when onquest 1691
+  kill 5615 x8 quest 1691.1 @65.15,37.01 era only Horde
+  kill 5623 x6 quest 1691.2 @65.21,37.89 era only Horde
+  kill 5617 x10 quest 1691.3 @65.44,36.95 era only Horde
 
-step Wharfmaster Whizzbuzz
-  turnin 95122 only Horde
-  turnin 95123 only Horde
-  accept 95124
-  accept 95165
+step Hats throughout Lost Rigger Cove
+  along until hats
+  collect 20519 x20 quest 8365.1
 
-step Captain Bentcoin and the southern ship
-  turnin 95293 only Horde
-  accept 95294 -- Captain Haynes is beside Bentcoin.
-  use 268505 quest 95165.3 @90.87,39.35 live -- Look beside the cannons below the main deck.
+step Lost Rigger Cove
+  kill 7855 x10 quest 8366.1
+  kill 7856 x10 quest 8366.2
+  kill 7857 x10 quest 8366.3
+  kill 7858 x10 quest 8366.4
+  collect 9246 quest 2875.1
+  collect 9244 quest 2873.1 -- Stoley's cargo is upstairs.
+  tip Save 15 Silk Cloth from the pirates for the outhouse quest in Searing Gorge.
 
-step The admiral's ship
-  tip Pull the other pirates on the upper deck separately before challenging Lamora. Loot his key and open the chest on the lowest deck.
-  kill 257861 quest 95124.1
-  collect 268506 quest 95124.2 @90.52,29.28 map 2548 live
-  use 268505 quest 95165.2 @90.63,29.45 live
+step Last hats before leaving the cove
+  label hats
+  collect 20519 x20 quest 8365.1 -- All four pirate types carry hats.
 
-step The northernmost ship
-  use 268505 quest 95165.1 @88.27,25.77 live
+step A schedule in the pirate loot
+  when has 9250
+  accept 2876
 
-step Back at Powderfuse Port
-  turnin 95124
-  turnin 95165
-  turnin 95294
-  accept 95296
+step Steamwheedle hand-ins
+  turnin 2873
+  turnin 2875
+  turnin 8366
 
-step Tan'jani in Rog'mar
-  accept 95033
+step The ship schedule
+  when onquest 2876
+  turnin 2876
 
-step Grakna at Rog'mar
-  goto 59.61,45.06 "Rog'mar flight master" live
-  fly "Stonard"
+step Haughty Modiste
+  turnin 8365
+  tip Finish the port hand-ins before hearthing to Gadgetzan. If your hearth is cooling, take the road west.
 
-step Dar and Fel'zerul
-  zone Swamp of Sorrows
-  accept 698 only Horde
-  accept 1430
-  accept 1424
+step Hearth from Steamwheedle Port
+  when bound "Gadgetzan"
+  when !cooldown item 6948
+  hearth "Gadgetzan"
 
-step The marsh and the Pool of Tears
-  collect 6169 x8 quest 698.1 npc 1082 @53.60,55.99 era only Horde
-  tip Finish any missing flanks on the way east from Stonard. Follow the crocolisks toward the pool.
-  tip Collect the submerged artifacts around the outer edge and surface between dives. Skip the western shore by Mukomonji and give the patrolling dragon Somnus a wide berth.
-  collect 6175 x10 quest 1424.1
+step The southern camps if you hunted them with Caliph
+  when onquest 1691
+  turnin 1691 only Horde
 
-step Tok'Kar at Misty Reed Post
-  turnin 698 only Horde
-  accept 699
+step Back through Gadgetzan
+  turnin 2781
+  turnin 95312
+  accept 95321
 
-step Crawlers on the strand
-  along until legs
-  background
-  collect 6184 x10 quest 1430.1 npc 1088 @90.02,94.15 era
-
-step Snappers and crawlers south of the post
-  collect 6168 x6 quest 699.1 npc 1087 @83.80,95.42 era
-  tip Hunt snappers just inland and crawlers on the water's edge. If the south end is picked clean, try the shore north of the post.
-
-step The trolls at Misty Reed Post
-  turnin 699
-  accept 1422
-  turnin 1422
-  accept 1426
-
-step The Misty Reed strand
-  tip Clear the beach north from the post. Draw murlocs onto open ground one at a time.
-  kill 747 x10 quest 1426.1 @85.93,84.97
-  kill 750 x10 quest 1426.2 @88.19,80.18
-  kill 751 x10 quest 1426.3 @88.11,78.24
-
-step Katar and Tok'Kar
-  turnin 1426
-  accept 1427
-  turnin 1427
-  accept 1428
-
-step The shoreline camps
-  tip Look for oracles in the outdoor camps. Walk back along the strand for the other two murlocs.
-  kill 752 x10 quest 1428.3 @89.05,78.45
-  kill 751 x10 quest 1428.2 @88.11,78.24
-  kill 750 x10 quest 1428.1 @88.19,80.18
-
-step Back to Katar
-  turnin 1428
-
-step Last crawler legs
-  label legs
-  collect 6184 x10 quest 1430.1 @87.00,84.80
-
-step Dar and Fel'zerul in Stonard
-  turnin 1430
-  turnin 1424
-  accept 1429
-
-step Freewind Post
-  hearth "Freewind Post"
+step Back to Gadgetzan from Steamwheedle Port
+  zone Tanaris
+  goto 51.60,25.50 "Gadgetzan flight master" era
+  fly "Freewind Post"

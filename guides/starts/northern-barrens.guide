@@ -516,6 +516,7 @@ step Zargh’s delivery
 step Flight to the capital
   only Orc,Troll,Undead
   zone The Barrens
+  goto 51.50,30.41 "Crossroads wind rider" era
   fly "Orgrimmar"
 
 step Innkeeper Gryshka
