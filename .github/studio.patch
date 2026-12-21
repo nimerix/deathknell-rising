@@ -1,7 +1,7 @@
 diff --git a/guides/chapters/15b-rogmar.guide b/guides/chapters/15b-rogmar.guide
 --- a/guides/chapters/15b-rogmar.guide
 +++ b/guides/chapters/15b-rogmar.guide
-@@ -151,5 +151,5 @@
+@@ -162,5 +162,5 @@
 
  step Rog'mar
 -  getfp "Rog'mar" @59.58,45.12 map 2548 live
