@@ -4059,9 +4059,9 @@ do
 			author = "Michael Pearce",
 			version = 9,
 			group = true,
-			names = { ["area:14"] = "Durotar", ["area:1497"] = "Undercity", ["area:1637"] = "Orgrimmar", ["area:1638"] = "Thunder Bluff", ["area:1639"] = "Elder Rise", ["area:1701"] = "Blackthorn Ridge", ["area:17044"] = "Gloomrise", ["area:1718"] = "The Great Lift", ["area:215"] = "Mulgore", ["area:222"] = "Bloodhoof Village", ["area:2301"] = "Thistlefur Village", ["area:2360"] = "Silverwing Outpost", ["area:2539"] = "Malaka'jin", ["area:272"] = "Tarren Mill", ["area:331"] = "Ashenvale", ["area:359"] = "Bael Modan", ["area:378"] = "Camp Taurajo", ["area:380"] = "Crossroads", ["area:382"] = "Sludge Fen", ["area:414"] = "The Zoram Strand", ["area:415"] = "Astranaar", ["area:421"] = "Mystral Lake", ["area:422"] = "Fallen Sky Lake", ["area:428"] = "Night Run", ["area:431"] = "Splintertree Post", ["area:484"] = "Freewind Post", ["item:273015"] = "Toxin Extractor", ["item:2928"] = "Dust of Decay", ["item:3371"] = "Empty Vial", ["item:6626"] = "Dogran's Pendant", ["item:6947"] = "Instant Poison", ["item:8051"] = "Flare Gun", ["item:8072"] = "Silixiz's Tower Key", ["npc:10079"] = "Brave Moonhorn", ["npc:10428"] = "Motega Firemane", ["npc:10537"] = "Cliffwatcher Longhorn", ["npc:10638"] = "Kanati Greycloud", ["npc:11798"] = "Bunthen Plainswind", ["npc:11802"] = "Dendrite Starblaze", ["npc:12678"] = "Ursangous", ["npc:12696"] = "Senani Thunderheart", ["npc:12719"] = "Marukai", ["npc:12721"] = "Mitsuwa", ["npc:12724"] = "Pixel", ["npc:12737"] = "Mastok Wrilehiss", ["npc:12757"] = "Karang Amakkar", ["npc:12759"] = "Tideress", ["npc:12818"] = "Ruul Snowhoof", ["npc:12858"] = "Torek", ["npc:12860"] = "Duriel Moonfire", ["npc:12867"] = "Kuray'bin", ["npc:14242"] = "Sulhasa", ["npc:2391"] = "Serge Hinott", ["npc:259118"] = "Muln Earthfury", ["npc:264072"] = "Yorn Grimtotem", ["npc:267214"] = "Va'xug Firefure", ["npc:272054"] = "Avatar of Saeyleenan", ["npc:3033"] = "Turak Runetotem", ["npc:3216"] = "Neeru Fireblade", ["npc:3238"] = "Stormhide", ["npc:3334"] = "Rekkul", ["npc:3341"] = "Gann Stonespire", ["npc:3387"] = "Jorn Skyseer", ["npc:3392"] = "Prospector Khazgorm", ["npc:3401"] = "Shenthul", ["npc:3434"] = "Nak", ["npc:3435"] = "Lok Orcbane", ["npc:3436"] = "Kuz", ["npc:4046"] = "Magatha Grimtotem", ["npc:4606"] = "Aelthalyste", ["npc:5899"] = "Brine", ["npc:5908"] = "Grunt Dogran", ["npc:5911"] = "Grunt Logmar", ["npc:7233"] = "Taskmaster Fizzule", ["object:172960"] = "Cleft of Shadow", ["object:178144"] = "Troll Chest", ["object:36070"] = "War Quarter", ["quest:5679"] = "Dark Sacrifice", ["quest:883"] = "Lakota'mani", ["quest:884"] = "Owatanka", ["quest:885"] = "Washte Pawne", ["quest:897"] = "The Harvester", ["quest:98342"] = "The Great Cat Spirit", ["spell:499"] = "Cat Form", ["spell:5487"] = "Bear Form", ["zone:1454"] = "Orgrimmar", ["zone:1456"] = "Thunder Bluff", ["zone:1458"] = "Undercity" },
-			written = { ["Ask {npc:11798} for the free druid flight to {zone:1456}."] = "Ask Bunthen for the free druid flight to Thunder Bluff.", ["Destroy the machine with {npc:3341}'s explosive stick."] = "Destroy the machine with Gann's explosive stick.", ["Game around {npc:267214}'s camp"] = "Game around Va'xug's camp", ["Keep the attackers off {npc:10638}"] = "Keep the attackers off Kanati", ["Return to {npc:12757} and {npc:12721}"] = "Return to Karang and Mitsuwa", ["Stalkers on the way to {npc:3341}"] = "Stalkers on the way to Gann", ["{npc:10428} on the west side of the basin"] = "Motega on the west side of the basin", ["{npc:10638} beside {npc:10428}"] = "Kanati beside Motega", ["{npc:11802}’s letter and the flight home"] = "Dendrite’s letter and the flight home", ["{npc:12696}'s hunt"] = "Senani's hunt", ["{npc:12737} and the globe"] = "Mastok and the globe", ["{npc:259118}, Mazu’kon and {npc:264072} on the plateau"] = "Muln, Mazu’kon and Yorn on the plateau", ["{npc:267214} by {area:422}"] = "Va'xug by Fallen Sky Lake", ["{npc:267214}'s eye"] = "Va'xug's eye", ["{npc:3341}'s explosives"] = "Gann's explosives", ["{npc:4046} on {area:1639}"] = "Magatha on Elder Rise", ["{spell:499} from {npc:3033}"] = "Cat Form from Turak" },
-			fresh = { from = "deathknell-rising/horde/undead-solo/barrens", share = 21, xp = 79395, needs = { 879, 1511, 1058, 893, 1068, 1530, 6562 } },
+			names = { ["area:14"] = "Durotar", ["area:1497"] = "Undercity", ["area:1637"] = "Orgrimmar", ["area:1638"] = "Thunder Bluff", ["area:1639"] = "Elder Rise", ["area:1701"] = "Blackthorn Ridge", ["area:17044"] = "Gloomrise", ["area:1718"] = "Great Lift", ["area:215"] = "Mulgore", ["area:222"] = "Bloodhoof Village", ["area:2301"] = "Thistlefur Village", ["area:2360"] = "Silverwing Outpost", ["area:2539"] = "Malaka'jin", ["area:272"] = "Tarren Mill", ["area:331"] = "Ashenvale", ["area:359"] = "Bael Modan", ["area:378"] = "Camp Taurajo", ["area:380"] = "Crossroads", ["area:382"] = "Sludge Fen", ["area:414"] = "The Zoram Strand", ["area:415"] = "Astranaar", ["area:421"] = "Mystral Lake", ["area:422"] = "Fallen Sky Lake", ["area:428"] = "Night Run", ["area:431"] = "Splintertree Post", ["area:484"] = "Freewind Post", ["item:273015"] = "Toxin Extractor", ["item:2928"] = "Dust of Decay", ["item:3371"] = "Empty Vial", ["item:6626"] = "Dogran's Pendant", ["item:6947"] = "Instant Poison", ["item:8051"] = "Flare Gun", ["item:8072"] = "Silixiz's Tower Key", ["npc:10079"] = "Brave Moonhorn", ["npc:10428"] = "Motega Firemane", ["npc:10537"] = "Cliffwatcher Longhorn", ["npc:10638"] = "Kanati Greycloud", ["npc:11798"] = "Bunthen Plainswind", ["npc:11802"] = "Dendrite Starblaze", ["npc:12576"] = "Grish Longrunner", ["npc:12678"] = "Ursangous", ["npc:12696"] = "Senani Thunderheart", ["npc:12719"] = "Marukai", ["npc:12721"] = "Mitsuwa", ["npc:12724"] = "Pixel", ["npc:12737"] = "Mastok Wrilehiss", ["npc:12757"] = "Karang Amakkar", ["npc:12759"] = "Tideress", ["npc:12818"] = "Ruul Snowhoof", ["npc:12858"] = "Torek", ["npc:12860"] = "Duriel Moonfire", ["npc:12867"] = "Kuray'bin", ["npc:14242"] = "Sulhasa", ["npc:2391"] = "Serge Hinott", ["npc:259118"] = "Muln Earthfury", ["npc:264072"] = "Yorn Grimtotem", ["npc:267214"] = "Va'xug Firefure", ["npc:272054"] = "Avatar of Saeyleenan", ["npc:3033"] = "Turak Runetotem", ["npc:3216"] = "Neeru Fireblade", ["npc:3238"] = "Stormhide", ["npc:3334"] = "Rekkul", ["npc:3341"] = "Gann Stonespire", ["npc:3387"] = "Jorn Skyseer", ["npc:3392"] = "Prospector Khazgorm", ["npc:3401"] = "Shenthul", ["npc:3434"] = "Nak", ["npc:3435"] = "Lok Orcbane", ["npc:3436"] = "Kuz", ["npc:4046"] = "Magatha Grimtotem", ["npc:4606"] = "Aelthalyste", ["npc:5899"] = "Brine", ["npc:5908"] = "Grunt Dogran", ["npc:5911"] = "Grunt Logmar", ["npc:7233"] = "Taskmaster Fizzule", ["object:172960"] = "Cleft of Shadow", ["object:178144"] = "Troll Chest", ["object:36070"] = "War Quarter", ["quest:5679"] = "Dark Sacrifice", ["quest:883"] = "Lakota'mani", ["quest:884"] = "Owatanka", ["quest:885"] = "Washte Pawne", ["quest:897"] = "The Harvester", ["quest:98342"] = "The Great Cat Spirit", ["spell:499"] = "Cat Form", ["spell:5487"] = "Bear Form", ["zone:1454"] = "Orgrimmar", ["zone:1456"] = "Thunder Bluff", ["zone:1458"] = "Undercity" },
+			written = { ["Ask {npc:11798} for the free druid flight to {zone:1456}."] = "Ask Bunthen for the free druid flight to Thunder Bluff.", ["Destroy the machine with {npc:3341}'s explosive stick."] = "Destroy the machine with Gann's explosive stick.", ["Game around {npc:267214}'s camp"] = "Game around Va'xug's camp", ["Keep the attackers off {npc:10638}"] = "Keep the attackers off Kanati", ["Return to {npc:12757} and {npc:12721}"] = "Return to Karang and Mitsuwa", ["Stalkers on the way to {npc:3341}"] = "Stalkers on the way to Gann", ["{area:1718}"] = "The Great Lift", ["{npc:10428} on the west side of the basin"] = "Motega on the west side of the basin", ["{npc:10638} beside {npc:10428}"] = "Kanati beside Motega", ["{npc:11802}’s letter and the flight home"] = "Dendrite’s letter and the flight home", ["{npc:12696}'s hunt"] = "Senani's hunt", ["{npc:12737} and the globe"] = "Mastok and the globe", ["{npc:259118}, Mazu’kon and {npc:264072} on the plateau"] = "Muln, Mazu’kon and Yorn on the plateau", ["{npc:267214} by {area:422}"] = "Va'xug by Fallen Sky Lake", ["{npc:267214}'s eye"] = "Va'xug's eye", ["{npc:3341}'s explosives"] = "Gann's explosives", ["{npc:4046} on {area:1639}"] = "Magatha on Elder Rise", ["{spell:499} from {npc:3033}"] = "Cat Form from Turak" },
+			fresh = { from = "deathknell-rising/horde/undead-solo/barrens", share = 22, xp = 80545, needs = { 879, 1511, 1058, 893, 1068, 1530, 5881, 6562 } },
 			steps = {
 				{
 					title = "Jin'Zil in {area:2539}",
@@ -4465,6 +4465,13 @@ do
 					title = "{npc:3341}",
 					goals = {
 						{ t = "turnin", quest = 849, title = "Revenge of Gann", npc = 3341, npcName = "Gann Stonespire", map = 1413, x = 45.89, y = 77, z = 91.8, f = "e", spots = { { x = 45.91, y = 80.17, z = 91.7, r = 326, n = 1 } } },
+					},
+				},
+				{
+					title = "{npc:12576} at the {area:1718}",
+					when = { { k = "onquest", q = { 5881 } } },
+					goals = {
+						{ t = "turnin", quest = 5881, title = "Calling in the Reserves", npc = 12576, npcName = "Grish Longrunner", map = 1413, x = 44, y = 92, z = 86.2, f = "e" },
 					},
 				},
 				{
@@ -5047,9 +5054,9 @@ do
 			zoneName = "Tirisfal Glades",
 			next = "deathknell-rising/horde/undead-solo/sepulcher",
 			author = "Michael Pearce",
-			version = 7,
-			names = { ["area:1497"] = "Undercity", ["area:153"] = "Ruins of Lordaeron", ["area:159"] = "Brill", ["area:16881"] = "Shadowvale", ["area:279"] = "Dalaran", ["area:812"] = "Venomweb Vale", ["item:2589"] = "Linen Cloth", ["item:6284"] = "Runes of Summoning", ["item:6866"] = "Symbol of Life", ["npc:10181"] = "Lady Sylvanas Windrunner", ["npc:2132"] = "Carolai Anise", ["npc:238286"] = "Scarlet Crusader", ["npc:243252"] = "Leonid Barthalomew", ["npc:246349"] = "Breton Samuels", ["npc:246378"] = "Danitha Morr", ["npc:246389"] = "Hilda the Breaker", ["npc:246393"] = "Jorin Croge", ["npc:257648"] = "Tanis Alderwood", ["npc:257655"] = "Deathguard Billmuth", ["npc:257663"] = "Deathguard Falgan", ["npc:259190"] = "Ephram Barbaro", ["npc:272526"] = "Glix Xizzix", ["npc:4568"] = "Anastasia Hartwell", ["npc:5675"] = "Carendin Halgar", ["object:36078"] = "Trade Quarter", ["quest:91317"] = "The Tarnished", ["quest:96899"] = "Bandarion Keep", ["zone:1458"] = "Undercity" },
-			written = { ["{item:2589} for {npc:257648}"] = "Linen Cloth for Tanis" },
+			version = 8,
+			names = { ["area:1497"] = "Undercity", ["area:153"] = "Ruins of Lordaeron", ["area:159"] = "Brill", ["area:16881"] = "Shadowvale", ["area:812"] = "Venomweb Vale", ["item:2589"] = "Linen Cloth", ["item:6284"] = "Runes of Summoning", ["item:6866"] = "Symbol of Life", ["npc:10181"] = "Lady Sylvanas Windrunner", ["npc:2132"] = "Carolai Anise", ["npc:238286"] = "Scarlet Crusader", ["npc:243252"] = "Leonid Barthalomew", ["npc:246349"] = "Breton Samuels", ["npc:246378"] = "Danitha Morr", ["npc:246389"] = "Hilda the Breaker", ["npc:246393"] = "Jorin Croge", ["npc:257648"] = "Tanis Alderwood", ["npc:257655"] = "Deathguard Billmuth", ["npc:257663"] = "Deathguard Falgan", ["npc:259190"] = "Ephram Barbaro", ["npc:272526"] = "Glix Xizzix", ["npc:4568"] = "Anastasia Hartwell", ["npc:5675"] = "Carendin Halgar", ["object:36078"] = "Trade Quarter", ["quest:91317"] = "The Tarnished", ["quest:96899"] = "Bandarion Keep", ["zone:1458"] = "Undercity" },
+			written = { ["Skip this trip for solo leveling. To learn Redemption now, bring ten {item:2589} for {npc:257648} in the {zone:1458}."] = "Skip this trip for solo leveling. To learn Redemption now, bring ten Linen Cloth for Tanis in the Undercity.", ["{item:2589} for {npc:257648}"] = "Linen Cloth for Tanis" },
 			fresh = { from = "deathknell-rising/horde/undead-solo/eastern-tirisfal", share = 44, xp = 12900, needs = { 96899, 1473, 1882, 95314, 91282 } },
 			steps = {
 				{
@@ -5164,7 +5171,7 @@ do
 				},
 				{
 					title = "Redemption, the paladin's resurrection",
-					note = "Redemption raises other players. Learning it at 12 takes ten {item:2589} and a trip to the eastern glades and back.",
+					note = "Skip this trip for solo leveling. To learn Redemption now, bring ten {item:2589} for {npc:257648} in the {zone:1458}.",
 					label = "pick-redemption",
 					only = { classes = { "PALADIN" } },
 					goals = {
@@ -5261,11 +5268,11 @@ do
 				},
 				{
 					title = "{item:2589} for {npc:257648}",
-					note = "Scarlet and {area:279} humanoids drop {item:2589}; the Undercity Auction House sells it too.",
+					note = "Use the linen from the earlier camps. If you are short, check the Undercity Auction House before leaving town.",
 					only = { classes = { "PALADIN" } },
 					when = { { k = "done", label = "pick-redemption" } },
 					goals = {
-						{ t = "collect", quest = 94434, title = "A Lesson in Divinity", item = 2589, itemName = "Linen Cloth", count = 10, oi = 1, map = 1458, x = 66.2, y = 16.21, z = 60.7, f = "e", spots = { { x = 65.8, y = 10.8, z = 60.7, r = 64, n = 32 } }, lvl = 15, fromNpcs = { { npc = 3617, npcName = "Lordaeron Citizen" } } },
+						{ t = "collect", item = 2589, itemName = "Linen Cloth", count = 10 },
 						{ t = "turnin", quest = 94434, title = "A Lesson in Divinity", npc = 257648, npcName = "Tanis Alderwood", map = 1458, x = 65.48, y = 37.49, f = "e" },
 						{ t = "accept", quest = 94435, title = "A Lesson in Divinity", npc = 257648, npcName = "Tanis Alderwood", minLevel = 12, qlvl = 12, pre = { 94434 }, preTitles = { [94434] = "A Lesson in Divinity" }, map = 1458, x = 65.48, y = 37.49, f = "e" },
 					},
@@ -6081,6 +6088,7 @@ do
 					goals = {
 						{ t = "turnin", quest = 6381, title = "New Life", npc = 11864, npcName = "Tammra Windfield", map = 1442, x = 47.46, y = 58.38, z = 103.5, f = "e" },
 						{ t = "turnin", quest = 6282, title = "Harpies Threaten", npc = 11860, npcName = "Maggran Earthbinder", map = 1442, x = 47.2, y = 61.16, z = 105.6, f = "e" },
+						{ t = "accept", quest = 5881, title = "Calling in the Reserves", npc = 11860, npcName = "Maggran Earthbinder", minLevel = 23, qlvl = 28, map = 1442, x = 47.2, y = 61.16, z = 105.6, f = "e", carriedTo = "deathknell-rising/horde/undead-solo/ashenvale" },
 						{ t = "turnin", quest = 86576, title = "Bloodfury Trinkets", npc = 11861, npcName = "Mor'rogal", map = 1442, x = 47.22, y = 64.04, z = 155.1, f = "e" },
 						{ t = "turnin", quest = 6393, title = "Elemental War", npc = 11862, npcName = "Tsunaman", map = 1442, x = 47.36, y = 64.25, z = 155.4, f = "e" },
 					},
@@ -11994,7 +12002,7 @@ do
 			next = "deathknell-rising/horde/undead-solo/desolace",
 			author = "Michael Pearce",
 			version = 6,
-			names = { ["area:2240"] = "Mirage Raceway", ["area:380"] = "Crossroads", ["area:391"] = "Merchant Coast", ["area:392"] = "Ratchet", ["area:405"] = "Desolace", ["area:460"] = "Sun Rock Retreat", ["area:465"] = "Charred Vale", ["area:484"] = "Freewind Post", ["area:720"] = "Fray Island", ["npc:10537"] = "Cliffwatcher Longhorn", ["npc:3428"] = "Korran", ["npc:4452"] = "Kravel Koalbeard", ["npc:4629"] = "Trackmaster Zherin", ["npc:4630"] = "Pozzik", ["npc:6236"] = "Klannoc Macleod", ["npc:6238"] = "Big Will", ["quest:1111"] = "Wharfmaster Dizzywig", ["quest:1719"] = "The Affray", ["quest:5361"] = "Family Tree", ["spell:1160"] = "Demoralizing Shout", ["spell:2458"] = "Berserker Stance" },
+			names = { ["area:2240"] = "Mirage Raceway", ["area:35"] = "Booty Bay", ["area:380"] = "Crossroads", ["area:391"] = "Merchant Coast", ["area:392"] = "Ratchet", ["area:405"] = "Desolace", ["area:460"] = "Sun Rock Retreat", ["area:465"] = "Charred Vale", ["area:484"] = "Freewind Post", ["area:720"] = "Fray Island", ["npc:10537"] = "Cliffwatcher Longhorn", ["npc:3428"] = "Korran", ["npc:4452"] = "Kravel Koalbeard", ["npc:4629"] = "Trackmaster Zherin", ["npc:4630"] = "Pozzik", ["npc:6236"] = "Klannoc Macleod", ["npc:6238"] = "Big Will", ["quest:1111"] = "Wharfmaster Dizzywig", ["quest:1719"] = "The Affray", ["quest:5361"] = "Family Tree", ["spell:1160"] = "Demoralizing Shout", ["spell:2458"] = "Berserker Stance" },
 			written = { ["{area:465}"] = "The Charred Vale", ["{npc:4452} and the Brassbolts at {area:2240}"] = "Kravel and the Brassbolts at Mirage Raceway" },
 			fresh = { from = "deathknell-rising/horde/undead-solo/central-kalimdor", share = 18, xp = 16570, needs = { 1718 } },
 			steps = {
@@ -12061,6 +12069,7 @@ do
 					title = "Zherin, {npc:4630} and any remaining reports at the stands",
 					goals = {
 						{ t = "turnin", quest = 1176, title = "Load Lightening", npc = 4630, npcName = "Pozzik", map = 1441, x = 80.18, y = 75.88, z = -58.7, f = "e" },
+						{ t = "accept", quest = 1175, title = "A Bump in the Road", npc = 4629, npcName = "Trackmaster Zherin", minLevel = 28, qlvl = 33, map = 1441, x = 81.63, y = 77.95, z = -58.7, f = "e", carriedTo = "deathknell-rising/horde/undead-solo/rogmar" },
 						{ t = "accept", quest = 1178, title = "Goblin Sponsorship", npc = 4630, npcName = "Pozzik", minLevel = 29, qlvl = 37, pre = { 1176 }, preTitles = { [1176] = "Load Lightening" }, map = 1441, x = 80.18, y = 75.88, z = -58.7, f = "e" },
 						{ t = "turnin", quest = 1105, title = "Hardened Shells", npc = 4453, npcName = "Wizzle Brassbolts", map = 1441, x = 78.14, y = 77.12, z = -58.7, f = "e" },
 						{ t = "turnin", quest = 1104, title = "Salt Flat Venom", npc = 4454, npcName = "Fizzle Brassbolts", map = 1441, x = 78.06, y = 77.13, z = -58.7, f = "e" },
@@ -12071,11 +12080,19 @@ do
 					},
 				},
 				{
+					title = "Saltstone basilisks west of the track",
+					note = "Leave the southern gazers for your return from {area:35}.",
+					when = { { k = "onquest", q = { 1175 } } },
+					goals = {
+						{ t = "kill", quest = 1175, title = "A Bump in the Road", target = "Saltstone Basilisk", npc = 4147, count = 10, oi = 1, map = 1441, x = 70.61, y = 66.5, z = -58.6, f = "e", spots = { { x = 70.61, y = 66.5, z = -58.6, r = 77, n = 4 }, { x = 68.7, y = 61.9, z = -53.6, r = 52, n = 1 }, { x = 74.5, y = 60.5, z = -58.7, r = 52, n = 2 }, { x = 77.6, y = 64.9, z = -62.8, r = 52, n = 1 }, { x = 74.4, y = 56.1, z = -58.7, r = 85, n = 5 }, { x = 77.4, y = 59.3, z = -59.7, r = 55, n = 4 }, { x = 76.3, y = 53.3, z = -58.6, r = 52, n = 2 }, { x = 80.6, y = 64.2, z = -60.5, r = 52, n = 1, alt = true } }, lvl = 31, carriedTo = "deathknell-rising/horde/undead-solo/rogmar" },
+					},
+				},
+				{
 					title = "The western edge of the track",
 					note = "Pull scattered basilisks between the track and the hive. Stay clear of the southern gazers.",
 					when = { { k = "level", op = "<", n = 31, frac = 0.52 } },
 					goals = {
-						{ t = "level", npcName = "Saltstone Basilisk", level = 31, frac = 0.52, grind = 4147, map = 1441, x = 77.6, y = 64.88, z = -62.8, f = "e", spots = { { x = 77.6, y = 64.9, z = -62.8, r = 52, n = 1 }, { x = 80.6, y = 64.2, z = -60.5, r = 52, n = 1 }, { x = 77.4, y = 59.3, z = -59.7, r = 55, n = 4 }, { x = 74.5, y = 60.5, z = -58.7, r = 52, n = 2 }, { x = 74.4, y = 56.1, z = -58.7, r = 85, n = 5 }, { x = 76.3, y = 53.3, z = -58.6, r = 52, n = 2 }, { x = 68.7, y = 61.9, z = -53.6, r = 52, n = 1 }, { x = 71.1, y = 66.9, z = -58.6, r = 52, n = 4 } }, spread = true, lvl = 31 },
+						{ t = "level", npcName = "Saltstone Basilisk", level = 31, frac = 0.52, grind = 4147, map = 1441, x = 70.61, y = 66.5, z = -58.6, f = "e", spots = { { x = 71.1, y = 66.9, z = -58.6, r = 52, n = 4 }, { x = 68.7, y = 61.9, z = -53.6, r = 52, n = 1 }, { x = 74.5, y = 60.5, z = -58.7, r = 52, n = 2 }, { x = 74.4, y = 56.1, z = -58.7, r = 85, n = 5 }, { x = 76.3, y = 53.3, z = -58.6, r = 52, n = 2 }, { x = 77.4, y = 59.3, z = -59.7, r = 55, n = 4 }, { x = 77.6, y = 64.9, z = -62.8, r = 52, n = 1 }, { x = 80.6, y = 64.2, z = -60.5, r = 52, n = 1 } }, spread = true, lvl = 31 },
 					},
 				},
 				{
@@ -12092,6 +12109,13 @@ do
 						{ t = "collect", quest = 1148, title = "Parts of the Swarm", item = 5855, itemName = "Silithid Heart", count = 1, oi = 1, map = 1441, x = 67.72, y = 83.51, z = -58, f = "e", spots = { { x = 68.3, y = 82.2, z = -79.2, r = 57, n = 7, lvl = 37 }, { x = 67.6, y = 86, z = -70, r = 49, n = 5, lvl = 37 }, { x = 69.7, y = 85.7, z = -70, r = 43, n = 7, lvl = 37 }, { x = 65.28, y = 85.99, z = -96.8, r = 24, n = 5, lvl = 35 }, { x = 70.8, y = 83.4, z = -67.6, r = 48, n = 5 }, { x = 69.1, y = 88.5, z = -58.7, r = 55, n = 5 }, { x = 71.2, y = 86.4, z = -58.7, r = 27, n = 3 } }, lvl = 34, fromNpcs = { { npc = 4130, npcName = "Silithid Searcher" }, { npc = 4131, npcName = "Silithid Invader" }, { npc = 4132, npcName = "Silithid Ravager" }, { npc = 4133, npcName = "Silithid Hive Drone" } } },
 						{ t = "collect", quest = 1148, title = "Parts of the Swarm", item = 5854, itemName = "Silithid Talon", count = 5, oi = 2, map = 1441, x = 67.72, y = 83.51, z = -58, f = "e", spots = { { x = 68.3, y = 82.2, z = -79.2, r = 57, n = 7, lvl = 37 }, { x = 67.6, y = 86, z = -70, r = 49, n = 5, lvl = 37 }, { x = 69.7, y = 85.7, z = -70, r = 43, n = 7, lvl = 37 }, { x = 70.8, y = 83.4, z = -67.6, r = 48, n = 5 }, { x = 64.6, y = 85.9, z = -112.5, r = 51, n = 16, lvl = 35 }, { x = 69.1, y = 88.5, z = -58.7, r = 55, n = 5 }, { x = 71.2, y = 86.4, z = -58.7, r = 27, n = 3 } }, lvl = 34, from = "Silithid Searcher", fromKind = "npc", fromAlso = "Silithid Invader", fromId = 4130, fromAlsoId = 4131, fromMore = 2, fromNpcs = { { npc = 4130, npcName = "Silithid Searcher" }, { npc = 4131, npcName = "Silithid Invader" }, { npc = 4132, npcName = "Silithid Ravager" }, { npc = 4133, npcName = "Silithid Hive Drone" } } },
 						{ t = "collect", quest = 1148, title = "Parts of the Swarm", item = 5853, itemName = "Intact Silithid Carapace", count = 3, oi = 3, map = 1441, x = 67.72, y = 83.51, z = -58, f = "e", spots = { { x = 68.3, y = 82.2, z = -79.2, r = 57, n = 7, lvl = 37 }, { x = 67.6, y = 86, z = -70, r = 49, n = 5, lvl = 37 }, { x = 69.7, y = 85.7, z = -70, r = 43, n = 7, lvl = 37 }, { x = 70.8, y = 83.4, z = -67.6, r = 48, n = 5 }, { x = 64.6, y = 85.9, z = -112.5, r = 51, n = 16, lvl = 35 }, { x = 69.1, y = 88.5, z = -58.7, r = 55, n = 5 }, { x = 71.2, y = 86.4, z = -58.7, r = 27, n = 3 } }, lvl = 34, from = "Silithid Searcher", fromKind = "npc", fromAlso = "Silithid Invader", fromId = 4130, fromAlsoId = 4131, fromMore = 2, fromNpcs = { { npc = 4130, npcName = "Silithid Searcher" }, { npc = 4131, npcName = "Silithid Invader" }, { npc = 4132, npcName = "Silithid Ravager" }, { npc = 4133, npcName = "Silithid Hive Drone" } } },
+					},
+				},
+				{
+					title = "Crystalhides on the way back from the hive",
+					when = { { k = "onquest", q = { 1175 } } },
+					goals = {
+						{ t = "kill", quest = 1175, title = "A Bump in the Road", target = "Saltstone Crystalhide", npc = 4151, count = 10, oi = 2, map = 1441, x = 69, y = 77.68, z = -58.4, f = "e", spots = { { x = 69, y = 77.68, z = -58.4, r = 52, n = 1, lvl = 33 }, { x = 72.9, y = 77.8, z = -58.6, r = 70, n = 3, lvl = 33 }, { x = 72.11, y = 69.24, r = 29 }, { x = 74.97, y = 66.11, r = 15 }, { x = 79.4, y = 69.4, z = -58.6, r = 55, n = 3, lvl = 33 }, { x = 83.7, y = 69.4, z = -58.6, r = 51, n = 1, lvl = 33 }, { x = 87.27, y = 70.27, z = -58.6, r = 82, n = 1, lvl = 33 }, { x = 87.5, y = 73.2, z = -58.6, r = 51, n = 2, lvl = 33 }, { x = 87.89, y = 77.68, r = 66 }, { x = 86.7, y = 63.1, z = -58.6, r = 51, n = 1, lvl = 33 }, { x = 86.2, y = 59.3, z = -58.7, r = 51, n = 2, lvl = 33 }, { x = 83.4, y = 59.54, r = 57 }, { x = 83.2, y = 63.8, z = -58.6, r = 51, n = 3, lvl = 33 }, { x = 80, y = 55.6, z = -58.6, r = 51, n = 2, lvl = 33 }, { x = 80, y = 51.7, z = -58.5, r = 51, n = 1, lvl = 33 }, { x = 78, y = 87.29, z = -58.7, r = 93, n = 15, lvl = 33 }, { x = 76.1, y = 69.7, z = -58.6, r = 51, n = 1, alt = true, lvl = 33 } }, spread = true, carriedTo = "deathknell-rising/horde/undead-solo/rogmar" },
 					},
 				},
 				{
@@ -12593,8 +12617,8 @@ do
 			author = "Michael Pearce",
 			version = 7,
 			names = { ["area:15"] = "Dustwallow Marsh", ["area:17"] = "Barrens", ["area:2408"] = "Shadowprey Village", ["area:35"] = "Booty Bay", ["area:378"] = "Camp Taurajo", ["area:380"] = "Crossroads", ["area:391"] = "Merchant Coast", ["area:392"] = "Ratchet", ["area:403"] = "Shady Rest Inn", ["area:415"] = "Astranaar", ["area:418"] = "Ruins of Stardust", ["area:496"] = "Brackenwall Village", ["area:497"] = "Swamplight Manor", ["area:597"] = "Ghost Walker Post", ["area:599"] = "Thunder Axe Fortress", ["item:6436"] = "Burning Gem", ["item:6637"] = "Water Sapta", ["npc:11438"] = "Bibbly F'utzbuckle", ["npc:11596"] = "Smeed Scrabblescrew", ["npc:11863"] = "Azore Aldamort", ["npc:13019"] = "Burning Blade Seer", ["npc:16227"] = "Bragok", ["npc:2495"] = "Drizzlik", ["npc:4485"] = "Belgrom Rockmaul", ["npc:4498"] = "Maurin Bonesplitter", ["npc:4503"] = "Mudcrush Durtfeet", ["npc:4791"] = "Nazeer Bloodpike", ["npc:5395"] = "Felgur Twocuts", ["npc:5640"] = "Keldran", ["npc:5641"] = "Takata Steelblade", ["npc:5899"] = "Brine", ["npc:5901"] = "Islen Waterseer", ["object:172960"] = "Cleft of Shadow", ["object:56910"] = "The Salty Sailor Tavern", ["zone:1421"] = "Silverpine Forest", ["zone:1454"] = "Orgrimmar" },
-			written = { ["Back to {npc:11438}"] = "Back to Bibbly", ["Back to {npc:11863}"] = "Back to Azore", ["Bones on the way to {npc:11596}"] = "Bones on the way to Smeed", ["Hunt murlocs just north of the manor before heading west. The next clue in the dirt unlocks after you report to {npc:4791}."] = "Hunt murlocs just north of the manor before heading west. The next clue in the dirt unlocks after you report to Nazeer.", ["Last spies and both reports to {npc:4791}"] = "Last spies and both reports to Nazeer", ["Lead each kodo to {npc:11596} and talk to it for credit."] = "Lead each kodo to Smeed and talk to it for credit.", ["Lead the fifth kodo to {npc:11596} and talk to it."] = "Lead the fifth kodo to Smeed and talk to it.", ["Return from {npc:11438}'s camp"] = "Return from Bibbly's camp", ["The last kodo back to {npc:11596}"] = "The last kodo back to Smeed", ["{area:380} flight to {area:378}"] = "The Crossroads flight to Camp Taurajo", ["{npc:11438}'s camp"] = "Bibbly's camp", ["{npc:11596} if you missed the roundup"] = "Smeed if you missed the roundup", ["{npc:4485} in {zone:1454}"] = "Belgrom in Orgrimmar", ["{npc:4485}’s sealed note"] = "Belgrom’s sealed note", ["{npc:4498} and {npc:5641} at {area:597}"] = "Maurin and Takata at Ghost Walker Post", ["{npc:4503}"] = "Mudcrush", ["{npc:4503} on the way to Brackenwall"] = "Mudcrush on the way to Brackenwall", ["{npc:4791} at Brackenwall"] = "Nazeer at Brackenwall", ["{npc:5395} and Gurda on the way into {area:597}"] = "Felgur and Gurda on the way into Ghost Walker Post", ["{npc:5395} at {area:597}"] = "Felgur at Ghost Walker Post" },
-			fresh = { from = "deathknell-rising/horde/undead-solo/desolace", share = 47, xp = 66580, needs = { 1365, 1434, 6143, 6142, 1435, 97265, 93225, 1534 } },
+			written = { ["Back to {npc:11438}"] = "Back to Bibbly", ["Back to {npc:11863}"] = "Back to Azore", ["Bones on the way to {npc:11596}"] = "Bones on the way to Smeed", ["Hunt murlocs just north of the manor before heading west. The next clue in the dirt unlocks after you report to {npc:4791}."] = "Hunt murlocs just north of the manor before heading west. The next clue in the dirt unlocks after you report to Nazeer.", ["Last spies and both reports to {npc:4791}"] = "Last spies and both reports to Nazeer", ["Lead each kodo to {npc:11596} and talk to it for credit."] = "Lead each kodo to Smeed and talk to it for credit.", ["Lead the fifth kodo to {npc:11596} and talk to it."] = "Lead the fifth kodo to Smeed and talk to it.", ["Return from {npc:11438}'s camp"] = "Return from Bibbly's camp", ["The last kodo back to {npc:11596}"] = "The last kodo back to Smeed", ["{area:380} flight to {area:378}"] = "The Crossroads flight to Camp Taurajo", ["{npc:11438}'s camp"] = "Bibbly's camp", ["{npc:11596} if you missed the roundup"] = "Smeed if you missed the roundup", ["{npc:4485} in {zone:1454}"] = "Belgrom in Orgrimmar", ["{npc:4485}’s sealed note"] = "Belgrom’s sealed note", ["{npc:4498} and {npc:5641} at {area:597}"] = "Maurin and Takata at Ghost Walker Post", ["{npc:4498} if you found the skin"] = "Maurin if you found the skin", ["{npc:4503}"] = "Mudcrush", ["{npc:4503} on the way to Brackenwall"] = "Mudcrush on the way to Brackenwall", ["{npc:4791} at Brackenwall"] = "Nazeer at Brackenwall", ["{npc:5395} and Gurda on the way into {area:597}"] = "Felgur and Gurda on the way into Ghost Walker Post", ["{npc:5395} at {area:597}"] = "Felgur at Ghost Walker Post" },
+			fresh = { from = "deathknell-rising/horde/undead-solo/desolace", share = 46, xp = 67880, needs = { 1365, 1434, 6143, 6142, 1435, 97265, 93225, 1534 } },
 			steps = {
 				{
 					title = "{npc:11863}'s tower",
@@ -12667,6 +12691,20 @@ do
 						{ t = "turnin", quest = 1365, title = "Khan Dez'hepah", npc = 5395, npcName = "Felgur Twocuts", map = 1443, x = 56.19, y = 59.57, z = 90, f = "e" },
 						{ t = "turnin", quest = 93225, title = "Carved Centaur Totems", npc = 5412, npcName = "Gurda Wildmane", map = 1443, x = 56.29, y = 59.68, z = 90, f = "e" },
 						{ t = "accept", quest = 1366, title = "Centaur Bounty", npc = 5395, npcName = "Felgur Twocuts", minLevel = 30, qlvl = 31, pre = { 1365 }, preTitles = { [1365] = "Khan Dez'hepah" }, map = 1443, x = 56.19, y = 59.57, z = 90, f = "e" },
+					},
+				},
+				{
+					title = "A skin from {area:599}",
+					when = { { k = "has", n = 1, item = 20310 }, { k = "onquest", neg = true, q = { 1480 } }, { k = "turnedin", neg = true, q = 1480 } },
+					goals = {
+						{ t = "accept", quest = 1480, title = "The Corrupter", item = 20310, itemName = "Flayed Demon Skin", minLevel = 25, qlvl = 33 },
+					},
+				},
+				{
+					title = "{npc:4498} if you found the skin",
+					when = { { k = "onquest", q = { 1480 } } },
+					goals = {
+						{ t = "turnin", quest = 1480, title = "The Corrupter", npc = 4498, npcName = "Maurin Bonesplitter", map = 1443, x = 52.25, y = 53.44, z = 88.8, f = "e" },
 					},
 				},
 				{
@@ -14572,9 +14610,9 @@ do
 			next = "deathknell-rising/horde/undead-solo/stonard",
 			author = "Michael Pearce",
 			version = 10,
-			names = { ["area:16723"] = "Sunnyglade", ["area:16727"] = "Powderfuse Port", ["area:16728"] = "Eastwind Shore", ["area:16731"] = "Windstead", ["area:16735"] = "Meadowsbrook", ["area:16736"] = "Turner's Logging Camp", ["area:16737"] = "Bristle Hills", ["area:16743"] = "Rog'mar", ["area:2240"] = "Mirage Raceway", ["area:392"] = "Ratchet", ["area:439"] = "The Shimmering Flats", ["area:484"] = "Freewind Post", ["area:976"] = "Gadgetzan", ["area:977"] = "Steamwheedle Port", ["item:5177"] = "Water Totem", ["npc:2464"] = "Commander Aggro'gosh", ["npc:2495"] = "Drizzlik", ["npc:2496"] = "Baron Revilgaz", ["npc:2498"] = "Crank Fizzlebub", ["npc:255897"] = "Friz Frazzlespark", ["npc:256418"] = "Krom'rosh", ["npc:256655"] = "Gorg", ["npc:256657"] = "Kreza Darkthorn", ["npc:256710"] = "Tran'gul", ["npc:256728"] = "Na'zok", ["npc:258031"] = "Neza Bloodsnout", ["npc:259158"] = "Fuzzle", ["npc:259962"] = "Fimbo Greasemitz", ["npc:260231"] = "Argo Brinewhistle", ["npc:260873"] = "Dudd Fizzlescroll", ["npc:260931"] = "Clubtoe", ["npc:263190"] = "Tan'jani", ["npc:263367"] = "Sleebo Fizzlespout", ["npc:4483"] = "Moktar Krin", ["npc:5901"] = "Islen Waterseer", ["npc:737"] = "Kebok", ["object:3202"] = "Grom'gol" },
-			written = { ["Both hunts from {npc:258031}"] = "Both hunts from Neza", ["Notes for {npc:260873}"] = "Notes for Dudd", ["Test {npc:263367}'s invention"] = "Test Sleebo's invention", ["The scroll for {npc:260873}"] = "The scroll for Dudd", ["The wharfmaster and {npc:259962}"] = "The wharfmaster and Fimbo", ["Throw the bait at the fresh wreckage. Keep it for {npc:260231}."] = "Throw the bait at the fresh wreckage. Keep it for Argo.", ["Whizzbuzz and {npc:255897} on the docks"] = "Whizzbuzz and Friz on the docks", ["{npc:255897} at {area:16727}"] = "Friz at Powderfuse Port", ["{npc:256418} and {npc:256657}"] = "Krom'rosh and Kreza", ["{npc:258031} and {npc:256657}"] = "Neza and Kreza", ["{npc:258031} and {npc:256657} at {area:16743}"] = "Neza and Kreza at Rog'mar", ["{npc:259962}’s supplies on the way to the painted hide"] = "Fimbo’s supplies on the way to the painted hide", ["{npc:260231} at the wharf"] = "Argo at the wharf", ["{npc:260873} at the inn"] = "Dudd at the inn", ["{npc:263367} on the road west"] = "Sleebo on the road west", ["{npc:263367}'s roadside camp"] = "Sleebo's roadside camp", ["{npc:4483}’s report"] = "Moktar’s report" },
-			fresh = { from = "deathknell-rising/horde/undead-solo/kolkar", share = 28, xp = 123090, needs = { 97328, 1146, 1182, 97048, 213, 96, 605, 97331 } },
+			names = { ["area:16723"] = "Sunnyglade", ["area:16727"] = "Powderfuse Port", ["area:16728"] = "Eastwind Shore", ["area:16731"] = "Windstead", ["area:16735"] = "Meadowsbrook", ["area:16736"] = "Turner's Logging Camp", ["area:16737"] = "Bristle Hills", ["area:16743"] = "Rog'mar", ["area:2240"] = "Mirage Raceway", ["area:392"] = "Ratchet", ["area:439"] = "The Shimmering Flats", ["area:484"] = "Freewind Post", ["area:75"] = "Stonard", ["area:976"] = "Gadgetzan", ["area:977"] = "Steamwheedle Port", ["item:5177"] = "Water Totem", ["npc:2464"] = "Commander Aggro'gosh", ["npc:2495"] = "Drizzlik", ["npc:2496"] = "Baron Revilgaz", ["npc:2498"] = "Crank Fizzlebub", ["npc:255897"] = "Friz Frazzlespark", ["npc:256418"] = "Krom'rosh", ["npc:256655"] = "Gorg", ["npc:256657"] = "Kreza Darkthorn", ["npc:256710"] = "Tran'gul", ["npc:256728"] = "Na'zok", ["npc:258031"] = "Neza Bloodsnout", ["npc:259158"] = "Fuzzle", ["npc:259962"] = "Fimbo Greasemitz", ["npc:260231"] = "Argo Brinewhistle", ["npc:260873"] = "Dudd Fizzlescroll", ["npc:260931"] = "Clubtoe", ["npc:263190"] = "Tan'jani", ["npc:263367"] = "Sleebo Fizzlespout", ["npc:4483"] = "Moktar Krin", ["npc:4629"] = "Trackmaster Zherin", ["npc:5901"] = "Islen Waterseer", ["npc:737"] = "Kebok", ["object:3202"] = "Grom'gol" },
+			written = { ["Both hunts from {npc:258031}"] = "Both hunts from Neza", ["Notes for {npc:260873}"] = "Notes for Dudd", ["Test {npc:263367}'s invention"] = "Test Sleebo's invention", ["The outer hive south of {npc:4483}"] = "The outer hive south of Moktar", ["The scroll for {npc:260873}"] = "The scroll for Dudd", ["The wharfmaster and {npc:259962}"] = "The wharfmaster and Fimbo", ["Throw the bait at the fresh wreckage. Keep it for {npc:260231}."] = "Throw the bait at the fresh wreckage. Keep it for Argo.", ["Whizzbuzz and {npc:255897} on the docks"] = "Whizzbuzz and Friz on the docks", ["{npc:255897} at {area:16727}"] = "Friz at Powderfuse Port", ["{npc:256418} and {npc:256657}"] = "Krom'rosh and Kreza", ["{npc:258031} and {npc:256657}"] = "Neza and Kreza", ["{npc:258031} and {npc:256657} at {area:16743}"] = "Neza and Kreza at Rog'mar", ["{npc:259962}’s supplies on the way to the painted hide"] = "Fimbo’s supplies on the way to the painted hide", ["{npc:260231} at the wharf"] = "Argo at the wharf", ["{npc:260873} at the inn"] = "Dudd at the inn", ["{npc:263367} on the road west"] = "Sleebo on the road west", ["{npc:263367}'s roadside camp"] = "Sleebo's roadside camp", ["{npc:4483}’s report"] = "Moktar’s report" },
+			fresh = { from = "deathknell-rising/horde/undead-solo/kolkar", share = 29, xp = 125740, needs = { 97328, 1146, 1182, 97048, 213, 96, 605, 97331 } },
 			steps = {
 				{
 					title = "{npc:2464}",
@@ -14706,6 +14744,38 @@ do
 					},
 				},
 				{
+					title = "The outer hive south of {npc:4483}",
+					note = "Circle the edge of the hive for all three. Do not go down into the tunnels.",
+					when = { { k = "onquest", q = { 1147 } } },
+					goals = {
+						{ t = "kill", quest = 1147, title = "The Swarm Grows", target = "Silithid Searcher", npc = 4130, count = 5, oi = 1, map = 1441, x = 67.74, y = 81.38, z = -57.2, f = "e", spots = { { x = 67.7, y = 82.4, z = -57.2, r = 33, n = 2 }, { x = 69.9, y = 82.5, z = -58.7, r = 15, n = 1 }, { x = 71.7, y = 83.3, z = -58.6, r = 15, n = 1 }, { x = 71.8, y = 86, z = -58.6, r = 15, n = 1 } }, lvl = 33 },
+						{ t = "kill", quest = 1147, title = "The Swarm Grows", target = "Silithid Hive Drone", npc = 4133, count = 5, oi = 2, map = 1441, x = 68.64, y = 81.39, z = -58.8, f = "e", spots = { { x = 69.7, y = 83.1, z = -76.2, r = 69, n = 7 }, { x = 68.6, y = 86.2, z = -58.8, r = 74, n = 6 }, { x = 70.6, y = 86.2, z = -58.7, r = 47, n = 5 }, { x = 69.2, y = 88.8, z = -58.7, r = 61, n = 4 }, { x = 64.6, y = 86, z = -112.5, r = 51, n = 9 }, { x = 67.1, y = 82.5, z = -57.7, r = 15, n = 1, alt = true } }, lvl = 34 },
+						{ t = "kill", quest = 1147, title = "The Swarm Grows", target = "Silithid Invader", npc = 4131, count = 5, oi = 3, map = 1441, x = 66.94, y = 86.17, z = -85.3, f = "e", spots = { { x = 66, y = 86.4, z = -95.8, r = 42, n = 3 }, { x = 64.1, y = 85.7, z = -113.5, r = 49, n = 5 } }, lvl = 35 },
+					},
+				},
+				{
+					title = "{npc:4483}’s report",
+					when = { { k = "complete", q = 1147 } },
+					goals = {
+						{ t = "turnin", quest = 1147, title = "The Swarm Grows", npc = 4483, npcName = "Moktar Krin", map = 1441, x = 67.58, y = 63.94, z = -50.8, f = "e" },
+					},
+				},
+				{
+					title = "Saltstone gazers south of {area:2240}",
+					note = "Clear the gazers just south of the stands. Go straight to Zherin when the sixth one falls.",
+					when = { { k = "onquest", q = { 1175 } }, { k = "level", op = ">=", n = 33 } },
+					goals = {
+						{ t = "kill", quest = 1175, title = "A Bump in the Road", target = "Saltstone Gazer", npc = 4150, count = 6, oi = 3, map = 1441, x = 77.74, y = 83.56, z = -58.6, f = "e", spots = { { x = 77.74, y = 83.56, z = -58.6, r = 45, n = 1 }, { x = 76.5, y = 86.3, z = -58.6, r = 42, n = 2 }, { x = 79.3, y = 88.3, z = -58.6, r = 42, n = 4 }, { x = 77.3, y = 89.5, z = -58.7, r = 65, n = 7 }, { x = 83.1, y = 85.6, z = -58.6, r = 42, n = 1, alt = true }, { x = 72.9, y = 87.9, z = -58.6, r = 42, n = 1, alt = true }, { x = 83.5, y = 78.8, z = -58.6, r = 42, n = 1, alt = true }, { x = 71.2, y = 90.7, z = -58.6, r = 42, n = 1, alt = true } }, lvl = 35 },
+					},
+				},
+				{
+					title = "{npc:4629}",
+					when = { { k = "complete", q = 1175 } },
+					goals = {
+						{ t = "turnin", quest = 1175, title = "A Bump in the Road", npc = 4629, npcName = "Trackmaster Zherin", map = 1441, x = 81.63, y = 77.95, z = -58.7, f = "e" },
+					},
+				},
+				{
 					title = "Deliveries at {area:2240}",
 					goals = {
 						{ t = "turnin", quest = 1112, title = "Parts for Kravel", npc = 4452, npcName = "Kravel Koalbeard", map = 1441, x = 77.79, y = 77.27, z = -58.7, f = "e" },
@@ -14716,23 +14786,6 @@ do
 						{ t = "accept", quest = 1186, title = "The Eighteenth Pilot", npc = 4630, npcName = "Pozzik", minLevel = 29, qlvl = 37, pre = { 1183 }, preTitles = { [1183] = "Goblin Sponsorship" }, map = 1441, x = 80.18, y = 75.88, z = -58.7, f = "e" },
 						{ t = "turnin", quest = 1186, title = "The Eighteenth Pilot", npc = 4706, npcName = "Razzeric", map = 1441, x = 80.33, y = 76.09, z = -58.7, f = "e" },
 						{ t = "accept", quest = 1187, title = "Razzeric's Tweaking", npc = 4706, npcName = "Razzeric", minLevel = 29, qlvl = 41, pre = { 1186 }, preTitles = { [1186] = "The Eighteenth Pilot" }, map = 1441, x = 80.33, y = 76.09, z = -58.7, f = "e", carriedTo = "deathknell-rising/horde/undead-solo/eastwind-shore" },
-					},
-				},
-				{
-					title = "The outer hive on the road to the pass",
-					note = "Circle the edge of the hive for all three. Do not go down into the tunnels.",
-					when = { { k = "onquest", q = { 1147 } } },
-					goals = {
-						{ t = "kill", quest = 1147, title = "The Swarm Grows", target = "Silithid Searcher", npc = 4130, count = 5, oi = 1, map = 1441, x = 71.74, y = 83.32, z = -58.6, f = "e", spots = { { x = 71.7, y = 83.3, z = -58.6, r = 15, n = 1 }, { x = 71.8, y = 86, z = -58.6, r = 15, n = 1 }, { x = 69.9, y = 82.5, z = -58.7, r = 15, n = 1 }, { x = 67.7, y = 82.4, z = -57.2, r = 33, n = 2 } }, lvl = 33 },
-						{ t = "kill", quest = 1147, title = "The Swarm Grows", target = "Silithid Hive Drone", npc = 4133, count = 5, oi = 2, map = 1441, x = 70.79, y = 82.49, z = -58.6, f = "e", spots = { { x = 69.7, y = 83.1, z = -76.2, r = 69, n = 7 }, { x = 70.6, y = 86.2, z = -58.7, r = 47, n = 5 }, { x = 68.6, y = 86.2, z = -58.8, r = 74, n = 6 }, { x = 69.2, y = 88.8, z = -58.7, r = 61, n = 4 }, { x = 64.6, y = 86, z = -112.5, r = 51, n = 9 }, { x = 67.1, y = 82.5, z = -57.7, r = 15, n = 1, alt = true } }, lvl = 34 },
-						{ t = "kill", quest = 1147, title = "The Swarm Grows", target = "Silithid Invader", npc = 4131, count = 5, oi = 3, map = 1441, x = 66.94, y = 86.17, z = -85.3, f = "e", spots = { { x = 66, y = 86.4, z = -95.8, r = 42, n = 3 }, { x = 64.1, y = 85.7, z = -113.5, r = 49, n = 5 } }, lvl = 35 },
-					},
-				},
-				{
-					title = "{npc:4483}’s report",
-					when = { { k = "complete", q = 1147 } },
-					goals = {
-						{ t = "turnin", quest = 1147, title = "The Swarm Grows", npc = 4483, npcName = "Moktar Krin", map = 1441, x = 67.58, y = 63.94, z = -50.8, f = "e" },
 					},
 				},
 				{
@@ -15082,7 +15135,7 @@ do
 				},
 				{
 					title = "The wharfmaster and {npc:259962}",
-					note = "Head south for the murlocs first. The pirate camp is on the way back from the ogre cave.",
+					note = "Go south for the murlocs. Save the pirates for your return from {area:75} at 43.",
 					goals = {
 						{ t = "accept", quest = 95118, title = "Saltwater Savages", npc = 259961, npcName = "Wharfmaster Whizzbuzz", minLevel = 36, qlvl = 41, map = 2548, x = 79.45, y = 52.71, z = 3.3 },
 						{ t = "accept", quest = 95121, title = "A Taste of the Sea", npc = 259962, npcName = "Fimbo Greasemitz", minLevel = 36, qlvl = 40, map = 2548, x = 79.02, y = 54.2, z = 6.2 },

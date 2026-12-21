@@ -97,18 +97,7 @@ step Moktar Krin on the road down to the flats
   turnin 1146
   accept 1147
 
-step Deliveries at Mirage Raceway
-  zone Thousand Needles
-  turnin 1112
-  accept 1114
-  turnin 1114
-  accept 1115
-  turnin 1183
-  accept 1186
-  turnin 1186
-  accept 1187
-
-step The outer hive on the road to the pass
+step The outer hive south of Moktar
   when onquest 1147
   zone Thousand Needles
   kill 4130 x5 quest 1147.1
@@ -120,6 +109,28 @@ step Moktar’s report
   when complete 1147
   zone Thousand Needles
   turnin 1147
+
+step Saltstone gazers south of Mirage Raceway
+  when onquest 1175
+  when level>=33
+  zone Thousand Needles
+  kill 4150 x6 quest 1175.3 @77.74,83.56 era
+  tip Clear the gazers just south of the stands. Go straight to Zherin when the sixth one falls.
+
+step Trackmaster Zherin
+  when complete 1175
+  turnin 1175
+
+step Deliveries at Mirage Raceway
+  zone Thousand Needles
+  turnin 1112
+  accept 1114
+  turnin 1114
+  accept 1115
+  turnin 1183
+  accept 1186
+  turnin 1186
+  accept 1187
 
 step The Shimmering Flats
   zone Thousand Needles
@@ -344,7 +355,7 @@ step Friz at Powderfuse Port
 step The wharfmaster and Fimbo
   accept 95118
   accept 95121
-  tip Head south for the murlocs first. The pirate camp is on the way back from the ogre cave.
+  tip Go south for the murlocs. Save the pirates for your return from Stonard at 43.
 
 step Fimbo’s supplies on the way to the painted hide
   along until hide

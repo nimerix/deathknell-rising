@@ -258,6 +258,11 @@ step The flying machine at the dig
 step Gann Stonespire
   turnin 849
 
+step Grish Longrunner at the Great Lift
+  when onquest 5881
+  zone The Barrens
+  turnin 5881
+
 step Brave Moonhorn at the lift
   zone The Barrens
   accept 4542

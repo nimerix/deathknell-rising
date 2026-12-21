@@ -45,6 +45,7 @@ step The last parts on the way back to Trackmaster Zherin
 
 step Zherin, Pozzik and any remaining reports at the stands
   turnin 1176
+  accept 1175
   accept 1178
   turnin 1105
   turnin 1104
@@ -52,6 +53,11 @@ step Zherin, Pozzik and any remaining reports at the stands
   turnin 1110
   accept 1111
   accept 5762
+
+step Saltstone basilisks west of the track
+  when onquest 1175
+  kill 4147 x10 quest 1175.1 @70.61,66.50 era
+  tip Leave the southern gazers for your return from Booty Bay.
 
 step The western edge of the track
   zone Thousand Needles
@@ -68,6 +74,10 @@ step Parts for Korran
   collect 5854 x5 quest 1148.2
   collect 5853 x3 quest 1148.3
   tip Searchers and hive drones drop all three parts. Stay on the edge of the hive.
+
+step Crystalhides on the way back from the hive
+  when onquest 1175
+  kill 4151 x10 quest 1175.2 @69.00,77.68 era
 
 step West of the raceway
   zone Thousand Needles

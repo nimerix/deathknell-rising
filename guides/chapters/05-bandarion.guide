@@ -1,7 +1,7 @@
 guide deathknell-rising/horde/undead-solo/bandarion
 title Bandarion Keep and Shadowvale
 folder Deathknell Rising 3.0 - Horde solo 1-60
-version 7
+version 8
 faction Horde
 race Undead
 levels 11-13
@@ -81,7 +81,7 @@ step Danitha Morr and Jorin Croge
 
 step Redemption, the paladin's resurrection
   only Paladin
-  tip Redemption raises other players. Learning it at 12 takes ten Linen Cloth and a trip to the eastern glades and back.
+  tip Skip this trip for solo leveling. To learn Redemption now, bring ten Linen Cloth for Tanis in the Undercity.
   label pick-redemption
   task "Learn Redemption now" -- Check this task to take this route.
   note "If you skip this step, leave out Redemption on this solo route."
@@ -150,8 +150,8 @@ step Linen Cloth for Tanis
   only Paladin
   when done pick-redemption
   zone Undercity
-  tip Scarlet and Dalaran humanoids drop Linen Cloth; the Undercity Auction House sells it too.
-  collect 2589 x10 quest 94434.1
+  tip Use the linen from the earlier camps. If you are short, check the Undercity Auction House before leaving town.
+  collect 2589 x10 anywhere
   turnin 94434
   accept 94435
 

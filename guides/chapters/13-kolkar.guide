@@ -53,6 +53,16 @@ step Felgur and Gurda on the way into Ghost Walker Post
   turnin 93225
   accept 1366
 
+step A skin from Thunder Axe Fortress
+  when has 20310
+  when !onquest 1480
+  when !turnedin 1480
+  accept 1480 item 20310
+
+step Maurin if you found the skin
+  when onquest 1480
+  turnin 1480
+
 step Maurin and Takata at Ghost Walker Post
   turnin 1435
   turnin 1434
